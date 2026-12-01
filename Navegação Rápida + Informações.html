@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    html, body {
+      background-color: #191919 !important;
+      color: #f3f4f6;
+      padding: 6px 12px 16px 12px;
+      height: auto !important;
+      overflow-x: hidden;
+    }
+    .wrapper { max-width: 900px; margin: 0 auto; }
+
+    .sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #9ca3af;
+      margin: 8px 0 10px 2px;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .nav-card {
+      background: #202227;
+      border: 1px solid #32363f;
+      border-left: 4px solid #C8102E;
+      border-radius: 12px;
+      padding: 13px 15px;
+      text-decoration: none;
+      color: #f3f4f6;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .nav-card:hover { background: #282b32; transform: translateY(-2px); }
+    .nav-icon { font-size: 21px; line-height: 1; margin-top: 2px; }
+    .nav-info h4 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+    .nav-info p { font-size: 12px; color: #9ca3af; line-height: 1.4; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tab-btn {
+      background: #202227;
+      border: 1px solid #32363f;
+      color: #9ca3af;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #C8102E; color: #fff; border-color: #C8102E; }
+    .tab-panel {
+      display: none;
+      background: #202227;
+      border: 1px solid #32363f;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .tab-panel.active { display: block; }
+    .unit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #32363f;
+    }
+    .unit-row:last-child { border-bottom: none; }
+    .wa-link {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .map-link {
+      background: rgba(200, 16, 46, 0.18);
+      border: 1px solid rgba(200, 16, 46, 0.45);
+      color: #fca5a5;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .info-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .info-table th { text-align: left; color: #9ca3af; padding: 6px; border-bottom: 1px solid #32363f; }
+    .info-table td { padding: 7px 6px; border-bottom: 1px solid #32363f; }
+    .info-table tr:last-child td { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <div class="sec-title">⚡ Acesso Rápido ao Portal</div>
+    <div class="nav-grid">
+      <a class="nav-card" href="https://app.notion.com/p/Regulamento-Categoria-4280355c53368090a16be1a5af81156e?source=copy_link" target="_top">
+        <span class="nav-icon">📜</span>
+        <div class="nav-info">
+          <h4>Regulamento &amp; Categorias</h4>
+          <p>Regras oficiais, enquadramento Base 2027 e cores das unidades.</p>
+        </div>
+      </a>
+      <a class="nav-card" href="https://app.notion.com/p/Tabela-de-Jogos-Resultados-4280355c533680b0a45fe7f8270b0487?source=copy_link" target="_top">
+        <span class="nav-icon">📅</span>
+        <div class="nav-info">
+          <h4>Tabela de Jogos &amp; Resultados</h4>
+          <p>Confrontos por rodada, horários, arenas e placares ao vivo.</p>
+        </div>
+      </a>
+      <a class="nav-card" href="https://app.notion.com/p/Classifica-o-4280355c533680bb82f7fea01de235ba?source=copy_link" target="_top">
+        <span class="nav-icon">📊</span>
+        <div class="nav-info">
+          <h4>Classificação (Ouro &amp; Prata)</h4>
+          <p>Pontuação, vitórias, saldo de gols e zona de classificação.</p>
+        </div>
+      </a>
+      <a class="nav-card" href="https://app.notion.com/p/Artilharia-Cart-es-4280355c5336805da20aece54782c41d?source=copy_link" target="_top">
+        <span class="nav-icon">⚽</span>
+        <div class="nav-info">
+          <h4>Artilharia &amp; Cartões</h4>
+          <p>Ranking de goleadores, pendurados e controle de suspensos.</p>
+        </div>
+      </a>
+      <a class="nav-card" href="https://app.notion.com/p/Equipes-Atletas-Inscritos-4280355c533680ee96d5f0ac2d641dee?source=copy_link" target="_top">
+        <span class="nav-icon">👕</span>
+        <div class="nav-info">
+          <h4>Equipes &amp; Atletas Inscritos</h4>
+          <p>Lista oficial de atletas confirmados por unidade e categoria.</p>
+        </div>
+      </a>
+      <a class="nav-card" href="https://app.notion.com/p/Galeria-de-Fotos-4280355c533680d69d39fd427fbac4ef?source=copy_link" target="_top">
+        <span class="nav-icon">📸</span>
+        <div class="nav-info">
+          <h4>Galeria de Fotos</h4>
+          <p>Álbuns oficiais em alta resolução divididos por rodada.</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="sec-title">📌 Informações &amp; Suporte às Famílias</div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('cat', this)">🎯 Categorias (Base 2027)</button>
+      <button class="tab-btn" onclick="showTab('enderecos', this)">📍 Endereços das Praças</button>
+      <button class="tab-btn" onclick="showTab('regras', this)">👕 Uniforme &amp; Orientações</button>
+      <button class="tab-btn" onclick="showTab('contatos', this)">📞 Secretarias (WhatsApp)</button>
+    </div>
+
+    <div id="panel-cat" class="tab-panel active">
+      <table class="info-table">
+        <thead>
+          <tr><th>Categoria</th><th>Ano de Nascimento</th><th>Equipes Confirmadas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Sub-07</strong></td><td>2020 e 2021</td><td>São Cristóvão A/B, Zona Sul, Timon, Equipe Mista</td></tr>
+          <tr><td><strong>Sub-09</strong></td><td>2018 e 2019</td><td>São Cristóvão, Zona Sul A/B, Timon, Mocambinho, Equipe Mista</td></tr>
+          <tr><td><strong>Sub-11</strong></td><td>2016 e 2017</td><td>São Cristóvão, Zona Sul A/B, Timon A/B, Mocambinho</td></tr>
+          <tr><td><strong>Sub-13</strong></td><td>2014 e 2015</td><td>Zona Sul, Timon, Mocambinho, São Cristóvão, Equipe Mista</td></tr>
+          <tr><td><strong>Sub-15/17</strong></td><td>2010 a 2013</td><td>Zona Sul A/B, Timon, Equipe Mista</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="panel-enderecos" class="tab-panel">
+      <div class="unit-row">
+        <span><strong>Arena De Resenha (Zona Sul)</strong> — R. Min. Pedro Borges, 890 - Tabuleta, Teresina - PI</span>
+        <a class="map-link" href="https://maps.google.com/?q=De+Resenha+Sports+Club+Teresina" target="_blank">📍 Google Maps</a>
+      </div>
+      <div class="unit-row">
+        <span><strong>CT IDB (São Cristóvão)</strong> — Av. Vilmary, 2131 - São Cristóvão, Teresina - PI</span>
+        <a class="map-link" href="https://maps.google.com/?q=Av.+Vilmary+2131+Teresina" target="_blank">📍 Google Maps</a>
+      </div>
+      <div class="unit-row">
+        <span><strong>Campo Infantil Ininga</strong> — Rua Des. Adalberto Correia Lima, 1700 - Ininga, Teresina - PI</span>
+        <a class="map-link" href="https://maps.google.com/?q=Rua+Desembargador+Adalberto+Correia+Lima+1700+Teresina" target="_blank">📍 Google Maps</a>
+      </div>
+      <div class="unit-row">
+        <span><strong>Oasis Arena (Mocambinho)</strong> — R. José Gonçalves, 2011 - Aroeiras, Teresina - PI</span>
+        <a class="map-link" href="https://maps.google.com/?q=R.+Jose+Goncalves+2011+Teresina" target="_blank">📍 Google Maps</a>
+      </div>
+      <div class="unit-row">
+        <span><strong>Arena Azambuja (Timon)</strong> — Av. Paulo Ramos, 443 - Centro, Timon - MA</span>
+        <a class="map-link" href="https://maps.google.com/?q=Av.+Paulo+Ramos+443+Timon" target="_blank">📍 Google Maps</a>
+      </div>
+    </div>
+
+    <div id="panel-regras" class="tab-panel">
+      <p style="margin-bottom:8px;">• <strong>Uniforme Obrigatório:</strong> Uso obrigatório do Manto Oficial da Liga Rubro-Negra 2027 correspondente à unidade do atleta.</p>
+      <p style="margin-bottom:8px;">• <strong>Hidratação:</strong> Cada atleta deve levar sua própria garrafa de água identificada.</p>
+      <p>• <strong>Praças Esportivas:</strong> Rodízio entre Arena De Resenha, Campo Infantil Ininga, Oasis Arena (Mocambinho), CT IDB e Arena Azambuja (Timon).</p>
+    </div>
+
+    <div id="panel-contatos" class="tab-panel">
+      <div class="unit-row"><span><strong>Ininga / CT IDB</strong> (Av. Vilmary, 2131)</span><a class="wa-link" href="https://wa.me/5586988484421" target="_blank">WhatsApp (86) 98848-4421</a></div>
+      <div class="unit-row"><span><strong>Zona Sul / De Resenha</strong> (Tabuleta)</span><a class="wa-link" href="https://wa.me/5586988484793" target="_blank">WhatsApp (86) 98848-4793</a></div>
+      <div class="unit-row"><span><strong>Mocambinho / Oasis Arena</strong> (Aroeiras)</span><a class="wa-link" href="https://wa.me/5586999562599" target="_blank">WhatsApp (86) 99956-2599</a></div>
+      <div class="unit-row"><span><strong>Timon / Arena Azambuja</strong> (Centro)</span><a class="wa-link" href="https://wa.me/5586988484796" target="_blank">WhatsApp (86) 98848-4796</a></div>
+      <div class="unit-row"><span><strong>Uruguai / Aqualine</strong> (Av. Zequinha Freire)</span><a class="wa-link" href="https://wa.me/5586994096460" target="_blank">WhatsApp (86) 99409-6460</a></div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
