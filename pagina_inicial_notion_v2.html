@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liga Rubro-Negra 2027 • Portal Oficial</title>
+  <style>
+    :root {
+      --notion-bg: #191919;
+      --card-bg: #202227;
+      --card-hover: #282b32;
+      --border: #32363f;
+      --red: #C8102E;
+      --red-dark: #8a0b1f;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    html, body {
+      background-color: var(--notion-bg);
+      color: var(--text);
+      padding: 6px;
+      overflow-x: hidden;
+    }
+    .wrapper { max-width: 900px; margin: 0 auto; }
+
+    /* =====================================================================
+       1. BANNER DE INSCRIÇÕES E MARKETING (PARA DESABILITAR APÓS O FIM DAS
+       INSCRIÇÕES, BASTA MUDAR display: block; PARA display: none; ABAIXO)
+       ===================================================================== */
+    #bloco-inscricoes-mkt {
+      display: block; /* <-- Mude para 'none' quando encerrar as inscrições */
+      background: linear-gradient(135deg, #16181d 0%, #231418 60%, #4c0d16 100%);
+      border: 1.5px solid #ef4444;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .mkt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .mkt-badge {
+      background: #ef4444;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+    .mkt-title { font-size: 20px; font-weight: 800; color: #ffffff; margin-bottom: 6px; }
+    .mkt-desc { font-size: 13.5px; color: #e5e7eb; line-height: 1.55; margin-bottom: 14px; }
+    .mkt-cta-main {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--red);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+      transition: opacity 0.15s ease;
+    }
+    .mkt-cta-main:hover { opacity: 0.92; }
+
+    .mkt-links-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .mkt-social-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip-link {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease;
+    }
+    .chip-link:hover { transform: translateY(-1px); }
+    .chip-wa {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+    }
+    .chip-ig {
+      background: rgba(236, 72, 153, 0.14);
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      color: #f472b6;
+    }
+
+    /* =====================================================================
+       2. CARD PRÓXIMA RODADA + JOGOS DA RODADA INTEGRADOS
+       ===================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, #111318 0%, #1d2029 55%, #6e121e 100%);
+      border: 2px solid var(--red);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 21px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .hero-sub { font-size: 13px; color: #d1d5db; margin-bottom: 14px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hero-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .hero-label { font-size: 10.5px; color: #9ca3af; text-transform: uppercase; font-weight: 700; }
+    .hero-val { font-size: 13px; font-weight: 700; color: #fff; margin-top: 2px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .btn {
+      flex: 1 1 200px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 9px;
+    }
+    .btn-white { background: #fff; color: #111827; }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Jogos da Rodada Integrados */
+    .round-matches-box {
+      background: rgba(15, 17, 22, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .matches-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .matches-header h4 { font-size: 14px; font-weight: 800; color: #ffffff; }
+    .cat-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+    .cat-pill {
+      background: #202227;
+      border: 1px solid #32363f;
+      color: #9ca3af;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .cat-pill.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+    .table-wrap { overflow-x: auto; }
+    .matches-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 460px; }
+    .matches-table th {
+      text-align: left;
+      color: #9ca3af;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      padding: 8px 6px;
+      border-bottom: 1px solid #2d313b;
+    }
+    .matches-table td {
+      padding: 9px 6px;
+      border-bottom: 1px solid #262a33;
+      color: #e5e7eb;
+    }
+    .matches-table tr:last-child td { border-bottom: none; }
+    .st-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+    }
+    .st-done {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+
+    /* =====================================================================
+       3. GRADE DE NAVEGAÇÃO (CARDS)
+       ===================================================================== */
+    .sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin: 18px 0 10px 2px;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .nav-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .nav-card:hover { background: var(--card-hover); transform: translateY(-2px); }
+    .nav-icon { font-size: 22px; line-height: 1; margin-top: 2px; }
+    .nav-info h4 { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+    .nav-info p { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+    /* =====================================================================
+       4. PAINEL INTERATIVO DE REGRAS, CATEGORIAS E UNIDADES
+       ===================================================================== */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
+    .tab-panel {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .tab-panel.active { display: block; }
+    .unit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .unit-row:last-child { border-bottom: none; }
+    .wa-link {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .info-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .info-table th { text-align: left; color: var(--muted); padding: 6px; border-bottom: 1px solid var(--border); }
+    .info-table td { padding: 7px 6px; border-bottom: 1px solid var(--border); }
+    .info-table tr:last-child td { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- ===================================================================
+         1. BLOCO DE MARKETING E INSCRIÇÕES (FÁCIL DE OCULTAR APÓS O PRAZO)
+         =================================================================== -->
+    <div id="bloco-inscricoes-mkt">
+      <div class="mkt-top">
+        <span class="mkt-badge">🔥 Inscrições Abertas • Temporada 2027</span>
+      </div>
+      <div class="mkt-title">Garanta a vaga do seu atleta na Liga Rubro-Negra 2027!</div>
+      <div class="mkt-desc">
+        A maior competição interna da <strong>Escola Flamengo Teresina &amp; Timon</strong> está chegando (13/02 a 29/05/2027). Jogos semanais organizados por categoria, Manto Oficial exclusivo da unidade, troféus, medalhas e disputas nas Séries Ouro e Prata. Vagas limitadas por equipe!
+      </div>
+
+      <a class="mkt-cta-main" href="https://fillout.com" target="_blank">
+        🎟️ FAZER INSCRIÇÃO AGORA (FORMULÁRIO OFICIAL)
+      </a>
+
+      <div class="mkt-links-label">Dúvidas ou atendimento rápido? Fale com a sua unidade ou siga nosso Instagram:</div>
+      <div class="mkt-social-grid">
+        <a class="chip-link chip-wa" href="https://wa.me/5586988484421" target="_blank">💬 Ininga / CT IDB</a>
+        <a class="chip-link chip-wa" href="https://wa.me/5586988484793" target="_blank">💬 Zona Sul</a>
+        <a class="chip-link chip-wa" href="https://wa.me/5586999562599" target="_blank">💬 Mocambinho</a>
+        <a class="chip-link chip-wa" href="https://wa.me/5586988484796" target="_blank">💬 Timon</a>
+        <a class="chip-link chip-wa" href="https://wa.me/5586994096460" target="_blank">💬 Uruguai</a>
+        <a class="chip-link chip-ig" href="https://instagram.com/escolaflamengoteresina" target="_blank">📸 @escolaflamengoteresina</a>
+        <a class="chip-link chip-ig" href="https://instagram.com/escolaflamengo.timon" target="_blank">📸 @escolaflamengo.timon</a>
+        <a class="chip-link chip-ig" href="https://instagram.com/escolaflamengouruguai" target="_blank">📸 @escolaflamengouruguai</a>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         2. CARD PRÓXIMA RODADA + JOGOS DA RODADA ATUAL INTEGRADOS
+         =================================================================== -->
+    <div class="hero-card">
+      <span class="badge">⚽ Próxima Rodada • Oficial</span>
+      <div class="hero-title" id="tituloRodada">Rodada 1 — Abertura Oficial</div>
+      <div class="hero-sub">Escola Flamengo Teresina &amp; Timon • Temporada 2027</div>
+
+      <div class="hero-grid">
+        <div class="hero-item">
+          <div class="hero-label">📅 Data &amp; Início</div>
+          <div class="hero-val" id="dataRodada">Sáb, 13/02/2027 • 16h30</div>
+        </div>
+        <div class="hero-item">
+          <div class="hero-label">🏟️ Praça Esportiva</div>
+          <div class="hero-val" id="arenaRodada">Arena De Resenha (Zona Sul)</div>
+        </div>
+        <div class="hero-item">
+          <div class="hero-label">⏰ Apresentação</div>
+          <div class="hero-val">Chegar 30 min antes</div>
+        </div>
+      </div>
+
+      <!-- Botões Operacionais da Rodada (Sem Inscrição) -->
+      <div class="hero-btns">
+        <a class="btn btn-white" id="linkMaps" href="https://maps.google.com/?q=De+Resenha+Sports+Club+Teresina" target="_blank">📍 Abrir Localização (Maps)</a>
+        <a class="btn btn-outline" href="https://app.notion.com/p/Tabela-de-Jogos-Resultados-4280355c533680b0a45fe7f8270b0487?source=copy_link" target="_top">📅 Ver Tabela Completa (50 Jogos)</a>
+      </div>
+
+      <!-- Tabela Integrada: Apenas Jogos da Rodada Atual -->
+      <div class="round-matches-box">
+        <div class="matches-header">
+          <h4>📋 Confrontos desta Rodada</h4>
+          <div class="cat-pills">
+            <button class="cat-pill active" onclick="filtrarRodada('TODAS', this)">Todas</button>
+            <button class="cat-pill" onclick="filtrarRodada('Sub-07', this)">Sub-07</button>
+            <button class="cat-pill" onclick="filtrarRodada('Sub-09', this)">Sub-09</button>
+            <button class="cat-pill" onclick="filtrarRodada('Sub-11', this)">Sub-11</button>
+            <button class="cat-pill" onclick="filtrarRodada('Sub-13', this)">Sub-13</button>
+            <button class="cat-pill" onclick="filtrarRodada('Sub-15/17', this)">Sub-15/17</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="matches-table">
+            <thead>
+              <tr>
+                <th>Data / Hora</th>
+                <th>Arena</th>
+                <th>Cat.</th>
+                <th>Confronto</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="corpoJogosRodada">
+              <tr data-cat="Sub-07">
+                <td>13/02 • 16:30</td>
+                <td>Arena De Resenha</td>
+                <td>Sub-07</td>
+                <td><strong>São Cristóvão A</strong> vs <strong>Zona Sul</strong></td>
+                <td><span class="st-tag">Agendado</span></td>
+              </tr>
+              <tr data-cat="Sub-09">
+                <td>13/02 • 17:10</td>
+                <td>Arena De Resenha</td>
+                <td>Sub-09</td>
+                <td><strong>São Cristóvão</strong> vs <strong>Timon</strong></td>
+                <td><span class="st-tag">Agendado</span></td>
+              </tr>
+              <tr data-cat="Sub-11">
+                <td>13/02 • 17:50</td>
+                <td>Arena De Resenha</td>
+                <td>Sub-11</td>
+                <td><strong>Zona Sul A</strong> vs <strong>Timon B</strong></td>
+                <td><span class="st-tag">Agendado</span></td>
+              </tr>
+              <tr data-cat="Sub-13">
+                <td>13/02 • 18:30</td>
+                <td>Arena De Resenha</td>
+                <td>Sub-13</td>
+                <td><strong>Timon</strong> vs <strong>Equipe Mista</strong></td>
+                <td><span class="st-tag">Agendado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         3. GRADE DE NAVEGAÇÃO RÁPIDA (SUBPÁGINAS DO NOTION)
+         =================================================================== -->
+    <div class="sec-title">⚡ Acesso Rápido ao Portal</div>
+    <div class="nav-grid">
+      <a class="nav-card" href="https://app.notion.com/p/Regulamento-Categoria-4280355c53368090a16be1a5af81156e?source=copy_link" target="_top">
+        <span class="nav-icon">📜</span>
+        <div class="nav-info">
+          <h4>Regulamento &amp; Categorias</h4>
+          <p>Regras oficiais, enquadramento Base 2027 e cores das unidades.</p>
+        </div>
+      </a>
+      <a class="nav-card" href="https://app.notion.com/p/Tabela-de-Jogos-Resultados-4280355c533680b0a45fe7f8270b0487?source=copy_link" target="_top">
+        <span class="nav-icon">📅</span>
+        <div class="nav-info">
+          <h4>Tabela de Jogos &amp; Resultados</h4>
+          <p>Confrontos por rodada, horários, arenas e placares ao vivo.</p>
+        </div>
+      </a>
+      <a class="nav-card" href="https://app.notion.com/p/Classifica-o-4280355c533680bb82f7fea01de235ba?source=copy_link" target="_top">
+        <span class="nav-icon">📊</span>
+        <div class="nav-info">
+          <h4>Classificação (Ouro &amp; Prata)</h4>
+          <p>Pontuação, vitórias, saldo de gols e zona de classificação.</p>
+        </div>
+      </a>
+      <a class="nav-card" href="https://app.notion.com/p/Artilharia-Cart-es-4280355c5336805da20aece54782c41d?source=copy_link" target="_top">
+        <span class="nav-icon">⚽</span>
+        <div class="nav-info">
+          <h4>Artilharia &amp; Cartões</h4>
+          <p>Ranking de goleadores, pendurados e controle de suspensos.</p>
+        </div>
+      </a>
+      <a class="nav-card" href="https://app.notion.com/p/Equipes-Atletas-Inscritos-4280355c533680ee96d5f0ac2d641dee?source=copy_link" target="_top">
+        <span class="nav-icon">👕</span>
+        <div class="nav-info">
+          <h4>Equipes &amp; Atletas Inscritos</h4>
+          <p>Lista oficial de atletas confirmados por unidade e categoria.</p>
+        </div>
+      </a>
+      <a class="nav-card" href="https://app.notion.com/p/Galeria-de-Fotos-4280355c533680d69d39fd427fbac4ef?source=copy_link" target="_top">
+        <span class="nav-icon">📸</span>
+        <div class="nav-info">
+          <h4>Galeria de Fotos</h4>
+          <p>Álbuns oficiais em alta resolução divididos por rodada.</p>
+        </div>
+      </a>
+    </div>
+
+    <!-- ===================================================================
+         4. PAINEL INTERATIVO DE INFORMAÇÕES & SUPORTE
+         =================================================================== -->
+    <div class="sec-title">📌 Informações &amp; Suporte às Famílias</div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('cat', this)">🎯 Categorias (Base 2027)</button>
+      <button class="tab-btn" onclick="showTab('regras', this)">👕 Uniforme &amp; Orientações</button>
+      <button class="tab-btn" onclick="showTab('contatos', this)">📞 Secretarias (WhatsApp)</button>
+    </div>
+
+    <div id="panel-cat" class="tab-panel active">
+      <table class="info-table">
+        <thead>
+          <tr><th>Categoria</th><th>Ano de Nascimento</th><th>Equipes Confirmadas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Sub-07</strong></td><td>2020 e 2021</td><td>São Cristóvão A/B, Zona Sul, Equipe Mista</td></tr>
+          <tr><td><strong>Sub-09</strong></td><td>2018 e 2019</td><td>São Cristóvão, Zona Sul, Timon, Mocambinho, Uruguai</td></tr>
+          <tr><td><strong>Sub-11</strong></td><td>2016 e 2017</td><td>São Cristóvão, Zona Sul A/B, Timon A/B, Mocambinho, Uruguai</td></tr>
+          <tr><td><strong>Sub-13</strong></td><td>2014 e 2015</td><td>Zona Sul, Timon, Mocambinho, Equipe Mista</td></tr>
+          <tr><td><strong>Sub-15/17</strong></td><td>2010 a 2013</td><td>Zona Sul A/B, Timon, Equipe Mista</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="panel-regras" class="tab-panel">
+      <p style="margin-bottom:8px;">• <strong>Uniforme Obrigatório:</strong> Uso obrigatório do Manto Oficial da Liga Rubro-Negra 2027 correspondente à unidade do atleta.</p>
+      <p style="margin-bottom:8px;">• <strong>Hidratação:</strong> Cada atleta deve levar sua própria garrafa de água identificada.</p>
+      <p>• <strong>Praças Esportivas:</strong> Rodízio entre Arena De Resenha, Campo Infantil Ininga, Oasis Arena (Mocambinho), CT IDB e Arena Azambuja (Timon).</p>
+    </div>
+
+    <div id="panel-contatos" class="tab-panel">
+      <div class="unit-row"><span><strong>Ininga / CT IDB</strong> (Av. Vilmary, 2131)</span><a class="wa-link" href="https://wa.me/5586988484421" target="_blank">WhatsApp (86) 98848-4421</a></div>
+      <div class="unit-row"><span><strong>Zona Sul / De Resenha</strong> (Tabuleta)</span><a class="wa-link" href="https://wa.me/5586988484793" target="_blank">WhatsApp (86) 98848-4793</a></div>
+      <div class="unit-row"><span><strong>Mocambinho / Oasis Arena</strong> (Aroeiras)</span><a class="wa-link" href="https://wa.me/5586999562599" target="_blank">WhatsApp (86) 99956-2599</a></div>
+      <div class="unit-row"><span><strong>Timon / Arena Azambuja</strong> (Centro)</span><a class="wa-link" href="https://wa.me/5586988484796" target="_blank">WhatsApp (86) 98848-4796</a></div>
+      <div class="unit-row"><span><strong>Uruguai / Aqualine</strong> (Av. Zequinha Freire)</span><a class="wa-link" href="https://wa.me/5586994096460" target="_blank">WhatsApp (86) 99409-6460</a></div>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_ID = "1p6Ot1j1WMNceWCsHB483ZxDRtYzC56vzNdV_SI-L0qU";
+
+    const MAPAS_ARENAS = {
+      "Arena De Resenha": "https://maps.google.com/?q=De+Resenha+Sports+Club+Teresina",
+      "Campo Infantil Ininga": "https://maps.google.com/?q=Campo+Infantil+Ininga+Teresina",
+      "Oasis Arena": "https://maps.google.com/?q=Oasis+Arena+Mocambinho+Teresina",
+      "CT IDB": "https://maps.google.com/?q=CT+IDB+Teresina",
+      "Arena Azambuja": "https://maps.google.com/?q=Arena+Azambuja+Timon"
+    };
+
+    function filtrarRodada(cat, btn) {
+      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#corpoJogosRodada tr').forEach(tr => {
+        tr.style.display = (cat === 'TODAS' || tr.getAttribute('data-cat') === cat) ? '' : 'none';
+      });
+    }
+
+    function showTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Atualização automática dos jogos da próxima rodada a partir do Google Sheets
+    async function atualizarProximaRodada() {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent("Notion_Jogos_Publico")}`;
+      try {
+        const res = await fetch(url);
+        const text = await res.text();
+        const json = JSON.parse(text.substring(47).slice(0, -2));
+        const rows = json.table.rows.map(r => r.c.map(c => (c && c.f) ? c.f : (c ? c.v : "")));
+
+        // Encontra a primeira rodada que ainda tenha jogos com status 'Agendado'
+        const agendados = rows.filter(r => r[0] && String(r[8]).toLowerCase().includes("agendado"));
+        if (agendados.length === 0) return;
+
+        const rodadaAtual = agendados[0][0];
+        const jogosDaRodada = rows.filter(r => r[0] === rodadaAtual);
+
+        document.getElementById("tituloRodada").textContent = `${rodadaAtual} • Jogos da Semana`;
+        document.getElementById("dataRodada").textContent = `${jogosDaRodada[0][1]} • ${jogosDaRodada[0][2]}`;
+        document.getElementById("arenaRodada").textContent = jogosDaRodada[0][3];
+
+        const arenaNome = jogosDaRodada[0][3];
+        for (const key in MAPAS_ARENAS) {
+          if (arenaNome.includes(key)) {
+            document.getElementById("linkMaps").href = MAPAS_ARENAS[key];
+            break;
+          }
+        }
+
+        const tbody = document.getElementById("corpoJogosRodada");
+        tbody.innerHTML = "";
+        jogosDaRodada.forEach(j => {
+          const isDone = String(j[8]).toLowerCase().includes("finalizado");
+          const tr = document.createElement("tr");
+          tr.setAttribute("data-cat", j[4]);
+          tr.innerHTML = `
+            <td>${j[1]} • ${j[2]}</td>
+            <td>${j[3]}</td>
+            <td>${j[4]}</td>
+            <td><strong>${j[5]}</strong> ${j[6]} <strong>${j[7]}</strong></td>
+            <td><span class="st-tag ${isDone ? 'st-done' : ''}">${j[8]}</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (e) {
+        // Mantém os dados iniciais caso a planilha ainda não esteja pública
+      }
+    }
+
+    atualizarProximaRodada();
+  </script>
+</body>
+</html>
