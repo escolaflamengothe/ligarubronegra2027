@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regulamento & Categorias — Liga Rubro-Negra 2027</title>
+  <style>
+    :root {
+      --rubro: #C8102E;
+      --rubro-escuro: #9B0B22;
+      --preto: #111827;
+      --cinza-escuro: #1F2937;
+      --cinza-texto: #374151;
+      --cinza-suave: #6B7280;
+      --fundo-pagina: #F8FAFC;
+      --fundo-card: #FFFFFF;
+      --borda: #E5E7EB;
+      --dourado: #D4AF37;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--fundo-pagina);
+      color: var(--cinza-texto);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--fundo-card);
+      border-radius: 12px;
+      border: 1px solid var(--borda);
+      box-shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+      overflow: hidden;
+    }
+
+    /* CABEÇALHO */
+    .header {
+      background: linear-gradient(135deg, #111827 0%, #1f2937 65%, #3b0710 100%);
+      color: #ffffff;
+      padding: 32px 28px;
+      border-bottom: 5px solid var(--rubro);
+      text-align: left;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--rubro);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #D1D5DB;
+      max-width: 720px;
+    }
+
+    /* NAVEGAÇÃO RÁPIDA */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 28px;
+      background-color: #F3F4F6;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .nav-bar a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cinza-escuro);
+      background: #ffffff;
+      border: 1px solid var(--borda);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-bar a:hover {
+      background-color: var(--rubro);
+      color: #ffffff;
+      border-color: var(--rubro);
+    }
+
+    /* CONTEÚDO */
+    .content {
+      padding: 28px;
+    }
+
+    .callout {
+      background-color: #FEF2F2;
+      border-left: 4px solid var(--rubro);
+      padding: 16px 18px;
+      border-radius: 6px;
+      margin-bottom: 28px;
+      font-size: 14px;
+      color: #7F1D1D;
+    }
+
+    .callout strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+      color: var(--rubro-escuro);
+    }
+
+    section {
+      margin-bottom: 34px;
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--preto);
+      padding-bottom: 8px;
+      border-bottom: 2px solid #F3F4F6;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2 span.num {
+      background-color: var(--rubro);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--preto);
+      margin: 18px 0 8px 0;
+    }
+
+    p {
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    /* TABELA RESPONSIVA */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    thead {
+      background-color: var(--preto);
+      color: #ffffff;
+    }
+
+    th {
+      padding: 12px 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11.5px;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--borda);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #F9FAFB;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cat-pill {
+      display: inline-block;
+      background-color: var(--rubro);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* CARDS & GRIDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .card {
+      background-color: #F9FAFB;
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--preto);
+      margin-bottom: 6px;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      font-size: 14px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    /* PONTUAÇÃO */
+    .pts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 12px 0 18px 0;
+    }
+
+    .pts-box {
+      text-align: center;
+      padding: 14px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--borda);
+      background: #F9FAFB;
+    }
+
+    .pts-box.win {
+      border-top: 4px solid #16A34A;
+    }
+
+    .pts-box.draw {
+      border-top: 4px solid #D97706;
+    }
+
+    .pts-box.loss {
+      border-top: 4px solid #DC2626;
+    }
+
+    .pts-val {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--preto);
+    }
+
+    .pts-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cinza-suave);
+      text-transform: uppercase;
+    }
+
+    /* UNIFORMES */
+    .kit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .kit-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      background: #FFFFFF;
+    }
+
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      border: 2px solid #111827;
+    }
+
+    .kit-info strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--preto);
+    }
+
+    .kit-info span {
+      font-size: 12px;
+      color: var(--cinza-suave);
+    }
+
+    /* RODAPÉ */
+    .footer {
+      background-color: #111827;
+      color: #9CA3AF;
+      text-align: center;
+      padding: 18px 24px;
+      font-size: 12px;
+    }
+
+    .footer strong {
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 600px) {
+      .header { padding: 24px 18px; }
+      .header h1 { font-size: 21px; }
+      .content { padding: 20px 16px; }
+      .pts-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- CABEÇALHO -->
+    <div class="header">
+      <span class="badge">Guia Oficial da Competição</span>
+      <h1>Regulamento &amp; Categorias — Liga Rubro-Negra 2027</h1>
+      <p>Escola de Futebol Flamengo • Teresina (PI) &amp; Timon (MA) • Temporada 13/02 a 29/05/2027</p>
+    </div>
+
+    <!-- MENU INTERNO -->
+    <nav class="nav-bar">
+      <a href="#categorias">1. Categorias</a>
+      <a href="#calendario">2. Calendário &amp; Arenas</a>
+      <a href="#regras">3. Regras &amp; Desempate</a>
+      <a href="#disciplina">4. Disciplina</a>
+      <a href="#uniformes">5. Uniformes &amp; Premiação</a>
+    </nav>
+
+    <div class="content">
+      <div class="callout">
+        <strong>Bem-vindos à Liga Rubro-Negra 2027!</strong>
+        Competição oficial de longa duração da rede Escola Flamengo, estruturada para promover o desenvolvimento técnico contínuo, a integração entre unidades e uma vivência esportiva segura e organizada para toda a família.
+      </div>
+
+      <!-- SEÇÃO 1: CATEGORIAS -->
+      <section id="categorias">
+        <h2><span class="num">01</span> Enquadramento por Categoria (Ano-Base 2027)</h2>
+        <p>Como a competição inicia em <strong>fevereiro de 2027</strong>, o enquadramento dos atletas obedece <strong>exclusivamente ao ano de nascimento considerando a temporada de 2027</strong>, independentemente do mês de aniversário, assegurando equilíbrio físico e técnico em todas as categorias.</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Categoria</th>
+                <th>Ano de Nascimento</th>
+                <th>Equipes</th>
+                <th>Fórmula de Disputa (68 Jogos Totais)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="cat-pill">Sub-07</span></td>
+                <td><strong>2020 e 2021</strong></td>
+                <td>5 equipes</td>
+                <td>Grupo único (turno único) &rarr; Semifinais, Final Ouro, Semifinal Prata e Final Prata <em>(15 jogos)</em></td>
+              </tr>
+              <tr>
+                <td><span class="cat-pill">Sub-09</span></td>
+                <td><strong>2018 e 2019</strong></td>
+                <td>6 equipes</td>
+                <td>2 grupos de 3 (confrontos cruzados 3&times;3) &rarr; Semifinais e Finais das <strong>Séries Ouro e Prata</strong> <em>(15 jogos)</em></td>
+              </tr>
+              <tr>
+                <td><span class="cat-pill">Sub-11</span></td>
+                <td><strong>2016 e 2017</strong></td>
+                <td>6 equipes</td>
+                <td>2 grupos de 3 (confrontos cruzados 3&times;3) &rarr; Semifinais e Finais das <strong>Séries Ouro e Prata</strong> <em>(15 jogos)</em></td>
+              </tr>
+              <tr>
+                <td><span class="cat-pill">Sub-13</span></td>
+                <td><strong>2014 e 2015</strong></td>
+                <td>5 equipes</td>
+                <td>Grupo único (turno único) &rarr; Semifinais, Final Ouro, Semifinal Prata e Final Prata <em>(15 jogos)</em></td>
+              </tr>
+              <tr>
+                <td><span class="cat-pill">Sub-15/17</span></td>
+                <td><strong>2010 a 2013</strong></td>
+                <td>4 equipes</td>
+                <td>Grupo único (turno único) &rarr; <strong>Final Ouro</strong> (1º &times; 2º) e <strong>Final Prata</strong> (3º &times; 4º) <em>(8 jogos)</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 13px; color: var(--cinza-suave);"><strong>Formação dos Elencos:</strong> Cada equipe possui 12 atletas inscritos (até 14 conforme demanda), alocados preferencialmente com seus respectivos professores. Eventuais composições em Equipes Mistas são comunicadas previamente às famílias.</p>
+      </section>
+
+      <!-- SEÇÃO 2: CALENDÁRIO E ARENAS -->
+      <section id="calendario">
+        <h2><span class="num">02</span> Calendário, Dinâmica e Praças Esportivas</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">📅 Cronograma e Rotina</div>
+            <ul>
+              <li><strong>Período Oficial:</strong> 13/02/2027 (Abertura) a 29/05/2027 (Grande Final).</li>
+              <li><strong>Volume:</strong> 68 partidas em 11 datas de jogos e 5 semanas de pausa programada.</li>
+              <li><strong>Proteção às Famílias:</strong> Jogos em apenas 1 dia por semana (sextas à noite ou sábados), sem sexta e sábado seguidos e sem rodada dupla no mesmo dia para a mesma equipe.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">🏟️ Rodízio de Praças Esportivas</div>
+            <ul>
+              <li><strong>Arena De Resenha</strong> (Zona Sul — 2 a 3 campos)</li>
+              <li><strong>Oasis Arena</strong> (Mocambinho — 2 campos)</li>
+              <li><strong>Arena Azambuja</strong> (Timon — 1 campo)</li>
+              <li><strong>CT IDB</strong> (São Cristóvão — 1 campo)</li>
+              <li><strong>Campo Infantil Ininga</strong> (São Cristóvão — exclusivo Sub-07 e Sub-09)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 3: REGRAS E DESEMPATE -->
+      <section id="regras">
+        <h2><span class="num">03</span> Regras de Jogo, Pontuação e Desempate</h2>
+        <ul>
+          <li><strong>Antecedência:</strong> Equipes e atletas devem apresentar-se na arena com <strong>30 minutos de antecedência</strong> ao horário marcado.</li>
+          <li><strong>Equipamento Obrigatório:</strong> Manto Oficial da Liga Rubro-Negra 2027 da unidade/equipe, chuteira society e caneleira.</li>
+          <li><strong>Substituições:</strong> Ilimitadas e volantes na zona de substituição, incentivando a participação formativa de todos os atletas relacionados.</li>
+        </ul>
+
+        <h3>Sistema de Pontuação (Fase Classificatória)</h3>
+        <div class="pts-grid">
+          <div class="pts-box win">
+            <span class="pts-val">3 pts</span>
+            <span class="pts-label">Vitória</span>
+          </div>
+          <div class="pts-box draw">
+            <span class="pts-val">1 pt</span>
+            <span class="pts-label">Empate</span>
+          </div>
+          <div class="pts-box loss">
+            <span class="pts-val">0 pts</span>
+            <span class="pts-label">Derrota</span>
+          </div>
+        </div>
+
+        <h3>Critérios de Desempate</h3>
+        <ol>
+          <li>Maior número de vitórias;</li>
+          <li>Melhor saldo de gols (gols pró menos gols contra);</li>
+          <li>Maior número de gols marcados (gols pró);</li>
+          <li>Confronto direto (entre duas equipes);</li>
+          <li>Menor número de cartões vermelhos e, persistindo o empate, menor número de cartões amarelos;</li>
+          <li>Sorteio realizado pela coordenação da Liga.</li>
+        </ol>
+        <p style="font-size: 13px; color: var(--cinza-suave);"><em>Nas Semifinais e Finais (Séries Ouro e Prata), o empate no tempo regulamentar será decidido em série inicial de 3 cobranças de pênaltis alternadas por equipe.</em></p>
+      </section>
+
+      <!-- SEÇÃO 4: DISCIPLINA -->
+      <section id="disciplina">
+        <h2><span class="num">04</span> Código Disciplinar e Conduta</h2>
+        <ul>
+          <li><strong>🟨 Pendurado:</strong> Atleta que acumular <strong>2 cartões amarelos</strong>.</li>
+          <li><strong>🟥 Suspensão Automática:</strong> Atleta que acumular <strong>3 cartões amarelos</strong> ou receber <strong>1 cartão vermelho direto</strong> fica suspenso da partida seguinte.</li>
+          <li><strong>Zeragem de Cartões:</strong> Os cartões amarelos acumulados (até 2) são zerados ao final da Fase Classificatória, mantendo-se apenas suspensões pendentes.</li>
+          <li><strong>Conduta das Arquibancadas:</strong> Familiares e torcedores devem permanecer exclusivamente nas áreas destinadas ao público, mantendo incentivo positivo e respeito às crianças, professores e arbitragem.</li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 5: UNIFORMES E PREMIAÇÃO -->
+      <section id="uniformes">
+        <h2><span class="num">05</span> Uniformes Oficiais &amp; Premiação</h2>
+        <div class="kit-grid">
+          <div class="kit-item">
+            <div class="swatch" style="background: linear-gradient(135deg, #C8102E 60%, #111111 60%);"></div>
+            <div class="kit-info">
+              <strong>São Cristóvão</strong>
+              <span>Vermelho Rubro / Mangas Pretas</span>
+            </div>
+          </div>
+          <div class="kit-item">
+            <div class="swatch" style="background: linear-gradient(135deg, #111111 60%, #C8102E 60%);"></div>
+            <div class="kit-info">
+              <strong>Zona Sul</strong>
+              <span>Preto / Mangas Vermelhas e Det. Branco</span>
+            </div>
+          </div>
+          <div class="kit-item">
+            <div class="swatch" style="background: linear-gradient(135deg, #007A3D 60%, #111111 60%);"></div>
+            <div class="kit-info">
+              <strong>Mocambinho</strong>
+              <span>Verde Esmeralda / Mangas Pretas</span>
+            </div>
+          </div>
+          <div class="kit-item">
+            <div class="swatch" style="background: linear-gradient(135deg, #4B5563 60%, #C8102E 60%);"></div>
+            <div class="kit-info">
+              <strong>Uruguai</strong>
+              <span>Cinza Chumbo / Detalhes Rubro-Negros</span>
+            </div>
+          </div>
+          <div class="kit-item">
+            <div class="swatch" style="background: linear-gradient(135deg, #0F2C59 60%, #FFFFFF 60%);"></div>
+            <div class="kit-info">
+              <strong>Timon</strong>
+              <span>Azul Marinho / Mangas Pretas e Branco</span>
+            </div>
+          </div>
+          <div class="kit-item">
+            <div class="swatch" style="background: linear-gradient(135deg, #D4AF37 60%, #111111 60%);"></div>
+            <div class="kit-info">
+              <strong>Equipe Mista</strong>
+              <span>Dourado Ouro / Mangas Pretas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <div class="card-title">🏆 Premiação Oficial</div>
+          <ul>
+            <li><strong>Medalha Oficial de Participação:</strong> Concedida a <strong>todos os atletas inscritos</strong> na Liga Rubro-Negra 2027.</li>
+            <li><strong>Troféus Oficiais:</strong> Concedidos às equipes <strong>Campeãs e Vice-Campeãs</strong> de cada categoria nas <strong>Séries Ouro e Prata</strong>.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- RODAPÉ -->
+    <div class="footer">
+      <strong>Liga Rubro-Negra 2027</strong> • Escola de Futebol Flamengo — Teresina &amp; Timon<br />
+      Portal Oficial de Acompanhamento das Famílias
+    </div>
+  </div>
+
+</body>
+</html>
