@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artilharia &amp; Cartões • Liga Rubro-Negra 2027</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Inter, Roboto, Arial, sans-serif; }
+    html, body {
+      background-color: #191919 !important;
+      color: #f3f4f6;
+      padding: 10px 12px 24px 12px;
+      height: auto !important;
+      overflow-x: hidden;
+    }
+    .wrapper { max-width: 960px; margin: 0 auto; }
+
+    /* Cabeçalho da Subpágina */
+    .page-header {
+      background: linear-gradient(135deg, #141414 0%, #2b070c 60%, #C8102E 100%);
+      border: 1px solid #333333;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .badge-top {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+    .page-title { font-size: 24px; font-weight: 900; color: #ffffff; text-transform: uppercase; letter-spacing: 0.4px; }
+    .page-sub { font-size: 13px; color: #e5e7eb; margin-top: 4px; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-nav {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #ffffff;
+      transition: 0.2s;
+    }
+    .btn-nav:hover { background: #C8102E; border-color: #C8102E; }
+
+    /* Abas Principais (Artilharia vs Cartões) */
+    .main-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .main-tab-btn {
+      flex: 1;
+      min-width: 210px;
+      background: #202227;
+      border: 1px solid #32363f;
+      color: #9ca3af;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.15s;
+    }
+    .main-tab-btn:hover { color: #ffffff; background: #262930; }
+    .main-tab-btn.active {
+      background: #C8102E;
+      border-color: #C8102E;
+      color: #ffffff;
+    }
+
+    /* Barra de Filtros */
+    .filter-bar {
+      background: #202227;
+      border: 1px solid #32363f;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .filter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .cat-btn {
+      background: #16181d;
+      border: 1px solid #32363f;
+      color: #9ca3af;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .cat-btn:hover { color: #ffffff; border-color: #6b7280; }
+    .cat-btn.active { background: #C8102E; color: #ffffff; border-color: #C8102E; }
+
+    .search-input {
+      background: #16181d;
+      border: 1px solid #32363f;
+      color: #f3f4f6;
+      font-size: 12.5px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      outline: none;
+      width: 100%;
+      max-width: 340px;
+    }
+    .search-input:focus { border-color: #C8102E; }
+
+    .sync-status {
+      font-size: 11.5px;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block; }
+
+    /* Cards de Conteúdo */
+    .panel-section { display: none; }
+    .panel-section.active { display: block; }
+
+    .data-card {
+      background: #202227;
+      border: 1px solid #32363f;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .data-card-header {
+      background: #16181d;
+      border-bottom: 1px solid #32363f;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .data-card-title { font-size: 14.5px; font-weight: 800; color: #ffffff; }
+    .data-card-sub { font-size: 11.5px; color: #9ca3af; }
+
+    .table-wrap { overflow-x: auto; }
+    table.stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 540px;
+    }
+    table.stats-table th {
+      background: #1b1d22;
+      color: #9ca3af;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 10px 10px;
+      text-align: left;
+      border-bottom: 1px solid #32363f;
+    }
+    table.stats-table th.center, table.stats-table td.center { text-align: center; }
+    table.stats-table td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #292d36;
+      color: #e5e7eb;
+    }
+    table.stats-table tr:last-child td { border-bottom: none; }
+    table.stats-table tr:hover td { background: #262930; }
+
+    /* Badges de Ranking e Equipe */
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 12px;
+      background: #16181d;
+      border: 1px solid #374151;
+      color: #d1d5db;
+    }
+    .rank-1 { background: rgba(245, 158, 11, 0.22); border-color: #f59e0b; color: #fbbf24; }
+    .rank-2 { background: rgba(209, 213, 219, 0.2); border-color: #9ca3af; color: #f3f4f6; }
+    .rank-3 { background: rgba(180, 83, 9, 0.22); border-color: #d97706; color: #fdba74; }
+
+    .team-flex { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; color: #d1d5db; }
+    .kit-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .cat-tag {
+      display: inline-block;
+      background: rgba(200, 16, 46, 0.16);
+      border: 1px solid rgba(200, 16, 46, 0.4);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .goals-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      font-weight: 900;
+      font-size: 13.5px;
+      padding: 3px 12px;
+      border-radius: 8px;
+      min-width: 44px;
+    }
+
+    /* Cartões e Status Disciplinar */
+    .card-icon-y {
+      display: inline-block;
+      background: #facc15;
+      color: #111827;
+      font-weight: 900;
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      min-width: 26px;
+    }
+    .card-icon-r {
+      display: inline-block;
+      background: #ef4444;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      min-width: 26px;
+    }
+    .status-disc {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .disc-ok { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .disc-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .disc-susp { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+
+    .empty-msg {
+      text-align: center;
+      padding: 26px 16px;
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    .rule-note {
+      background: #202227;
+      border: 1px solid #32363f;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 12px;
+      color: #9ca3af;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- Cabeçalho -->
+    <div class="page-header">
+      <div>
+        <span class="badge-top">⚽ Estatísticas &amp; Disciplina • Temporada 2027</span>
+        <h1 class="page-title">Artilharia &amp; Controle de Cartões</h1>
+        <p class="page-sub">Ranking de goleadores, atletas pendurados e controle automático de suspensões</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn-nav" href="https://app.notion.com/p/Tabela-de-Jogos-Resultados-4280355c533680b0a45fe7f8270b0487?source=copy_link" target="_top">📅 Tabela de Jogos</a>
+        <a class="btn-nav" href="https://app.notion.com/p/Classifica-o-4280355c533680bb82f7fea01de235ba?source=copy_link" target="_top">📊 Classificação</a>
+      </div>
+    </div>
+
+    <!-- Abas Principais -->
+    <div class="main-tabs">
+      <button class="main-tab-btn active" onclick="trocarPainel('artilharia', this)">⚽ Ranking de Artilharia</button>
+      <button class="main-tab-btn" onclick="trocarPainel('cartoes', this)">🟨🟥 Controle Disciplinar (Cartões)</button>
+    </div>
+
+    <!-- Barra de Filtros -->
+    <div class="filter-bar">
+      <div class="filter-row">
+        <div class="filter-pills" id="catPills">
+          <button class="cat-btn active" onclick="setCategoria('TODAS', this)">Todas</button>
+          <button class="cat-btn" onclick="setCategoria('Sub-07', this)">Sub-07</button>
+          <button class="cat-btn" onclick="setCategoria('Sub-09', this)">Sub-09</button>
+          <button class="cat-btn" onclick="setCategoria('Sub-11', this)">Sub-11</button>
+          <button class="cat-btn" onclick="setCategoria('Sub-13', this)">Sub-13</button>
+          <button class="cat-btn" onclick="setCategoria('Sub-15/17', this)">Sub-15/17</button>
+        </div>
+        <div class="sync-status">
+          <span class="dot-live"></span>
+          <span id="statusSync">Sincronizado com Planilha Oficial</span>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <input type="text" id="inputBusca" class="search-input" placeholder="🔍 Buscar atleta ou equipe..." oninput="renderizarTudo()" />
+        <span style="font-size:11.5px; color:#9ca3af;" id="resumoContagem">Carregando dados...</span>
+      </div>
+    </div>
+
+    <!-- PAINEL 1: ARTILHARIA -->
+    <div id="painel-artilharia" class="panel-section active">
+      <div class="data-card">
+        <div class="data-card-header">
+          <span class="data-card-title">🏆 Goleadores da Liga Rubro-Negra 2027</span>
+          <span class="data-card-sub">Ordenado por total de gols marcados</span>
+        </div>
+        <div class="table-wrap">
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th class="center" style="width:64px;">Pos</th>
+                <th>Atleta</th>
+                <th>Equipe</th>
+                <th class="center">Categoria</th>
+                <th class="center" style="width:90px;">Gols</th>
+              </tr>
+            </thead>
+            <tbody id="corpoArtilharia"></tbody>
+          </table>
+        </div>
+        <div id="vazioArtilharia" class="empty-msg" style="display:none;">
+          Nenhum gol registrado para o filtro selecionado.
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINEL 2: CARTÕES E SUSPENSÕES -->
+    <div id="painel-cartoes" class="panel-section">
+      <div class="data-card">
+        <div class="data-card-header">
+          <span class="data-card-title">📋 Situação Disciplinar dos Atletas</span>
+          <span class="data-card-sub">Controle automático de cartões acumulados</span>
+        </div>
+        <div class="table-wrap">
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th>Atleta</th>
+                <th>Equipe</th>
+                <th class="center">Categoria</th>
+                <th class="center">Amarelos</th>
+                <th class="center">Vermelhos</th>
+                <th class="center">Status Disciplinar</th>
+              </tr>
+            </thead>
+            <tbody id="corpoCartoes"></tbody>
+          </table>
+        </div>
+        <div id="vazioCartoes" class="empty-msg" style="display:none;">
+          Nenhum cartão registrado para o filtro selecionado.
+        </div>
+      </div>
+    </div>
+
+    <!-- Nota de Regulamento -->
+    <div class="rule-note">
+      <strong>Critério Disciplinar:</strong> O atleta que acumular <strong>3 cartões amarelos</strong> ou receber <strong>1 cartão vermelho</strong> cumpre suspensão automática na partida seguinte da sua categoria. Com 2 cartões amarelos, o atleta entra em estado de alerta (<strong>Pendurado</strong>).
+    </div>
+
+  </div>
+
+  <script>
+    const SHEET_ID = "1p6Ot1j1WMNceWCsHB483ZxDRtYzC56vzNdV_SI-L0qU";
+    const SHEET_NAME = "Notion_Artilharia_Cartoes";
+
+    let listaArtilheiros = [];
+    let listaCartoes = [];
+    let categoriaAtiva = "TODAS";
+    let abaAtiva = "artilharia";
+
+    function getCorUniforme(equipe) {
+      const nome = String(equipe).toLowerCase();
+      if (nome.includes("são cristóvão") || nome.includes("sao cristovao")) return "#C8102E";
+      if (nome.includes("zona sul")) return "#111111";
+      if (nome.includes("uruguai")) return "#007A3D";
+      if (nome.includes("mocambinho")) return "#FFFFFF";
+      if (nome.includes("timon")) return "#0F2C59";
+      if (nome.includes("mista") || nome.includes("seleção")) return "#D4AF37";
+      return "#6b7280";
+    }
+
+    const FALLBACK_ARTILHEIROS = [
+      { atleta: "Enzo Gabriel Alves", equipe: "São Cristóvão A", cat: "Sub-07", gols: 2 },
+      { atleta: "Heitor Mendes Costa", equipe: "Zona Sul", cat: "Sub-07", gols: 2 },
+      { atleta: "Lucas Miguel Rocha", equipe: "São Cristóvão A", cat: "Sub-07", gols: 1 },
+      { atleta: "Pedro Henrique Vale", equipe: "São Cristóvão B", cat: "Sub-07", gols: 1 }
+    ];
+
+    const FALLBACK_CARTOES = [
+      { atleta: "Lucas Miguel Rocha", equipe: "São Cristóvão A", cat: "Sub-07", amarelos: 1, vermelhos: 0, status: "LIBERADO" }
+    ];
+
+    function trocarPainel(painel, btn) {
+      abaAtiva = painel;
+      document.querySelectorAll(".main-tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".panel-section").forEach(p => p.classList.remove("active"));
+      document.getElementById("painel-" + painel).classList.add("active");
+      renderizarTudo();
+    }
+
+    function setCategoria(cat, btn) {
+      categoriaAtiva = cat;
+      document.querySelectorAll("#catPills .cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderizarTudo();
+    }
+
+    function getStatusBadgeClass(statusTexto) {
+      const s = String(statusTexto).toUpperCase();
+      if (s.includes("SUSPENSO")) return "disc-susp";
+      if (s.includes("PENDURADO")) return "disc-warn";
+      return "disc-ok";
+    }
+
+    function renderizarTudo() {
+      const termo = document.getElementById("inputBusca").value.trim().toLowerCase();
+
+      // Filtrar Artilharia
+      const artFiltrados = listaArtilheiros.filter(item => {
+        const matchCat = (categoriaAtiva === "TODAS") || (item.cat.toLowerCase() === categoriaAtiva.toLowerCase());
+        const matchBusca = !termo || item.atleta.toLowerCase().includes(termo) || item.equipe.toLowerCase().includes(termo);
+        return matchCat && matchBusca;
+      });
+
+      const tbodyArt = document.getElementById("corpoArtilharia");
+      const vazioArt = document.getElementById("vazioArtilharia");
+      tbodyArt.innerHTML = "";
+
+      if (artFiltrados.length === 0) {
+        vazioArt.style.display = "block";
+      } else {
+        vazioArt.style.display = "none";
+        artFiltrados.forEach((item, idx) => {
+          const pos = idx + 1;
+          const rankClass = pos === 1 ? "rank-1" : (pos === 2 ? "rank-2" : (pos === 3 ? "rank-3" : ""));
+          const cor = getCorUniforme(item.equipe);
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td class="center"><span class="rank-badge ${rankClass}">${pos}º</span></td>
+            <td><strong style="color:#ffffff;">${item.atleta}</strong></td>
+            <td>
+              <div class="team-flex">
+                <span class="kit-dot" style="background-color:${cor};"></span>
+                <span>${item.equipe}</span>
+              </div>
+            </td>
+            <td class="center"><span class="cat-tag">${item.cat}</span></td>
+            <td class="center"><span class="goals-pill">⚽ ${item.gols}</span></td>
+          `;
+          tbodyArt.appendChild(tr);
+        });
+      }
+
+      // Filtrar Cartões
+      const cartFiltrados = listaCartoes.filter(item => {
+        const matchCat = (categoriaAtiva === "TODAS") || (item.cat.toLowerCase() === categoriaAtiva.toLowerCase());
+        const matchBusca = !termo || item.atleta.toLowerCase().includes(termo) || item.equipe.toLowerCase().includes(termo);
+        return matchCat && matchBusca;
+      });
+
+      const tbodyCart = document.getElementById("corpoCartoes");
+      const vazioCart = document.getElementById("vazioCartoes");
+      tbodyCart.innerHTML = "";
+
+      if (cartFiltrados.length === 0) {
+        vazioCart.style.display = "block";
+      } else {
+        vazioCart.style.display = "none";
+        cartFiltrados.forEach(item => {
+          const cor = getCorUniforme(item.equipe);
+          const discClass = getStatusBadgeClass(item.status);
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong style="color:#ffffff;">${item.atleta}</strong></td>
+            <td>
+              <div class="team-flex">
+                <span class="kit-dot" style="background-color:${cor};"></span>
+                <span>${item.equipe}</span>
+              </div>
+            </td>
+            <td class="center"><span class="cat-tag">${item.cat}</span></td>
+            <td class="center"><span class="card-icon-y">${item.amarelos}</span></td>
+            <td class="center"><span class="card-icon-r">${item.vermelhos}</span></td>
+            <td class="center"><span class="status-disc ${discClass}">${item.status}</span></td>
+          `;
+          tbodyCart.appendChild(tr);
+        });
+      }
+
+      // Atualiza contador superior conforme aba ativa
+      const resumo = document.getElementById("resumoContagem");
+      if (abaAtiva === "artilharia") {
+        resumo.textContent = `${artFiltrados.length} ${artFiltrados.length === 1 ? "artilheiro listado" : "artilheiros listados"}`;
+      } else {
+        resumo.textContent = `${cartFiltrados.length} ${cartFiltrados.length === 1 ? "atleta com registro disciplinar" : "atletas com registro disciplinar"}`;
+      }
+    }
+
+    async function carregarArtilhariaECartoes() {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
+      try {
+        const res = await fetch(url);
+        const text = await res.text();
+        const json = JSON.parse(text.substring(47).slice(0, -2));
+        const rawRows = json.table.rows.map(r => r.c.map(c => (c && c.v !== null && c.v !== undefined) ? c.v : ""));
+
+        const artTemp = [];
+        const cartTemp = [];
+
+        rawRows.forEach(r => {
+          // Colunas A:D -> Artilharia (0: Atleta, 1: Equipe, 2: Categoria, 3: Gols)
+          const artAtleta = String(r[0] || "").trim();
+          const artGols = parseInt(r[3], 10);
+          if (artAtleta &&
+              !artAtleta.includes("ARTILHARIA") &&
+              !artAtleta.includes("Painel oficial") &&
+              artAtleta.toLowerCase() !== "atleta" &&
+              !isNaN(artGols) && artGols > 0) {
+            artTemp.push({
+              atleta: artAtleta,
+              equipe: String(r[1] || "").trim(),
+              cat: String(r[2] || "").trim(),
+              gols: artGols
+            });
+          }
+
+          // Colunas F:K -> Cartões (5: Atleta, 6: Equipe, 7: Categoria, 8: Amarelos, 9: Vermelhos, 10: Status)
+          const cartAtleta = String(r[5] || "").trim();
+          const amar = parseInt(r[8], 10) || 0;
+          const verm = parseInt(r[9], 10) || 0;
+          if (cartAtleta &&
+              !cartAtleta.includes("CONTROLE DISCIPLINAR") &&
+              cartAtleta.toLowerCase() !== "atleta" &&
+              (amar > 0 || verm > 0)) {
+            let statusCalc = String(r[10] || "").trim();
+            if (!statusCalc) {
+              if (verm >= 1 || amar >= 3) statusCalc = "SUSPENSO (Cumprir 1 jogo)";
+              else if (amar === 2) statusCalc = "PENDURADO (2 Amarelos)";
+              else statusCalc = "LIBERADO";
+            }
+            cartTemp.push({
+              atleta: cartAtleta,
+              equipe: String(r[6] || "").trim(),
+              cat: String(r[7] || "").trim(),
+              amarelos: amar,
+              vermelhos: verm,
+              status: statusCalc
+            });
+          }
+        });
+
+        listaArtilheiros = artTemp.length > 0 ? artTemp : FALLBACK_ARTILHEIROS;
+        listaCartoes = cartTemp.length > 0 ? cartTemp : FALLBACK_CARTOES;
+        document.getElementById("statusSync").textContent = "Atualizado em tempo real • Planilha Oficial";
+      } catch (e) {
+        listaArtilheiros = FALLBACK_ARTILHEIROS;
+        listaCartoes = FALLBACK_CARTOES;
+        document.getElementById("statusSync").textContent = "Exibindo dados locais";
+      }
+
+      renderizarTudo();
+    }
+
+    carregarArtilhariaECartoes();
+  </script>
+</body>
+</html>
