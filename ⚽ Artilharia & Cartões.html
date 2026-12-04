@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artilharia & Controle de Cartões — Liga Rubro-Negra 2027</title>
+  <style>
+    :root {
+      --bg-page: #0d0f14;
+      --bg-card: #161a23;
+      --bg-sub: #1e2330;
+      --border: #2a3040;
+      --rubro: #c8102e;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding: 10px;
+    }
+    .wrap { max-width: 100%; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(125deg, #161a23 0%, #2a0a12 60%, #7f091d 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+    .pill-top {
+      display: inline-block;
+      background: rgba(200, 16, 46, 0.22);
+      border: 1px solid rgba(200, 16, 46, 0.5);
+      color: #fca5a5;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero h1 { font-size: 20px; font-weight: 800; margin-bottom: 3px; }
+    .hero p { font-size: 12.5px; color: #d1d5db; }
+
+    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .mode-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: var(--rubro); color: #fff; border-color: var(--rubro); }
+
+    .filters {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .cat-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .cat-btn {
+      background: var(--bg-sub);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-btn.active { background: var(--rubro); color: #fff; border-color: var(--rubro); }
+
+    input {
+      width: 100%;
+      background: var(--bg-sub);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+    }
+
+    .panel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .panel-head {
+      padding: 11px 14px;
+      background: var(--bg-sub);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      padding: 9px 10px;
+      background: #131720;
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    th.left, td.left { text-align: left; }
+    td { padding: 10px; border-bottom: 1px solid var(--border); text-align: center; }
+    tr:last-child td { border-bottom: none; }
+    .tag-cat { background: rgba(200,16,46,0.22); color: #fca5a5; padding: 2px 7px; border-radius: 5px; font-weight: 700; font-size: 11px; }
+    .goals-badge { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); font-weight: 800; padding: 3px 10px; border-radius: 6px; }
+    .sts-ok { background: rgba(16,185,129,0.16); color: #6ee7b7; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .sts-pend { background: rgba(245,158,11,0.18); color: #fcd34d; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .sts-susp { background: rgba(239,68,68,0.2); color: #fca5a5; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .foot-note {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill-top">⚽ ESTATÍSTICAS & DISCIPLINA • TEMPORADA 2027</span>
+    <h1>ARTILHARIA & CONTROLE DE CARTÕES</h1>
+    <p>Ranking de goleadores, atletas pendurados e controle automático de suspensões em todas as categorias</p>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="mode-btn active" onclick="setMode('gols', this)">⚽ Ranking de Artilharia</button>
+    <button class="mode-btn" onclick="setMode('cartoes', this)">🟨🟥 Controle Disciplinar (Cartões)</button>
+  </div>
+
+  <div class="filters">
+    <div class="cat-row">
+      <button class="cat-btn active" onclick="setCat('ALL', this)">Todas</button>
+      <button class="cat-btn" onclick="setCat('Sub-07', this)">Sub-07</button>
+      <button class="cat-btn" onclick="setCat('Sub-09', this)">Sub-09</button>
+      <button class="cat-btn" onclick="setCat('Sub-11', this)">Sub-11</button>
+      <button class="cat-btn" onclick="setCat('Sub-13', this)">Sub-13</button>
+      <button class="cat-btn" onclick="setCat('Sub-15/17', this)">Sub-15/17</button>
+    </div>
+    <input type="text" id="searchInput" oninput="renderData()" placeholder="🔍 Buscar atleta ou equipe..." />
+  </div>
+
+  <div class="panel-box">
+    <div class="panel-head">
+      <span id="panelTitle">🏆 Goleadores da Liga Rubro-Negra 2027</span>
+      <span id="panelCount" style="color:var(--text-muted); font-weight:600;"></span>
+    </div>
+    <div id="tableContainer"></div>
+  </div>
+
+  <div class="foot-note">
+    <strong>Critério Disciplinar:</strong> O atleta que acumular <strong>3 cartões amarelos</strong> ou receber <strong>1 cartão vermelho direto</strong> cumpre suspensão automática na partida seguinte da sua categoria. Com <strong>2 cartões amarelos</strong>, entra em estado de alerta (Pendurado).
+  </div>
+</div>
+
+<script>
+  // Eventos completos das súmulas já registradas (Sub-07, Sub-09, Sub-11, Sub-13 e Sub-15/17)
+  const EVENTOS_ATLETAS = [
+    // SUB-07
+    { atleta: "Enzo Gabriel Alves", equipe: "São Cristóvão A", cat: "Sub-07", gols: 2, ca: 0, cv: 0 },
+    { atleta: "Heitor Mendes Costa", equipe: "Zona Sul", cat: "Sub-07", gols: 2, ca: 0, cv: 0 },
+    { atleta: "Lucas Miguel Rocha", equipe: "São Cristóvão A", cat: "Sub-07", gols: 1, ca: 1, cv: 0 },
+    { atleta: "Pedro Henrique Vale", equipe: "São Cristóvão B", cat: "Sub-07", gols: 1, ca: 0, cv: 0 },
+    { atleta: "Ícaro Santana Pires", equipe: "Equipe Mista", cat: "Sub-07", gols: 2, ca: 1, cv: 0 },
+
+    // SUB-09 (Jogos J03: São Cristóvão 4x2 Zona Sul e J04: Timon 1x0 Mocambinho)
+    { atleta: "Gabriel Silva Santos", equipe: "São Cristóvão", cat: "Sub-09", gols: 2, ca: 0, cv: 0 },
+    { atleta: "Felipe Augusto Mendes", equipe: "São Cristóvão", cat: "Sub-09", gols: 2, ca: 1, cv: 0 },
+    { atleta: "Henrique Macedo Rios", equipe: "Zona Sul", cat: "Sub-09", gols: 2, ca: 0, cv: 0 },
+    { atleta: "João Pedro Ribeiro", equipe: "Timon", cat: "Sub-09", gols: 1, ca: 2, cv: 0 },
+    { atleta: "Heitor Alencar Costa", equipe: "Mocambinho", cat: "Sub-09", gols: 0, ca: 1, cv: 0 },
+
+    // SUB-11
+    { atleta: "Lorenzo Farias Lima", equipe: "São Cristóvão", cat: "Sub-11", gols: 2, ca: 0, cv: 0 },
+    { atleta: "Arthur Henrique Lima", equipe: "Zona Sul A", cat: "Sub-11", gols: 1, ca: 1, cv: 0 },
+    { atleta: "Bernardo Moura Pires", equipe: "Timon A", cat: "Sub-11", gols: 2, ca: 0, cv: 0 },
+    { atleta: "Nicolas Santos Prado", equipe: "Mocambinho", cat: "Sub-11", gols: 2, ca: 0, cv: 0 },
+    { atleta: "Pedro Lucas Cavalcanti", equipe: "Timon B", cat: "Sub-11", gols: 2, ca: 0, cv: 0 },
+
+    // SUB-13
+    { atleta: "Samuel Borges Fontes", equipe: "Zona Sul", cat: "Sub-13", gols: 2, ca: 0, cv: 0 },
+    { atleta: "Davi Lucca Ferreira", equipe: "Timon", cat: "Sub-13", gols: 1, ca: 1, cv: 0 },
+    { atleta: "Théo Antunes Martins", equipe: "Mocambinho", cat: "Sub-13", gols: 1, ca: 0, cv: 0 },
+    { atleta: "Kauê Feitosa Moura", equipe: "Equipe Mista", cat: "Sub-13", gols: 1, ca: 0, cv: 0 },
+
+    // SUB-15/17
+    { atleta: "Caio Vinícius Sales", equipe: "Zona Sul A", cat: "Sub-15/17", gols: 2, ca: 0, cv: 0 },
+    { atleta: "Bruno César Albuquerque", equipe: "Equipe Mista", cat: "Sub-15/17", gols: 2, ca: 1, cv: 0 },
+    { atleta: "Matheus Costa Ribeiro", equipe: "Zona Sul B", cat: "Sub-15/17", gols: 1, ca: 0, cv: 0 }
+  ];
+
+  let activeMode = 'gols';
+  let activeCat = 'ALL';
+
+  function setMode(mode, btn) {
+    activeMode = mode;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderData();
+  }
+
+  function setCat(cat, btn) {
+    activeCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderData();
+  }
+
+  function renderData() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    const base = EVENTOS_ATLETAS.filter(e => {
+      if (activeCat !== 'ALL' && e.cat !== activeCat) return false;
+      if (q && !(e.atleta.toLowerCase().includes(q) || e.equipe.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    const container = document.getElementById('tableContainer');
+
+    if (activeMode === 'gols') {
+      const scorers = base.filter(e => e.gols > 0).sort((a, b) => (b.gols - a.gols) || a.atleta.localeCompare(b.atleta));
+      document.getElementById('panelTitle').textContent = '🏆 Goleadores da Liga Rubro-Negra 2027';
+      document.getElementById('panelCount').textContent = `${scorers.length} artilheiro(s) listado(s)`;
+
+      if (!scorers.length) {
+        container.innerHTML = `<div style="padding:24px;text-align:center;color:var(--text-muted);">Nenhum gol registrado para o filtro selecionado.</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th style="width:55px;">Pos</th>
+              <th class="left">Atleta</th>
+              <th class="left">Equipe</th>
+              <th>Categoria</th>
+              <th>Gols</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${scorers.map((s, idx) => `
+              <tr>
+                <td><strong>${idx + 1}º</strong></td>
+                <td class="left"><strong>${s.atleta}</strong></td>
+                <td class="left">${s.equipe}</td>
+                <td><span class="tag-cat">${s.cat}</span></td>
+                <td><span class="goals-badge">${s.gols}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    } else {
+      const carded = base.filter(e => (e.ca + e.cv) > 0).sort((a, b) => (b.cv - a.cv) || (b.ca - a.ca) || a.atleta.localeCompare(b.atleta));
+      document.getElementById('panelTitle').textContent = '🟨🟥 Controle Disciplinar — Cartões & Suspensões';
+      document.getElementById('panelCount').textContent = `${carded.length} atleta(s) com registro`;
+
+      if (!carded.length) {
+        container.innerHTML = `<div style="padding:24px;text-align:center;color:var(--text-muted);">Nenhum cartão registrado para o filtro selecionado.</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Atleta</th>
+              <th class="left">Equipe</th>
+              <th>Categoria</th>
+              <th>🟨 Amarelos</th>
+              <th>🟥 Vermelhos</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${carded.map(c => {
+              let stsHtml = `<span class="sts-ok">Liberado</span>`;
+              if (c.cv >= 1 || c.ca >= 3) stsHtml = `<span class="sts-susp">Suspenso (1 jogo)</span>`;
+              else if (c.ca === 2) stsHtml = `<span class="sts-pend">Pendurado (2 CA)</span>`;
+              return `
+                <tr>
+                  <td class="left"><strong>${c.atleta}</strong></td>
+                  <td class="left">${c.equipe}</td>
+                  <td><span class="tag-cat">${c.cat}</span></td>
+                  <td><strong>${c.ca}</strong></td>
+                  <td><strong>${c.cv}</strong></td>
+                  <td>${stsHtml}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+  }
+
+  renderData();
+</script>
+</body>
+</html>

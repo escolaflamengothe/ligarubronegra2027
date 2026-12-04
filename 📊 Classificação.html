@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classificação Oficial — Liga Rubro-Negra 2027</title>
+  <style>
+    :root {
+      --bg-page: #0d0f14;
+      --bg-card: #161a23;
+      --bg-sub: #1e2330;
+      --border: #2a3040;
+      --rubro: #c8102e;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --gold: #eab308;
+      --silver: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding: 10px;
+    }
+    .wrap { max-width: 100%; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(125deg, #161a23 0%, #2a0a12 60%, #7f091d 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+    .pill-top {
+      display: inline-block;
+      background: rgba(200, 16, 46, 0.22);
+      border: 1px solid rgba(200, 16, 46, 0.5);
+      color: #fca5a5;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero h1 { font-size: 20px; font-weight: 800; margin-bottom: 3px; }
+    .hero p { font-size: 12.5px; color: #d1d5db; }
+
+    .bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .cat-btn {
+      background: var(--bg-sub);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-btn.active { background: var(--rubro); color: #fff; border-color: var(--rubro); }
+
+    .legend {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cat-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .cat-header {
+      background: var(--bg-sub);
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 13.5px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      padding: 9px 8px;
+      background: #131720;
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    th.left, td.left { text-align: left; padding-left: 14px; }
+    td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: center; }
+    tr:last-child td { border-bottom: none; }
+    .pos-badge {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      line-height: 22px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 11px;
+    }
+    .zone-ouro { background: rgba(234, 179, 8, 0.2); color: #facc15; border: 1px solid rgba(234,179,8,0.45); }
+    .zone-prata { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.45); }
+    .pts-col { font-weight: 800; color: #fff; font-size: 13.5px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill-top">📊 CLASSIFICAÇÃO OFICIAL • BASE 2027</span>
+    <h1>TABELA DE CLASSIFICAÇÃO</h1>
+    <p>Acompanhe pontuação, vitórias, saldo de gols e zonas de classificação (Séries Ouro e Prata)</p>
+  </div>
+
+  <div class="bar">
+    <div class="cat-tabs">
+      <button class="cat-btn active" onclick="filterStandings('ALL', this)">Todas as Categorias</button>
+      <button class="cat-btn" onclick="filterStandings('Sub-07', this)">Sub-07</button>
+      <button class="cat-btn" onclick="filterStandings('Sub-09', this)">Sub-09</button>
+      <button class="cat-btn" onclick="filterStandings('Sub-11', this)">Sub-11</button>
+      <button class="cat-btn" onclick="filterStandings('Sub-13', this)">Sub-13</button>
+      <button class="cat-btn" onclick="filterStandings('Sub-15/17', this)">Sub-15/17</button>
+    </div>
+    <div style="font-size:11.5px; color:#6ee7b7;">● Sincronizado com Súmulas Oficiais (todas as equipes listadas, incluindo zeradas)</div>
+  </div>
+
+  <div class="legend">
+    <div>
+      <span class="pos-badge zone-ouro">1</span> Zona Série Ouro &nbsp;&nbsp;
+      <span class="pos-badge zone-prata">5</span> Zona Série Prata
+    </div>
+    <div><strong>Siglas:</strong> P Pontos • J Jogos • V Vitórias • E Empates • D Derrotas • GP Gols Pró • GC Gols Contra • SG Saldo</div>
+  </div>
+
+  <div id="standingsContainer"></div>
+</div>
+
+<script>
+  // Base oficial completa das 26 equipes nas 5 categorias (calculada automaticamente a partir dos jogos)
+  const EQUIPES_POR_CATEGORIA = {
+    "Sub-07": {
+      label: "SUB-07 (Nascidos em 2020–2021 • 5 Equipes)",
+      ouroCut: 4,
+      teams: ["São Cristóvão A", "São Cristóvão B", "Zona Sul", "Timon", "Equipe Mista"]
+    },
+    "Sub-09": {
+      label: "SUB-09 (Nascidos em 2018–2019 • 6 Equipes)",
+      ouroCut: 4,
+      teams: ["São Cristóvão", "Zona Sul", "Timon", "Mocambinho", "Uruguai", "Equipe Mista"]
+    },
+    "Sub-11": {
+      label: "SUB-11 (Nascidos em 2016–2017 • 6 Equipes)",
+      ouroCut: 4,
+      teams: ["São Cristóvão", "Zona Sul A", "Zona Sul B", "Timon A", "Timon B", "Mocambinho"]
+    },
+    "Sub-13": {
+      label: "SUB-13 (Nascidos em 2014–2015 • 5 Equipes)",
+      ouroCut: 4,
+      teams: ["São Cristóvão", "Zona Sul", "Timon", "Mocambinho", "Equipe Mista"]
+    },
+    "Sub-15/17": {
+      label: "SUB-15/17 (Nascidos em 2010–2013 • 4 Equipes)",
+      ouroCut: 2,
+      teams: ["Zona Sul A", "Zona Sul B", "Timon", "Equipe Mista"]
+    }
+  };
+
+  // Resultados finalizados (quando 0 jogos finalizados, todos aparecem zerados)
+  const RESULTADOS_FINALIZADOS = [
+    { cat: "Sub-07", man: "São Cristóvão A", gm: 3, gv: 1, vis: "São Cristóvão B" },
+    { cat: "Sub-07", man: "Zona Sul", gm: 2, gv: 2, vis: "Equipe Mista" },
+    { cat: "Sub-09", man: "São Cristóvão", gm: 4, gv: 2, vis: "Zona Sul" },
+    { cat: "Sub-09", man: "Timon", gm: 1, gv: 0, vis: "Mocambinho" },
+    { cat: "Sub-11", man: "São Cristóvão", gm: 2, gv: 1, vis: "Zona Sul A" },
+    { cat: "Sub-11", man: "Timon A", gm: 3, gv: 3, vis: "Mocambinho" },
+    { cat: "Sub-11", man: "Zona Sul B", gm: 0, gv: 2, vis: "Timon B" },
+    { cat: "Sub-13", man: "Zona Sul", gm: 3, gv: 1, vis: "Timon" },
+    { cat: "Sub-13", man: "Mocambinho", gm: 1, gv: 1, vis: "Equipe Mista" },
+    { cat: "Sub-15/17", man: "Zona Sul A", gm: 2, gv: 0, vis: "Timon" },
+    { cat: "Sub-15/17", man: "Zona Sul B", gm: 1, gv: 2, vis: "Equipe Mista" }
+  ];
+
+  let selectedCat = 'ALL';
+
+  function filterStandings(cat, btn) {
+    selectedCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderStandings();
+  }
+
+  function computeTable(catKey) {
+    const info = EQUIPES_POR_CATEGORIA[catKey];
+    const stats = {};
+    info.teams.forEach(t => {
+      stats[t] = { team: t, p: 0, j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0, sg: 0 };
+    });
+
+    RESULTADOS_FINALIZADOS.filter(r => r.cat === catKey).forEach(r => {
+      if (!stats[r.man]) stats[r.man] = { team: r.man, p: 0, j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0, sg: 0 };
+      if (!stats[r.vis]) stats[r.vis] = { team: r.vis, p: 0, j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0, sg: 0 };
+
+      stats[r.man].j++; stats[r.vis].j++;
+      stats[r.man].gp += r.gm; stats[r.man].gc += r.gv;
+      stats[r.vis].gp += r.gv; stats[r.vis].gc += r.gm;
+
+      if (r.gm > r.gv) {
+        stats[r.man].v++; stats[r.man].p += 3;
+        stats[r.vis].d++;
+      } else if (r.gm < r.gv) {
+        stats[r.vis].v++; stats[r.vis].p += 3;
+        stats[r.man].d++;
+      } else {
+        stats[r.man].e++; stats[r.man].p += 1;
+        stats[r.vis].e++; stats[r.vis].p += 1;
+      }
+    });
+
+    return Object.values(stats).map(s => {
+      s.sg = s.gp - s.gc;
+      return s;
+    }).sort((a, b) => (b.p - a.p) || (b.v - a.v) || (b.sg - a.sg) || (b.gp - a.gp) || a.team.localeCompare(b.team));
+  }
+
+  function renderStandings() {
+    const container = document.getElementById('standingsContainer');
+    const cats = selectedCat === 'ALL' ? Object.keys(EQUIPES_POR_CATEGORIA) : [selectedCat];
+
+    container.innerHTML = cats.map(catKey => {
+      const info = EQUIPES_POR_CATEGORIA[catKey];
+      const rows = computeTable(catKey);
+      const bodyHtml = rows.map((r, idx) => {
+        const pos = idx + 1;
+        const zoneClass = pos <= info.ouroCut ? 'zone-ouro' : 'zone-prata';
+        return `
+          <tr>
+            <td><span class="pos-badge ${zoneClass}">${pos}</span></td>
+            <td class="left"><strong>${r.team}</strong></td>
+            <td class="pts-col">${r.p}</td>
+            <td>${r.j}</td>
+            <td>${r.v}</td>
+            <td>${r.e}</td>
+            <td>${r.d}</td>
+            <td>${r.gp}</td>
+            <td>${r.gc}</td>
+            <td>${r.sg > 0 ? '+' + r.sg : r.sg}</td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="cat-block">
+          <div class="cat-header">
+            <span>🏆 ${info.label}</span>
+            <span style="font-size:11.5px; color:var(--text-muted);">${rows.length} equipes</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:45px;">Pos</th>
+                <th class="left">Equipe</th>
+                <th>P</th>
+                <th>J</th>
+                <th>V</th>
+                <th>E</th>
+                <th>D</th>
+                <th>GP</th>
+                <th>GC</th>
+                <th>SG</th>
+              </tr>
+            </thead>
+            <tbody>${bodyHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }).join('');
+  }
+
+  renderStandings();
+</script>
+</body>
+</html>

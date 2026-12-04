@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equipes & Atletas Inscritos — Liga Rubro-Negra 2027</title>
+  <style>
+    :root {
+      --bg-page: #0d0f14;
+      --bg-card: #161a23;
+      --bg-sub: #1e2330;
+      --border: #2a3040;
+      --rubro: #c8102e;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding: 10px;
+    }
+    .wrap { max-width: 100%; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(125deg, #161a23 0%, #2a0a12 60%, #7f091d 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+    .pill-top {
+      display: inline-block;
+      background: rgba(200, 16, 46, 0.22);
+      border: 1px solid rgba(200, 16, 46, 0.5);
+      color: #fca5a5;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero h1 { font-size: 20px; font-weight: 800; margin-bottom: 3px; }
+    .hero p { font-size: 12.5px; color: #d1d5db; }
+
+    .view-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .view-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .view-btn.active { background: var(--rubro); color: #fff; border-color: var(--rubro); }
+
+    .filter-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .cat-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .cat-btn {
+      background: var(--bg-sub);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-btn.active { background: var(--rubro); color: #fff; border-color: var(--rubro); }
+
+    .search-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    input, select {
+      background: var(--bg-sub);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+    }
+    input { flex: 1 1 220px; }
+
+    .teams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .team-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .team-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .team-name { font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .grp-tag { background: var(--bg-sub); border: 1px solid var(--border); color: var(--text-muted); font-size: 11px; padding: 2px 8px; border-radius: 6px; }
+    .athlete-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-sub);
+      padding: 7px 10px;
+      border-radius: 7px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+    }
+    .year-badge {
+      background: rgba(200,16,46,0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(200,16,46,0.35);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .empty-msg { font-size: 12px; color: var(--text-muted); font-style: italic; padding: 6px 0; }
+
+    /* TABELA LISTA GERAL */
+    .list-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { background: var(--bg-sub); color: var(--text-muted); font-size: 11px; text-transform: uppercase; padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill-top">LIGA RUBRO-NEGRA 2027 • OFICIAL</span>
+    <h1>Equipes & Atletas Inscritos</h1>
+    <p>26 Equipes Confirmadas nas 5 Categorias • Conferência Pública por Categoria e Ano de Nascimento</p>
+  </div>
+
+  <div class="view-tabs">
+    <button class="view-btn active" onclick="setView('teams', this)">🛡️ Equipes por Categoria (26)</button>
+    <button class="view-btn" onclick="setView('list', this)">🏃 Lista Geral de Atletas</button>
+  </div>
+
+  <div class="filter-box">
+    <!-- Botão "Todas Categorias" removido conforme solicitado: inicia direto no Sub-07 -->
+    <div class="cat-row" id="catRow">
+      <button class="cat-btn active" onclick="setCat('Sub-07', this)">Sub-07 (2020–21)</button>
+      <button class="cat-btn" onclick="setCat('Sub-09', this)">Sub-09 (2018–19)</button>
+      <button class="cat-btn" onclick="setCat('Sub-11', this)">Sub-11 (2016–17)</button>
+      <button class="cat-btn" onclick="setCat('Sub-13', this)">Sub-13 (2014–15)</button>
+      <button class="cat-btn" onclick="setCat('Sub-15/17', this)">Sub-15/17 (2010–13)</button>
+    </div>
+    <div class="search-row">
+      <input type="text" id="searchInput" oninput="render()" placeholder="Buscar por nome do atleta, ano de nascimento ou equipe..." />
+      <select id="unitFilter" onchange="render()">
+        <option value="ALL">Todas as Unidades</option>
+        <option value="São Cristóvão">São Cristóvão</option>
+        <option value="Zona Sul">Zona Sul</option>
+        <option value="Mocambinho">Mocambinho</option>
+        <option value="Timon">Timon</option>
+        <option value="Uruguai">Uruguai</option>
+        <option value="Equipe Mista">Equipe Mista</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="contentArea"></div>
+</div>
+
+<script>
+  const CORES_UNIDADE = {
+    "São Cristóvão": "#c8102e",
+    "Zona Sul": "#111827",
+    "Mocambinho": "#059669",
+    "Timon": "#1d4ed8",
+    "Uruguai": "#9ca3af",
+    "Equipe Mista": "#eab308"
+  };
+
+  const EQUIPES = [
+    // SUB-07 (5)
+    { cat: "Sub-07", nome: "São Cristóvão A", unidade: "São Cristóvão", grupo: "Grupo Único" },
+    { cat: "Sub-07", nome: "São Cristóvão B", unidade: "São Cristóvão", grupo: "Grupo Único" },
+    { cat: "Sub-07", nome: "Zona Sul", unidade: "Zona Sul", grupo: "Grupo Único" },
+    { cat: "Sub-07", nome: "Timon", unidade: "Timon", grupo: "Grupo Único" },
+    { cat: "Sub-07", nome: "Equipe Mista", unidade: "Equipe Mista", grupo: "Grupo Único" },
+    // SUB-09 (6)
+    { cat: "Sub-09", nome: "São Cristóvão", unidade: "São Cristóvão", grupo: "Grupo A" },
+    { cat: "Sub-09", nome: "Zona Sul", unidade: "Zona Sul", grupo: "Grupo A" },
+    { cat: "Sub-09", nome: "Timon", unidade: "Timon", grupo: "Grupo A" },
+    { cat: "Sub-09", nome: "Mocambinho", unidade: "Mocambinho", grupo: "Grupo B" },
+    { cat: "Sub-09", nome: "Uruguai", unidade: "Uruguai", grupo: "Grupo B" },
+    { cat: "Sub-09", nome: "Equipe Mista", unidade: "Equipe Mista", grupo: "Grupo B" },
+    // SUB-11 (6)
+    { cat: "Sub-11", nome: "São Cristóvão", unidade: "São Cristóvão", grupo: "Grupo A" },
+    { cat: "Sub-11", nome: "Zona Sul A", unidade: "Zona Sul", grupo: "Grupo A" },
+    { cat: "Sub-11", nome: "Timon A", unidade: "Timon", grupo: "Grupo A" },
+    { cat: "Sub-11", nome: "Mocambinho", unidade: "Mocambinho", grupo: "Grupo B" },
+    { cat: "Sub-11", nome: "Zona Sul B", unidade: "Zona Sul", grupo: "Grupo B" },
+    { cat: "Sub-11", nome: "Timon B", unidade: "Timon", grupo: "Grupo B" },
+    // SUB-13 (5)
+    { cat: "Sub-13", nome: "São Cristóvão", unidade: "São Cristóvão", grupo: "Grupo Único" },
+    { cat: "Sub-13", nome: "Zona Sul", unidade: "Zona Sul", grupo: "Grupo Único" },
+    { cat: "Sub-13", nome: "Timon", unidade: "Timon", grupo: "Grupo Único" },
+    { cat: "Sub-13", nome: "Mocambinho", unidade: "Mocambinho", grupo: "Grupo Único" },
+    { cat: "Sub-13", nome: "Equipe Mista", unidade: "Equipe Mista", grupo: "Grupo Único" },
+    // SUB-15/17 (4)
+    { cat: "Sub-15/17", nome: "Zona Sul A", unidade: "Zona Sul", grupo: "Grupo Único" },
+    { cat: "Sub-15/17", nome: "Zona Sul B", unidade: "Zona Sul", grupo: "Grupo Único" },
+    { cat: "Sub-15/17", nome: "Timon", unidade: "Timon", grupo: "Grupo Único" },
+    { cat: "Sub-15/17", nome: "Equipe Mista", unidade: "Equipe Mista", grupo: "Grupo Único" }
+  ];
+
+  // Base pública de inscritos (sem dados internos/status e sem duplicidade)
+  const ATLETAS = [
+    { nome: "Enzo Gabriel Alves", ano: "2020", cat: "Sub-07", unidade: "São Cristóvão", equipe: "São Cristóvão A" },
+    { nome: "Lucas Miguel Rocha", ano: "2020", cat: "Sub-07", unidade: "São Cristóvão", equipe: "São Cristóvão A" },
+    { nome: "Pedro Henrique Vale", ano: "2021", cat: "Sub-07", unidade: "São Cristóvão", equipe: "São Cristóvão B" },
+    { nome: "Heitor Mendes Costa", ano: "2020", cat: "Sub-07", unidade: "Zona Sul", equipe: "Zona Sul" },
+    { nome: "Ícaro Santana Pires", ano: "2021", cat: "Sub-07", unidade: "Mocambinho", equipe: "Equipe Mista" },
+
+    { nome: "Gabriel Silva Santos", ano: "2018", cat: "Sub-09", unidade: "São Cristóvão", equipe: "São Cristóvão" },
+    { nome: "Felipe Augusto Mendes", ano: "2018", cat: "Sub-09", unidade: "São Cristóvão", equipe: "São Cristóvão" },
+    { nome: "Henrique Macedo Rios", ano: "2018", cat: "Sub-09", unidade: "Zona Sul", equipe: "Zona Sul" },
+    { nome: "João Pedro Ribeiro", ano: "2018", cat: "Sub-09", unidade: "Timon", equipe: "Timon" },
+    { nome: "Heitor Alencar Costa", ano: "2018", cat: "Sub-09", unidade: "Mocambinho", equipe: "Mocambinho" },
+
+    { nome: "Arthur Henrique Lima", ano: "2016", cat: "Sub-11", unidade: "Zona Sul", equipe: "Zona Sul A" },
+    { nome: "Bernardo Moura Pires", ano: "2016", cat: "Sub-11", unidade: "Timon", equipe: "Timon A" },
+    { nome: "Lorenzo Farias Lima", ano: "2016", cat: "Sub-11", unidade: "São Cristóvão", equipe: "São Cristóvão" },
+    { nome: "Nicolas Santos Prado", ano: "2016", cat: "Sub-11", unidade: "Mocambinho", equipe: "Mocambinho" },
+
+    { nome: "Davi Lucca Ferreira", ano: "2014", cat: "Sub-13", unidade: "Timon", equipe: "Timon" },
+    { nome: "Samuel Borges Fontes", ano: "2015", cat: "Sub-13", unidade: "Zona Sul", equipe: "Zona Sul" },
+    { nome: "Théo Antunes Martins", ano: "2014", cat: "Sub-13", unidade: "Mocambinho", equipe: "Mocambinho" },
+
+    { nome: "Matheus Costa Ribeiro", ano: "2011", cat: "Sub-15/17", unidade: "Mocambinho", equipe: "Equipe Mista" },
+    { nome: "Caio Vinícius Sales", ano: "2012", cat: "Sub-15/17", unidade: "Zona Sul", equipe: "Zona Sul A" }
+  ];
+
+  let activeView = 'teams';
+  let activeCat = 'Sub-07';
+
+  function setView(view, btn) {
+    activeView = view;
+    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  }
+
+  function setCat(cat, btn) {
+    activeCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  }
+
+  function render() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    const unit = document.getElementById('unitFilter').value;
+    const area = document.getElementById('contentArea');
+
+    if (activeView === 'teams') {
+      const teams = EQUIPES.filter(t => {
+        if (t.cat !== activeCat) return false;
+        if (unit !== 'ALL' && t.unidade !== unit) return false;
+        if (q) {
+          const teamMatch = t.nome.toLowerCase().includes(q);
+          const hasAthlete = ATLETAS.some(a => a.equipe === t.nome && a.cat === t.cat && (a.nome.toLowerCase().includes(q) || a.ano.includes(q)));
+          if (!teamMatch && !hasAthlete) return false;
+        }
+        return true;
+      });
+
+      area.innerHTML = `<div class="teams-grid">` + teams.map(t => {
+        const roster = ATLETAS.filter(a => a.cat === t.cat && a.equipe === t.nome);
+        const dotColor = CORES_UNIDADE[t.unidade] || '#c8102e';
+        const rosterHtml = roster.length
+          ? roster.map(a => `
+              <div class="athlete-row">
+                <span>${a.nome}</span>
+                <span class="year-badge">Nasc. ${a.ano}</span>
+              </div>
+            `).join('')
+          : `<div class="empty-msg">Elenco em fechamento pela secretaria da unidade.</div>`;
+
+        return `
+          <div class="team-card">
+            <div class="team-head">
+              <div class="team-name"><span class="dot" style="background:${dotColor}; border:1px solid #4b5563;"></span> ${t.nome}</div>
+              <span class="grp-tag">${t.grupo}</span>
+            </div>
+            ${rosterHtml}
+          </div>
+        `;
+      }).join('') + `</div>`;
+    } else {
+      // LISTA GERAL DE ATLETAS (Substituído Status por Ano de Nascimento)
+      const list = ATLETAS.filter(a => {
+        if (a.cat !== activeCat) return false;
+        if (unit !== 'ALL' && a.unidade !== unit) return false;
+        if (q && !(a.nome.toLowerCase().includes(q) || a.ano.includes(q) || a.equipe.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      area.innerHTML = `
+        <div class="list-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome do Atleta</th>
+                <th>Ano Nascimento</th>
+                <th>Categoria</th>
+                <th>Unidade</th>
+                <th>Equipe</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(a => `
+                <tr>
+                  <td><strong>${a.nome}</strong></td>
+                  <td><span class="year-badge">${a.ano}</span></td>
+                  <td>${a.cat}</td>
+                  <td>${a.unidade}</td>
+                  <td>${a.equipe}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+  }
+
+  render();
+</script>
+</body>
+</html>

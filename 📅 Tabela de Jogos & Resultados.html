@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabela de Jogos & Resultados — Liga Rubro-Negra 2027</title>
+  <style>
+    :root {
+      --bg-page: #0d0f14;
+      --bg-card: #161a23;
+      --bg-sub: #1e2330;
+      --border: #2a3040;
+      --rubro: #c8102e;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding: 10px;
+    }
+    .wrap { max-width: 100%; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(125deg, #161a23 0%, #2a0a12 60%, #7f091d 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+    .pill-top {
+      display: inline-block;
+      background: rgba(200, 16, 46, 0.22);
+      border: 1px solid rgba(200, 16, 46, 0.5);
+      color: #fca5a5;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero h1 { font-size: 20px; font-weight: 800; margin-bottom: 3px; }
+    .hero p { font-size: 12.5px; color: #d1d5db; }
+
+    .controls {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .cat-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .cat-btn {
+      background: var(--bg-sub);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-btn.active { background: var(--rubro); color: #fff; border-color: var(--rubro); }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    select, input {
+      background: var(--bg-sub);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+    input { flex: 1 1 200px; }
+
+    /* TABELA 100% ENCAIXADA SEM SCROLL HORIZONTAL */
+    .table-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .table-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th {
+      background: var(--bg-sub);
+      color: var(--text-muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      padding: 9px 6px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      word-wrap: break-word;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    .col-rod { width: 9%; }
+    .col-dt  { width: 13%; }
+    .col-cat { width: 9%; }
+    .col-man { width: 17%; text-align: right; font-weight: 700; }
+    .col-plc { width: 11%; }
+    .col-vis { width: 17%; text-align: left; font-weight: 700; }
+    .col-are { width: 14%; }
+    .col-sts { width: 10%; }
+
+    .tag-rod { background: var(--bg-sub); border: 1px solid var(--border); padding: 2px 6px; border-radius: 5px; font-size: 10.5px; }
+    .tag-cat { background: rgba(200,16,46,0.22); color: #fca5a5; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 10.5px; }
+    .score-box {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+    }
+    .score-vs {
+      display: inline-block;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+    .sts-fin { background: rgba(16,185,129,0.16); color: #6ee7b7; padding: 2px 6px; border-radius: 5px; font-size: 10px; font-weight: 700; }
+    .sts-age { background: rgba(245,158,11,0.16); color: #fcd34d; padding: 2px 6px; border-radius: 5px; font-size: 10px; font-weight: 700; }
+    .arena-link { color: #d1d5db; text-decoration: none; font-size: 11px; }
+    .arena-link:hover { color: #fca5a5; text-decoration: underline; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill-top">📅 CALENDÁRIO & PLACARES • TEMPORADA 2027</span>
+    <h1>TABELA DE JOGOS & RESULTADOS</h1>
+    <p>Todos os confrontos oficiais das 5 categorias, datas, horários, arenas e placares</p>
+  </div>
+
+  <div class="controls">
+    <div class="cat-row">
+      <button class="cat-btn active" onclick="setCat('ALL', this)">Todas</button>
+      <button class="cat-btn" onclick="setCat('Sub-07', this)">Sub-07</button>
+      <button class="cat-btn" onclick="setCat('Sub-09', this)">Sub-09</button>
+      <button class="cat-btn" onclick="setCat('Sub-11', this)">Sub-11</button>
+      <button class="cat-btn" onclick="setCat('Sub-13', this)">Sub-13</button>
+      <button class="cat-btn" onclick="setCat('Sub-15/17', this)">Sub-15/17</button>
+    </div>
+    <div class="filter-row">
+      <select id="rodadaFilter" onchange="renderGames()">
+        <option value="ALL">Todas as Rodadas</option>
+        <option value="Rodada 1">Rodada 1 (13/02)</option>
+        <option value="Rodada 2">Rodada 2 (20/02)</option>
+        <option value="Rodada 3">Rodada 3 (27/02)</option>
+        <option value="Rodada 4">Rodada 4 (06/03)</option>
+        <option value="Rodada 5">Rodada 5 (13/03)</option>
+      </select>
+      <select id="statusFilter" onchange="renderGames()">
+        <option value="ALL">Todos os Status</option>
+        <option value="Finalizado">Finalizados</option>
+        <option value="Agendado">Agendados</option>
+      </select>
+      <input type="text" id="searchInput" oninput="renderGames()" placeholder="🔍 Buscar equipe ou arena (ex: Timon, Zona Sul, De Resenha)..." />
+    </div>
+  </div>
+
+  <div class="table-box">
+    <div class="table-meta">
+      <strong id="countLabel">Exibindo partidas</strong>
+      <span style="color:var(--text-muted);">Clique na arena para abrir no Maps</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-rod">Rodada</th>
+          <th class="col-dt">Data / Hora</th>
+          <th class="col-cat">Cat.</th>
+          <th class="col-man">Mandante</th>
+          <th class="col-plc">Placar</th>
+          <th class="col-vis">Visitante</th>
+          <th class="col-are">Arena</th>
+          <th class="col-sts">Status</th>
+        </tr>
+      </thead>
+      <tbody id="gamesBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  // Base completa conectável à planilha Google Sheets (via CSV publicado) + fallback local completo
+  const SHEET_CSV_URL = ""; // Cole aqui o link CSV publicado da aba Notion_Jogos_Publico quando ativar o ao vivo
+
+  const JOGOS_COMPLETOS = [
+    // RODADA 1 - 13/02/2027 - ARENA DE RESENHA
+    { rod: "Rodada 1", dt: "13/02/2027", hr: "08:00", cat: "Sub-07", man: "São Cristóvão A", gm: "3", gv: "1", vis: "São Cristóvão B", arena: "Arena De Resenha", sts: "Finalizado" },
+    { rod: "Rodada 1", dt: "13/02/2027", hr: "08:45", cat: "Sub-07", man: "Zona Sul", gm: "2", gv: "2", vis: "Equipe Mista", arena: "Arena De Resenha", sts: "Finalizado" },
+    { rod: "Rodada 1", dt: "13/02/2027", hr: "09:30", cat: "Sub-09", man: "São Cristóvão", gm: "4", gv: "2", vis: "Zona Sul", arena: "Arena De Resenha", sts: "Finalizado" },
+    { rod: "Rodada 1", dt: "13/02/2027", hr: "10:15", cat: "Sub-09", man: "Timon", gm: "1", gv: "0", vis: "Mocambinho", arena: "Arena De Resenha", sts: "Finalizado" },
+    { rod: "Rodada 1", dt: "13/02/2027", hr: "11:00", cat: "Sub-11", man: "São Cristóvão", gm: "2", gv: "1", vis: "Zona Sul A", arena: "Arena De Resenha", sts: "Finalizado" },
+    { rod: "Rodada 1", dt: "13/02/2027", hr: "14:00", cat: "Sub-11", man: "Timon A", gm: "3", gv: "3", vis: "Mocambinho", arena: "Arena De Resenha", sts: "Finalizado" },
+    { rod: "Rodada 1", dt: "13/02/2027", hr: "14:45", cat: "Sub-11", man: "Zona Sul B", gm: "0", gv: "2", vis: "Timon B", arena: "Arena De Resenha", sts: "Finalizado" },
+    { rod: "Rodada 1", dt: "13/02/2027", hr: "15:30", cat: "Sub-13", man: "Zona Sul", gm: "3", gv: "1", vis: "Timon", arena: "Arena De Resenha", sts: "Finalizado" },
+    { rod: "Rodada 1", dt: "13/02/2027", hr: "16:15", cat: "Sub-13", man: "Mocambinho", gm: "1", gv: "1", vis: "Equipe Mista", arena: "Arena De Resenha", sts: "Finalizado" },
+    { rod: "Rodada 1", dt: "13/02/2027", hr: "17:00", cat: "Sub-15/17", man: "Zona Sul A", gm: "2", gv: "0", vis: "Timon", arena: "Arena De Resenha", sts: "Finalizado" },
+    { rod: "Rodada 1", dt: "13/02/2027", hr: "17:45", cat: "Sub-15/17", man: "Zona Sul B", gm: "1", gv: "2", vis: "Equipe Mista", arena: "Arena De Resenha", sts: "Finalizado" },
+
+    // RODADA 2 - 20/02/2027 - CAMPO INFANTIL ININGA / CT IDB
+    { rod: "Rodada 2", dt: "20/02/2027", hr: "08:00", cat: "Sub-07", man: "São Cristóvão A", gm: "", gv: "", vis: "Zona Sul", arena: "Campo Infantil Ininga", sts: "Agendado" },
+    { rod: "Rodada 2", dt: "20/02/2027", hr: "08:45", cat: "Sub-07", man: "São Cristóvão B", gm: "", gv: "", vis: "Equipe Mista", arena: "Campo Infantil Ininga", sts: "Agendado" },
+    { rod: "Rodada 2", dt: "20/02/2027", hr: "09:30", cat: "Sub-09", man: "Uruguai", gm: "", gv: "", vis: "São Cristóvão", arena: "Campo Infantil Ininga", sts: "Agendado" },
+    { rod: "Rodada 2", dt: "20/02/2027", hr: "10:15", cat: "Sub-09", man: "Zona Sul", gm: "", gv: "", vis: "Timon", arena: "Campo Infantil Ininga", sts: "Agendado" },
+    { rod: "Rodada 2", dt: "20/02/2027", hr: "11:00", cat: "Sub-11", man: "Uruguai", gm: "", gv: "", vis: "São Cristóvão", arena: "CT IDB", sts: "Agendado" },
+    { rod: "Rodada 2", dt: "20/02/2027", hr: "14:00", cat: "Sub-11", man: "Zona Sul A", gm: "", gv: "", vis: "Timon A", arena: "CT IDB", sts: "Agendado" },
+    { rod: "Rodada 2", dt: "20/02/2027", hr: "14:45", cat: "Sub-11", man: "Mocambinho", gm: "", gv: "", vis: "Zona Sul B", arena: "CT IDB", sts: "Agendado" },
+    { rod: "Rodada 2", dt: "20/02/2027", hr: "15:30", cat: "Sub-13", man: "Equipe Mista", gm: "", gv: "", vis: "Zona Sul", arena: "CT IDB", sts: "Agendado" },
+    { rod: "Rodada 2", dt: "20/02/2027", hr: "16:15", cat: "Sub-13", man: "Timon", gm: "", gv: "", vis: "Mocambinho", arena: "CT IDB", sts: "Agendado" },
+    { rod: "Rodada 2", dt: "20/02/2027", hr: "17:00", cat: "Sub-15/17", man: "Equipe Mista", gm: "", gv: "", vis: "Zona Sul A", arena: "CT IDB", sts: "Agendado" },
+    { rod: "Rodada 2", dt: "20/02/2027", hr: "17:45", cat: "Sub-15/17", man: "Timon", gm: "", gv: "", vis: "Zona Sul B", arena: "CT IDB", sts: "Agendado" },
+
+    // RODADA 3 - 27/02/2027 - OASIS ARENA (MOCAMBINHO)
+    { rod: "Rodada 3", dt: "27/02/2027", hr: "08:00", cat: "Sub-07", man: "Equipe Mista", gm: "", gv: "", vis: "São Cristóvão A", arena: "Oasis Arena", sts: "Agendado" },
+    { rod: "Rodada 3", dt: "27/02/2027", hr: "08:45", cat: "Sub-07", man: "São Cristóvão B", gm: "", gv: "", vis: "Zona Sul", arena: "Oasis Arena", sts: "Agendado" },
+    { rod: "Rodada 3", dt: "27/02/2027", hr: "09:30", cat: "Sub-09", man: "Mocambinho", gm: "", gv: "", vis: "Uruguai", arena: "Oasis Arena", sts: "Agendado" },
+    { rod: "Rodada 3", dt: "27/02/2027", hr: "10:15", cat: "Sub-09", man: "São Cristóvão", gm: "", gv: "", vis: "Timon", arena: "Oasis Arena", sts: "Agendado" },
+    { rod: "Rodada 3", dt: "27/02/2027", hr: "11:00", cat: "Sub-11", man: "Timon B", gm: "", gv: "", vis: "Uruguai", arena: "Oasis Arena", sts: "Agendado" },
+    { rod: "Rodada 3", dt: "27/02/2027", hr: "14:00", cat: "Sub-11", man: "São Cristóvão", gm: "", gv: "", vis: "Mocambinho", arena: "Oasis Arena", sts: "Agendado" },
+    { rod: "Rodada 3", dt: "27/02/2027", hr: "14:45", cat: "Sub-11", man: "Zona Sul A", gm: "", gv: "", vis: "Zona Sul B", arena: "Oasis Arena", sts: "Agendado" },
+    { rod: "Rodada 3", dt: "27/02/2027", hr: "15:30", cat: "Sub-13", man: "Zona Sul", gm: "", gv: "", vis: "Mocambinho", arena: "Oasis Arena", sts: "Agendado" },
+    { rod: "Rodada 3", dt: "27/02/2027", hr: "16:15", cat: "Sub-13", man: "Timon", gm: "", gv: "", vis: "Equipe Mista", arena: "Oasis Arena", sts: "Agendado" },
+    { rod: "Rodada 3", dt: "27/02/2027", hr: "17:00", cat: "Sub-15/17", man: "Zona Sul A", gm: "", gv: "", vis: "Zona Sul B", arena: "Oasis Arena", sts: "Agendado" },
+    { rod: "Rodada 3", dt: "27/02/2027", hr: "17:45", cat: "Sub-15/17", man: "Timon", gm: "", gv: "", vis: "Equipe Mista", arena: "Oasis Arena", sts: "Agendado" },
+
+    // RODADA 4 - 06/03/2027 - ARENA AZAMBUJA (TIMON) / CT IDB
+    { rod: "Rodada 4", dt: "06/03/2027", hr: "08:00", cat: "Sub-07", man: "Timon", gm: "", gv: "", vis: "São Cristóvão A", arena: "Arena Azambuja", sts: "Agendado" },
+    { rod: "Rodada 4", dt: "06/03/2027", hr: "08:45", cat: "Sub-07", man: "Zona Sul", gm: "", gv: "", vis: "São Cristóvão B", arena: "Arena Azambuja", sts: "Agendado" },
+    { rod: "Rodada 4", dt: "06/03/2027", hr: "09:30", cat: "Sub-09", man: "Zona Sul", gm: "", gv: "", vis: "Mocambinho", arena: "Arena Azambuja", sts: "Agendado" },
+    { rod: "Rodada 4", dt: "06/03/2027", hr: "10:15", cat: "Sub-09", man: "Timon", gm: "", gv: "", vis: "Uruguai", arena: "Arena Azambuja", sts: "Agendado" },
+    { rod: "Rodada 4", dt: "06/03/2027", hr: "11:00", cat: "Sub-11", man: "Timon A", gm: "", gv: "", vis: "Timon B", arena: "Arena Azambuja", sts: "Agendado" },
+    { rod: "Rodada 4", dt: "06/03/2027", hr: "14:00", cat: "Sub-13", man: "São Cristóvão", gm: "", gv: "", vis: "Timon", arena: "Arena Azambuja", sts: "Agendado" },
+    { rod: "Rodada 4", dt: "06/03/2027", hr: "15:00", cat: "Sub-15/17", man: "Timon", gm: "", gv: "", vis: "Zona Sul A", arena: "Arena Azambuja", sts: "Agendado" }
+  ];
+
+  let activeCat = 'ALL';
+
+  function setCat(cat, btn) {
+    activeCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGames();
+  }
+
+  function renderGames() {
+    const rod = document.getElementById('rodadaFilter').value;
+    const sts = document.getElementById('statusFilter').value;
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+
+    const filtered = JOGOS_COMPLETOS.filter(g => {
+      if (activeCat !== 'ALL' && g.cat !== activeCat) return false;
+      if (rod !== 'ALL' && g.rod !== rod) return false;
+      if (sts !== 'ALL' && g.sts !== sts) return false;
+      if (q && !(g.man.toLowerCase().includes(q) || g.vis.toLowerCase().includes(q) || g.arena.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    document.getElementById('countLabel').textContent = `Exibindo ${filtered.length} partida(s)`;
+    const tbody = document.getElementById('gamesBody');
+    tbody.innerHTML = filtered.map(g => {
+      const placarHtml = g.sts === 'Finalizado'
+        ? `<span class="score-box">${g.gm} x ${g.gv}</span>`
+        : `<span class="score-vs">vs</span>`;
+      const stsHtml = g.sts === 'Finalizado'
+        ? `<span class="sts-fin">Finalizado</span>`
+        : `<span class="sts-age">Agendado</span>`;
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.arena + ' Teresina')}`;
+      return `
+        <tr>
+          <td class="col-rod"><span class="tag-rod">${g.rod}</span></td>
+          <td class="col-dt"><strong>${g.dt}</strong><br><span style="color:var(--text-muted);font-size:11px;">${g.hr}</span></td>
+          <td class="col-cat"><span class="tag-cat">${g.cat}</span></td>
+          <td class="col-man">${g.man}</td>
+          <td class="col-plc">${placarHtml}</td>
+          <td class="col-vis">${g.vis}</td>
+          <td class="col-are"><a class="arena-link" href="${mapUrl}" target="_blank">📍 ${g.arena}</a></td>
+          <td class="col-sts">${stsHtml}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  renderGames();
+</script>
+</body>
+</html>
