@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artilharia & Cartões — Liga Rubro-Negra 2027</title>
+<style>
+  :root {
+    --bg-page: #191919;
+    --bg-card: #202227;
+    --bg-sub: #16181d;
+    --border: #2e323b;
+    --red: #C8102E;
+    --red-hover: #a50d25;
+    --gold: #f59e0b;
+    --silver: #9ca3af;
+    --bronze: #d97706;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  }
+
+  html, body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    padding: 12px;
+    line-height: 1.45;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  /* HERO HEADER */
+  .hero {
+    background: linear-gradient(135deg, #16181d 0%, #261317 65%, #4a0c16 100%);
+    border: 1px solid #3f2228;
+    border-left: 5px solid var(--red);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200, 16, 46, 0.22);
+    border: 1px solid rgba(200, 16, 46, 0.5);
+    color: #fca5a5;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+  }
+
+  .hero h1 {
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+  }
+
+  .hero p {
+    font-size: 13px;
+    color: #d1d5db;
+    margin-top: 3px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stat-box {
+    background: rgba(15, 17, 21, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 9px 14px;
+    text-align: center;
+    min-width: 92px;
+  }
+
+  .stat-val {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+    display: block;
+  }
+
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* BARRA DE FILTROS */
+  .controls-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .cat-pill {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    color: #d1d5db;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .cat-pill:hover {
+    border-color: var(--red);
+    color: #ffffff;
+  }
+
+  .cat-pill.active {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    color: #ffffff;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--red);
+  }
+
+  .view-toggle {
+    display: flex;
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .view-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+
+  .view-btn.active {
+    background: #2b303b;
+    color: #ffffff;
+  }
+
+  /* NOTA DISCIPLINAR (ART. 17) */
+  .rule-notice {
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 16px;
+    font-size: 12.5px;
+    color: #e5e7eb;
+  }
+
+  .rule-notice strong {
+    color: #fbbf24;
+  }
+
+  /* GRID DE SEÇÕES */
+  .grid-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .grid-panels.single-col {
+    grid-template-columns: 1fr;
+  }
+
+  @media (max-width: 860px) {
+    .grid-panels {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sec-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .sec-header {
+    background: var(--bg-sub);
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sec-header h2 {
+    font-size: 14.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .count-badge {
+    background: #282c35;
+    color: #d1d5db;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  /* TABELAS */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  thead th {
+    background: #1b1d22;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  thead th.center, tbody td.center {
+    text-align: center;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(46, 50, 59, 0.65);
+    transition: background 0.12s ease;
+  }
+
+  tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  tbody td {
+    padding: 10px 12px;
+    vertical-align: middle;
+  }
+
+  /* POSIÇÃO / MEDALHAS ARTILHARIA */
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 12px;
+    background: var(--bg-sub);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .rank-1 {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: rgba(245, 158, 11, 0.5);
+    color: #fbbf24;
+  }
+
+  .rank-2 {
+    background: rgba(156, 163, 175, 0.18);
+    border-color: rgba(156, 163, 175, 0.45);
+    color: #e5e7eb;
+  }
+
+  .rank-3 {
+    background: rgba(217, 119, 6, 0.18);
+    border-color: rgba(217, 119, 6, 0.45);
+    color: #f59e0b;
+  }
+
+  .athlete-name {
+    font-weight: 700;
+    color: #ffffff;
+    display: block;
+  }
+
+  .team-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #d1d5db;
+    margin-top: 2px;
+  }
+
+  .team-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    flex-shrink: 0;
+  }
+
+  .cat-tag {
+    display: inline-block;
+    background: #14161a;
+    border: 1px solid #2e333d;
+    color: #d1d5db;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+
+  .goals-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(200, 16, 46, 0.2);
+    border: 1px solid rgba(200, 16, 46, 0.45);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13.5px;
+  }
+
+  /* CARTÕES */
+  .card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 5px;
+    font-weight: 800;
+    font-size: 12px;
+  }
+
+  .card-yellow {
+    background: rgba(250, 204, 21, 0.2);
+    border: 1px solid #eab308;
+    color: #fde047;
+  }
+
+  .card-red {
+    background: rgba(239, 68, 68, 0.22);
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+  }
+
+  .card-zero {
+    color: #6b7280;
+    font-weight: 600;
+  }
+
+  .status-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .status-ok {
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #34d399;
+  }
+
+  .status-warn {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #fbbf24;
+  }
+
+  .status-alert {
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.42);
+    color: #fca5a5;
+  }
+
+  .empty-state {
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .footer-sync {
+    margin-top: 14px;
+    text-align: right;
+    font-size: 11.5px;
+    color: #6b7280;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- CABEÇALHO -->
+  <div class="hero">
+    <div>
+      <span class="hero-badge">Temporada 2027 • Estatísticas Oficiais</span>
+      <h1>⚽ Artilharia & Controle Disciplinar</h1>
+      <p>Ranking de goleadores e histórico de cartões atualizados em tempo real a partir das súmulas oficiais.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <span class="stat-val" id="kpi-gols">-</span>
+        <span class="stat-lbl">Gols</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val" id="kpi-amarelos" style="color:#fde047;">-</span>
+        <span class="stat-lbl">Amarelos</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val" id="kpi-vermelhos" style="color:#fca5a5;">-</span>
+        <span class="stat-lbl">Vermelhos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="controls-card">
+    <div class="cat-pills" id="cat-pills">
+      <button class="cat-pill active" data-cat="TODAS">Todas as Categorias</button>
+      <button class="cat-pill" data-cat="Sub-07">Sub-07</button>
+      <button class="cat-pill" data-cat="Sub-09">Sub-09</button>
+      <button class="cat-pill" data-cat="Sub-11">Sub-11</button>
+      <button class="cat-pill" data-cat="Sub-13">Sub-13</button>
+      <button class="cat-pill" data-cat="Sub-15/17">Sub-15/17</button>
+    </div>
+
+    <div class="filter-row">
+      <input type="text" id="search-input" class="search-input" placeholder="🔍 Buscar atleta ou equipe (ex: São Cristóvão, Timon, Zona Sul)...">
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="BOTH">Tudo</button>
+        <button class="view-btn" data-view="GOALS">⚽ Artilharia</button>
+        <button class="view-btn" data-view="CARDS">🟨 Cartões</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTA REGULAMENTO ART. 17 -->
+  <div class="rule-notice">
+    <strong>📌 Critério Disciplinar Pedagógico (Art. 17):</strong> Não há suspensão automática por acúmulo de cartões amarelos ou expulsão técnica simples (o atleta expulso sai apenas daquela partida e pode ser substituído). Os cartões são contabilizados como critério de desempate (<em>Fair Play</em>) e avaliados pela Coordenação Técnica apenas em casos de indisciplina grave.
+  </div>
+
+  <!-- PAINÉIS PRINCIPAIS -->
+  <div class="grid-panels" id="panels-grid">
+    <!-- PAINEL 1: ARTILHARIA -->
+    <div class="sec-card" id="panel-artilharia">
+      <div class="sec-header">
+        <h2>⚽ Ranking de Artilharia</h2>
+        <span class="count-badge" id="badge-artilharia">0 atletas</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center" style="width:48px;">#</th>
+              <th>Atleta / Equipe</th>
+              <th>Categoria</th>
+              <th class="center" style="width:72px;">Gols</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-artilharia">
+            <tr><td colspan="4" class="empty-state">Carregando ranking de artilharia...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PAINEL 2: CARTÕES -->
+    <div class="sec-card" id="panel-cartoes">
+      <div class="sec-header">
+        <h2>🟨 Controle de Cartões</h2>
+        <span class="count-badge" id="badge-cartoes">0 registros</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Atleta / Equipe</th>
+              <th>Categoria</th>
+              <th class="center" style="width:46px;" title="Cartões Amarelos">🟨</th>
+              <th class="center" style="width:46px;" title="Cartões Vermelhos">🟥</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-cartoes">
+            <tr><td colspan="5" class="empty-state">Carregando controle disciplinar...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-sync" id="sync-status">Sincronizado com Central Oficial • Liga Rubro-Negra 2027</div>
+</div>
+
+<script>
+  const SHEET_ID = '1p6Ot1j1WMNceWCsHB483ZxDRtYzC56vzNdV_SI-L0qU';
+  const SHEET_NAME = 'Notion_Artilharia_Cartoes';
+
+  let allScorers = [];
+  let allCards = [];
+  let selectedCat = 'TODAS';
+  let selectedView = 'BOTH';
+  let searchQuery = '';
+
+  function getTeamColor(teamName) {
+    const t = (teamName || '').toLowerCase();
+    if (t.includes('são cristóvão') || t.includes('sao cristovao') || t.includes('sede')) return '#C8102E';
+    if (t.includes('zona sul')) return '#111111';
+    if (t.includes('mocambinho')) return '#007A33';
+    if (t.includes('uruguai')) return '#9ca3af';
+    if (t.includes('timon')) return '#1d4ed8';
+    if (t.includes('mista') || t.includes('seleção')) return '#D4A017';
+    return '#6b7280';
+  }
+
+  function cellVal(cell) {
+    if (!cell) return '';
+    return (cell.f !== undefined && cell.f !== null) ? String(cell.f).trim() : (cell.v !== undefined && cell.v !== null ? String(cell.v).trim() : '');
+  }
+
+  function numVal(cell) {
+    if (!cell || cell.v === null || cell.v === undefined || cell.v === '') return 0;
+    const n = Number(cell.v);
+    return isNaN(n) ? 0 : n;
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderStatusBadge(rawStatus, yellows, reds) {
+    const st = (rawStatus || '').trim();
+    const lower = st.toLowerCase();
+    if (lower.includes('suspens') || lower.includes('análise') || lower.includes('analise') || reds > 0) {
+      return `<span class="status-pill status-alert">${escapeHtml(st || 'Avaliação Técnica')}</span>`;
+    }
+    if (lower.includes('atenção') || lower.includes('atencao') || yellows >= 2) {
+      return `<span class="status-pill status-warn">${escapeHtml(st || 'Apto (Atenção)')}</span>`;
+    }
+    return `<span class="status-pill status-ok">${escapeHtml(st || 'Apto para Jogo')}</span>`;
+  }
+
+  function renderTables() {
+    const q = searchQuery.toLowerCase().trim();
+
+    // Filtrar Artilharia
+    const filteredScorers = allScorers.filter(item => {
+      const matchCat = selectedCat === 'TODAS' || item.categoria.toLowerCase() === selectedCat.toLowerCase();
+      const matchSearch = !q || item.atleta.toLowerCase().includes(q) || item.equipe.toLowerCase().includes(q);
+      return matchCat && matchSearch && item.gols > 0;
+    }).sort((a, b) => b.gols - a.gols || a.atleta.localeCompare(b.atleta));
+
+    // Filtrar Cartões
+    const filteredCards = allCards.filter(item => {
+      const matchCat = selectedCat === 'TODAS' || item.categoria.toLowerCase() === selectedCat.toLowerCase();
+      const matchSearch = !q || item.atleta.toLowerCase().includes(q) || item.equipe.toLowerCase().includes(q);
+      return matchCat && matchSearch && (item.amarelos > 0 || item.vermelhos > 0);
+    }).sort((a, b) => (b.vermelhos - a.vermelhos) || (b.amarelos - a.amarelos) || a.atleta.localeCompare(b.atleta));
+
+    // Atualizar KPIs conforme filtro atual
+    const totalGols = filteredScorers.reduce((acc, cur) => acc + cur.gols, 0);
+    const totalAmarelos = filteredCards.reduce((acc, cur) => acc + cur.amarelos, 0);
+    const totalVermelhos = filteredCards.reduce((acc, cur) => acc + cur.vermelhos, 0);
+
+    document.getElementById('kpi-gols').textContent = totalGols;
+    document.getElementById('kpi-amarelos').textContent = totalAmarelos;
+    document.getElementById('kpi-vermelhos').textContent = totalVermelhos;
+
+    document.getElementById('badge-artilharia').textContent = `${filteredScorers.length} ${filteredScorers.length === 1 ? 'atleta' : 'atletas'}`;
+    document.getElementById('badge-cartoes').textContent = `${filteredCards.length} ${filteredCards.length === 1 ? 'registro' : 'registros'}`;
+
+    // Renderizar Corpo Artilharia
+    const tbodyArt = document.getElementById('tbody-artilharia');
+    if (filteredScorers.length === 0) {
+      tbodyArt.innerHTML = `<tr><td colspan="4" class="empty-state">Nenhum gol registrado para o filtro selecionado.</td></tr>`;
+    } else {
+      let currentRank = 0;
+      let prevGoals = null;
+      tbodyArt.innerHTML = filteredScorers.map((item, idx) => {
+        if (item.gols !== prevGoals) {
+          currentRank = idx + 1;
+          prevGoals = item.gols;
+        }
+        let rankDisplay = `${currentRank}º`;
+        let rankClass = 'rank-badge';
+        if (currentRank === 1) { rankDisplay = '🥇'; rankClass += ' rank-1'; }
+        else if (currentRank === 2) { rankDisplay = '🥈'; rankClass += ' rank-2'; }
+        else if (currentRank === 3) { rankDisplay = '🥉'; rankClass += ' rank-3'; }
+
+        return `
+          <tr>
+            <td class="center"><span class="${rankClass}">${rankDisplay}</span></td>
+            <td>
+              <span class="athlete-name">${escapeHtml(item.atleta)}</span>
+              <span class="team-line">
+                <span class="team-dot" style="background:${getTeamColor(item.equipe)};"></span>
+                ${escapeHtml(item.equipe)}
+              </span>
+            </td>
+            <td><span class="cat-tag">${escapeHtml(item.categoria)}</span></td>
+            <td class="center"><span class="goals-pill">${item.gols}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Renderizar Corpo Cartões
+    const tbodyCar = document.getElementById('tbody-cartoes');
+    if (filteredCards.length === 0) {
+      tbodyCar.innerHTML = `<tr><td colspan="5" class="empty-state">Nenhum cartão registrado para o filtro selecionado.</td></tr>`;
+    } else {
+      tbodyCar.innerHTML = filteredCards.map(item => `
+        <tr>
+          <td>
+            <span class="athlete-name">${escapeHtml(item.atleta)}</span>
+            <span class="team-line">
+              <span class="team-dot" style="background:${getTeamColor(item.equipe)};"></span>
+              ${escapeHtml(item.equipe)}
+            </span>
+          </td>
+          <td><span class="cat-tag">${escapeHtml(item.categoria)}</span></td>
+          <td class="center">
+            ${item.amarelos > 0 ? `<span class="card-icon card-yellow">${item.amarelos}</span>` : `<span class="card-zero">0</span>`}
+          </td>
+          <td class="center">
+            ${item.vermelhos > 0 ? `<span class="card-icon card-red">${item.vermelhos}</span>` : `<span class="card-zero">0</span>`}
+          </td>
+          <td>${renderStatusBadge(item.status, item.amarelos, item.vermelhos)}</td>
+        </tr>
+      `).join('');
+    }
+  }
+
+  function applyViewMode() {
+    const grid = document.getElementById('panels-grid');
+    const panelArt = document.getElementById('panel-artilharia');
+    const panelCar = document.getElementById('panel-cartoes');
+
+    if (selectedView === 'BOTH') {
+      grid.classList.remove('single-col');
+      panelArt.style.display = 'block';
+      panelCar.style.display = 'block';
+    } else if (selectedView === 'GOALS') {
+      grid.classList.add('single-col');
+      panelArt.style.display = 'block';
+      panelCar.style.display = 'none';
+    } else if (selectedView === 'CARDS') {
+      grid.classList.add('single-col');
+      panelArt.style.display = 'none';
+      panelCar.style.display = 'block';
+    }
+  }
+
+  // Eventos de Filtro
+  document.querySelectorAll('.cat-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedCat = btn.getAttribute('data-cat');
+      renderTables();
+    });
+  });
+
+  document.querySelectorAll('.view-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedView = btn.getAttribute('data-view');
+      applyViewMode();
+    });
+  });
+
+  document.getElementById('search-input').addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderTables();
+  });
+
+  // Callback Google Visualization API
+  window.handleSheetData = function(response) {
+    try {
+      if (!response || response.status !== 'ok' || !response.table) {
+        throw new Error('Resposta inválida da planilha.');
+      }
+
+      const rows = response.table.rows || [];
+      const scorers = [];
+      const cards = [];
+
+      rows.forEach(r => {
+        const c = r.c || [];
+        // Bloco Esquerdo (A..D): Atleta (0), Equipe (1), Categoria (2), Gols (3)
+        const artAtleta = cellVal(c[0]);
+        const artEquipe = cellVal(c[1]);
+        const artCat = cellVal(c[2]);
+        const artGols = numVal(c[3]);
+
+        if (artAtleta && artAtleta.toLowerCase() !== 'atleta' && !artAtleta.includes('RANKING') && !artAtleta.includes('ARTILHARIA')) {
+          scorers.push({
+            atleta: artAtleta,
+            equipe: artEquipe,
+            categoria: artCat,
+            gols: artGols
+          });
+        }
+
+        // Bloco Direito (F..K): Atleta (5), Equipe (6), Categoria (7), Amarelos (8), Vermelhos (9), Status (10)
+        const carAtleta = cellVal(c[5]);
+        const carEquipe = cellVal(c[6]);
+        const carCat = cellVal(c[7]);
+        const carAmarelos = numVal(c[8]);
+        const carVermelhos = numVal(c[9]);
+        const carStatus = cellVal(c[10]);
+
+        if (carAtleta && carAtleta.toLowerCase() !== 'atleta' && !carAtleta.includes('CONTROLE') && !carAtleta.includes('CARTÕES')) {
+          cards.push({
+            atleta: carAtleta,
+            equipe: carEquipe,
+            categoria: carCat,
+            amarelos: carAmarelos,
+            vermelhos: carVermelhos,
+            status: carStatus
+          });
+        }
+      });
+
+      allScorers = scorers;
+      allCards = cards;
+      renderTables();
+
+      const now = new Date();
+      document.getElementById('sync-status').textContent =
+        `Atualizado às ${now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} • Central Oficial Liga Rubro-Negra 2027`;
+    } catch (err) {
+      document.getElementById('tbody-artilharia').innerHTML =
+        `<tr><td colspan="4" class="empty-state">Não foi possível carregar os dados. Verifique se a planilha está compartilhada para leitura pública.</td></tr>`;
+      document.getElementById('tbody-cartoes').innerHTML =
+        `<tr><td colspan="5" class="empty-state">Aguardando sincronização com a planilha oficial.</td></tr>`;
+    }
+  };
+
+// Carregamento via JSONP (evita bloqueio de CORS no iframe do Notion)
+  (function loadGoogleSheet() {
+    const script = document.createElement('script');
+    const tqx = encodeURIComponent('out:json;responseHandler:handleSheetData');
+    script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(SHEET_NAME)}&tqx=${tqx}`;
+    script.onerror = function() {
+      const msgErro = 'Erro de conexão com o Google Sheets. Verifique se a planilha está compartilhada como "Qualquer pessoa com o link (Leitor)" e recarregue a página.';
+      document.getElementById('tbody-artilharia').innerHTML =
+        `<tr><td colspan="4" class="empty-state">${msgErro}</td></tr>`;
+      document.getElementById('tbody-cartoes').innerHTML =
+        `<tr><td colspan="5" class="empty-state">${msgErro}</td></tr>`;
+    };
+    document.body.appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
