@@ -513,6 +513,7 @@
     let golsB = 0;
     let eventosJogo = [];
     let contextoModal = null;
+    let jogoEncerrado = false;
 
     function desbloquear() {
       const val = document.getElementById("senhaEquipe").value.trim();
@@ -805,7 +806,7 @@
       window.print();
     }
 
-    async function encerrarPartida() {
+   async function encerrarPartida() {
       if (!confirm(`Confirmar encerramento da partida?\n\n${jogoAtual.equipeA} ${golsA} × ${golsB} ${jogoAtual.equipeB}\n\nIsso atualizará o status para Finalizado na classificação oficial.`)) return;
 
       const resumo = [...eventosJogo].reverse().map(e => `${e.tipo}: ${e.atleta} (${e.tempo})`).join(" | ");
@@ -828,9 +829,62 @@
             resumoEventos: resumo
           })
         });
-        document.getElementById("badgeStatusJogo").textContent = "✅ FINALIZADO";
-        carregarDadosPlanilha();
 
+        jogoEncerrado = true;
+        document.getElementById("badgeStatusJogo").textContent = "✅ FINALIZADO";
+        exibirTelaResultadoFinal();
+        carregarDadosPlanilha();
+      } catch (e) {
+        alert("Erro ao finalizar súmula na planilha. Verifique sua conexão.");
+      }
+    }
+
+    function exibirTelaResultadoFinal() {
+      document.getElementById("resMetaPartida").textContent = document.getElementById("metaPartida").textContent;
+      document.getElementById("resEquipeA").textContent = jogoAtual.equipeA;
+      document.getElementById("resEquipeB").textContent = jogoAtual.equipeB;
+      document.getElementById("resPlacarA").textContent = golsA;
+      document.getElementById("resPlacarB").textContent = golsB;
+
+      const boxRes = document.getElementById("resListaEventos");
+      if (eventosJogo.length === 0) {
+        boxRes.innerHTML = '<p style="font-size:13px; color:#9ca3af;">Nenhum gol ou cartão registrado nesta partida.</p>';
+      } else {
+        const cronologico = [...eventosJogo].reverse();
+        boxRes.innerHTML = cronologico.map(ev => {
+          const cls = ev.tipo === "GOL" ? "ev-gol" : (ev.tipo === "AMARELO" ? "ev-ama" : "ev-ver");
+          return `
+            <div class="event-item">
+              <div>
+                <span class="ev-badge ${cls}">${ev.tipo}</span>
+                <strong>${ev.atleta}</strong> <span style="color:#9ca3af;">(${ev.equipe})</span>
+              </div>
+              <span style="font-weight:800; color:#d1d5db;">⏱️ ${ev.tempo}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("areaJogoAtivo").style.display = "none";
+      document.getElementById("areaResultadoFinal").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function voltarParaCorrecao() {
+      // Volta para a tela de edição, mas mantém o status como Finalizado
+      jogoEncerrado = true;
+      document.getElementById("badgeStatusJogo").textContent = "✅ FINALIZADO (MODO CORREÇÃO)";
+      document.getElementById("areaResultadoFinal").style.display = "none";
+      document.getElementById("areaJogoAtivo").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function novaPartida() {
+      jogoEncerrado = false;
+      document.getElementById("areaResultadoFinal").style.display = "none";
+      document.getElementById("areaJogoAtivo").style.display = "none";
+      window.scrollTo(0, 0);
+    }
         if (confirm("Súmula encerrada e salva na planilha oficial! Deseja gerar/baixar o PDF da súmula assinada agora?")) {
           gerarPDFSumula();
         }
