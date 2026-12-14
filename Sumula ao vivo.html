@@ -390,4 +390,498 @@
             <button class="btn btn-dark" id="btnDesfazer" style="padding:6px 12px; font-size:12px;" onclick="desfazerUltimoEvento()" disabled>↩️ Desfazer Último Lançamento</button>
           </div>
           <div id="listaEventos">
-            <p style="font-size:13px; color:#9ca3af; margin-top:8px;">Nenhum gol
+            <p style="font-size:13px; color:#9ca3af; margin-top:8px;">Nenhum gol ou cartão registrado até o momento.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TELA DE RESULTADO FINAL (PÓS-ENCERRAMENTO) -->
+      <div id="areaResultadoFinal" style="display:none;">
+        <div class="scoreboard-card" style="border-top-color:#10b981;">
+          <div style="text-align:center; margin-bottom:14px;">
+            <span style="background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(16,185,129,0.35); padding:4px 12px; border-radius:999px; font-size:11px; font-weight:800; text-transform:uppercase;">
+              ✅ Partida Encerrada • Súmula Consolidada
+            </span>
+          </div>
+
+          <div class="match-meta" id="resMetaPartida"></div>
+
+          <div class="score-grid" style="margin-bottom:20px;">
+            <div class="team-box">
+              <h2 id="resEquipeA">Equipe A</h2>
+            </div>
+            <div>
+              <div class="score-number"><span id="resPlacarA">0</span> × <span id="resPlacarB">0</span></div>
+              <div style="font-size:11px; color:#9ca3af; margin-top:6px;">PLACAR FINAL OFICIAL</div>
+            </div>
+            <div class="team-box">
+              <h2 id="resEquipeB">Equipe B</h2>
+            </div>
+          </div>
+
+          <div style="background:#16181d; border:1px solid #2b2f38; border-radius:10px; padding:14px; margin-bottom:16px;">
+            <strong style="font-size:13px; color:#fff; display:block; margin-bottom:8px;">📋 Resumo dos Eventos da Partida</strong>
+            <div id="resListaEventos"></div>
+          </div>
+
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-blue" onclick="gerarPDFSumula()">📄 Gerar / Baixar PDF da Súmula</button>
+            <button class="btn btn-yellow" onclick="voltarParaCorrecao()">✏️ Corrigir Algum Detalhe (manter Encerrado)</button>
+            <button class="btn btn-dark" onclick="novaPartida()">🔄 Selecionar Outra Partida</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JANELA MODAL (DROP DE ATLETAS + TEMPO DE JOGO) -->
+  <div id="modalEvento" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-title" id="modalTitulo">Registrar Gol</div>
+      <div class="modal-sub" id="modalSubtitulo">Selecione o atleta e o tempo de jogo</div>
+
+      <label class="field-label">Atleta da Equipe</label>
+      <select id="modalSelectAtleta" class="input-std"></select>
+
+      <label class="field-label">Tempo de Jogo (Minuto / Período)</label>
+      <input type="text" id="modalTempoJogo" class="input-std" placeholder="Ex: 08' 1ºT ou 14 min" />
+
+      <div class="modal-footer">
+        <button class="btn btn-dark" onclick="fecharModal()">Cancelar</button>
+        <button class="btn btn-green" id="btnConfirmarEvento" onclick="confirmarEvento()">Confirmar Lançamento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCUMENTO FORMATADO PARA IMPRESSÃO / EXPORTAÇÃO EM PDF -->
+  <div id="areaImpressaoPDF">
+    <div class="pdf-header">
+      <div>
+        <div style="font-size:11px; letter-spacing:1px; color:#fca5a5; font-weight:800;">ESCOLA DE FUTEBOL FLAMENGO • TERESINA & TIMON</div>
+        <div style="font-size:20px; font-weight:900; margin-top:2px;">SÚMULA OFICIAL DE PARTIDA — LIGA RUBRO-NEGRA 2027</div>
+      </div>
+      <div style="text-align:right; font-size:11px;">
+        <div id="pdfDataHoraEmissao"></div>
+        <div style="font-weight:800; color:#fca5a5;">DOCUMENTO OFICIAL</div>
+      </div>
+    </div>
+
+    <div class="pdf-score-box">
+      <div id="pdfMetaJogo" style="font-size:12px; font-weight:700; color:#4b5563; margin-bottom:10px;"></div>
+      <div style="display:flex; justify-content:center; align-items:center; gap:24px; font-size:22px; font-weight:900;">
+        <span id="pdfEquipeA">EQUIPE A</span>
+        <span style="background:#111827; color:#fff; padding:6px 18px; border-radius:6px; -webkit-print-color-adjust:exact;" id="pdfPlacarFinal">0 × 0</span>
+        <span id="pdfEquipeB">EQUIPE B</span>
+      </div>
+      <div id="pdfStatusFinal" style="font-size:11px; font-weight:800; color:#059669; margin-top:8px;"></div>
+    </div>
+
+    <h4 style="font-size:13px; text-transform:uppercase; margin-top:16px; border-bottom:2px solid #C8102E; padding-bottom:4px;">Relatório Cronológico de Gols e Cartões</h4>
+    <table class="pdf-table">
+      <thead>
+        <tr>
+          <th style="width:15%;">Tempo</th>
+          <th style="width:15%;">Evento</th>
+          <th style="width:28%;">Equipe</th>
+          <th style="width:42%;">Atleta (Código)</th>
+        </tr>
+      </thead>
+      <tbody id="pdfTabelaEventos"></tbody>
+    </table>
+
+    <div style="margin-top:18px; font-size:12px;">
+      <strong>Mesário / Árbitro Responsável:</strong> <span id="pdfNomeMesario"></span>
+    </div>
+
+    <div class="pdf-signatures">
+      <div class="sig-line">Assinatura do Árbitro / Mesário Oficial</div>
+      <div class="sig-line">Coordenação Técnica — Liga Rubro-Negra</div>
+      <div class="sig-line" id="pdfSigEquipeA">Representante / Professor — Equipe A</div>
+      <div class="sig-line" id="pdfSigEquipeB">Representante / Professor — Equipe B</div>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzJ5znHhIR9FqqnNdhbXGKdvDX7K354I5Gjh5odsws3i-PHamdEyWBH0Led7Hf5hoaceA/exec";
+    const SENHA_OPERACIONAL = "2027";
+
+    let baseJogos = [];
+    let baseAtletas = [];
+    let jogoAtual = null;
+    let golsA = 0;
+    let golsB = 0;
+    let eventosJogo = [];
+    let contextoModal = null;
+    let jogoEncerrado = false;
+
+    function normalizarCategoria(texto) {
+      return String(texto || "")
+        .toLowerCase()
+        .replace(/[\s\-\/]/g, "")
+        .trim();
+    }
+
+    function desbloquear() {
+      const val = document.getElementById("senhaEquipe").value.trim();
+      if (val === SENHA_OPERACIONAL) {
+        document.getElementById("telaLogin").style.display = "none";
+        document.getElementById("painelOperacional").style.display = "block";
+        document.getElementById("statusConexao").textContent = "🟢 Conectado à Planilha Oficial";
+        carregarDadosPlanilha();
+      } else {
+        document.getElementById("erroSenha").style.display = "block";
+      }
+    }
+
+    async function carregarDadosPlanilha() {
+      const sel = document.getElementById("selectJogo");
+      sel.innerHTML = "<option>Carregando jogos da planilha...</option>";
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          sel.innerHTML = "<option>Erro: o Apps Script retornou HTML/login</option>";
+          return;
+        }
+
+        if (!data.ok) {
+          sel.innerHTML = `<option>Erro da API: ${data.erro || "desconhecido"}</option>`;
+          return;
+        }
+
+        baseJogos = Array.isArray(data.jogos) ? data.jogos : [];
+        baseAtletas = Array.isArray(data.atletas) ? data.atletas : [];
+        filtrarPartidas();
+      } catch (e) {
+        sel.innerHTML = `<option>Erro de rede: ${e.message}</option>`;
+      }
+    }
+
+    function filtrarPartidas() {
+      const cat = document.getElementById("filtroCat").value;
+      const sel = document.getElementById("selectJogo");
+      sel.innerHTML = "";
+
+      const catNorm = normalizarCategoria(cat);
+      const filtrados = baseJogos.filter(j => {
+        if (cat === "TODAS") return true;
+        const jCatNorm = normalizarCategoria(j.categoria);
+        return jCatNorm === catNorm || jCatNorm.includes(catNorm) || catNorm.includes(jCatNorm);
+      });
+
+      if (filtrados.length === 0) {
+        sel.innerHTML = `<option value=''>Nenhuma partida encontrada para ${cat}</option>`;
+        return;
+      }
+
+      filtrados.forEach(j => {
+        const opt = document.createElement("option");
+        opt.value = j.linha;
+        opt.textContent = `${j.rodada} • ${j.categoria} • ${j.equipeA} vs ${j.equipeB} (${j.status})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function iniciarSumula() {
+      const linhaSel = Number(document.getElementById("selectJogo").value);
+      jogoAtual = baseJogos.find(j => j.linha === linhaSel);
+      if (!jogoAtual) return alert("Selecione uma partida válida.");
+
+      const partesPlacar = String(jogoAtual.placar || "").split(/x|×/i);
+      golsA = parseInt(partesPlacar[0]) || 0;
+      golsB = parseInt(partesPlacar[1]) || 0;
+      eventosJogo = [];
+      jogoEncerrado = String(jogoAtual.status || "").toLowerCase().includes("finalizado");
+
+      document.getElementById("metaPartida").textContent = `${jogoAtual.rodada} • ${jogoAtual.data} (${jogoAtual.hora}) • ${jogoAtual.arena} • ${jogoAtual.categoria}`;
+      document.getElementById("nomeEquipeA").textContent = jogoAtual.equipeA;
+      document.getElementById("nomeEquipeB").textContent = jogoAtual.equipeB;
+      document.getElementById("placarA").textContent = golsA;
+      document.getElementById("placarB").textContent = golsB;
+      document.getElementById("badgeStatusJogo").textContent = jogoEncerrado ? "✅ FINALIZADO" : "● AO VIVO";
+
+      document.getElementById("areaResultadoFinal").style.display = "none";
+      document.getElementById("areaJogoAtivo").style.display = "block";
+      renderizarEventos();
+    }
+
+    function abrirModalEvento(lado, tipo) {
+      if (!jogoAtual) return;
+      const nomeEquipe = lado === "A" ? jogoAtual.equipeA : jogoAtual.equipeB;
+      contextoModal = { lado, tipo, nomeEquipe };
+
+      const titulos = { GOL: "⚽ Registrar Gol", AMARELO: "🟨 Cartão Amarelo", VERMELHO: "🟥 Cartão Vermelho" };
+      document.getElementById("modalTitulo").textContent = `${titulos[tipo]} — ${nomeEquipe}`;
+      document.getElementById("modalSubtitulo").textContent = `Categoria ${jogoAtual.categoria} • Selecione o atleta inscrito`;
+
+      const selAtleta = document.getElementById("modalSelectAtleta");
+      selAtleta.innerHTML = "";
+
+      const atletasEquipe = baseAtletas.filter(a => {
+        const catA = normalizarCategoria(a.categoria);
+        const catJ = normalizarCategoria(jogoAtual.categoria);
+        const eqA = String(a.equipe || "").toLowerCase().trim();
+        const eqJ = nomeEquipe.toLowerCase().trim();
+        return (catA === catJ || catA.includes(catJ) || catJ.includes(catA)) &&
+               (eqA.includes(eqJ) || eqJ.includes(eqA));
+      });
+
+      if (atletasEquipe.length > 0) {
+        atletasEquipe.forEach(a => {
+          const opt = document.createElement("option");
+          opt.value = `${a.nome} (${a.codigo})`;
+          opt.textContent = `${a.nome} • ${a.codigo}`;
+          selAtleta.appendChild(opt);
+        });
+      } else {
+        const opt = document.createElement("option");
+        opt.value = "Atleta Não Listado / Gol Contra";
+        opt.textContent = "Atleta Não Listado / Gol Contra";
+        selAtleta.appendChild(opt);
+      }
+
+      document.getElementById("modalTempoJogo").value = "";
+      document.getElementById("modalEvento").classList.add("open");
+    }
+
+    function fecharModal() {
+      document.getElementById("modalEvento").classList.remove("open");
+    }
+
+    async function confirmarEvento() {
+      const atleta = document.getElementById("modalSelectAtleta").value;
+      const tempo = document.getElementById("modalTempoJogo").value.trim() || "Não informado";
+      const btn = document.getElementById("btnConfirmarEvento");
+
+      btn.disabled = true;
+      btn.textContent = "Salvando...";
+
+      if (contextoModal.tipo === "GOL") {
+        if (contextoModal.lado === "A") golsA++;
+        else golsB++;
+        document.getElementById("placarA").textContent = golsA;
+        document.getElementById("placarB").textContent = golsB;
+      }
+
+      const registro = {
+        lado: contextoModal.lado,
+        equipe: contextoModal.nomeEquipe,
+        tipo: contextoModal.tipo,
+        atleta: atleta,
+        tempo: tempo
+      };
+      eventosJogo.unshift(registro);
+      renderizarEventos();
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            acao: "REGISTRAR_EVENTO",
+            idJogo: jogoAtual.idJogo || "",
+            linhaJogo: jogoAtual.linha,
+            rodada: jogoAtual.rodada,
+            categoria: jogoAtual.categoria,
+            equipeA: jogoAtual.equipeA,
+            equipeB: jogoAtual.equipeB,
+            equipeEvento: contextoModal.nomeEquipe,
+            atleta: atleta,
+            tipo: contextoModal.tipo,
+            tempo: tempo,
+            golsA: golsA,
+            golsB: golsB,
+            statusJogo: jogoEncerrado ? "Finalizado" : "Em Andamento"
+          })
+        });
+      } catch (e) {
+        alert("Aviso: Evento registrado na tela, mas houve falha de rede ao sincronizar com a planilha.");
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Confirmar Lançamento";
+      fecharModal();
+    }
+
+    async function desfazerUltimoEvento() {
+      if (eventosJogo.length === 0) return;
+      const ultimo = eventosJogo[0];
+      if (!confirm(`Deseja desfazer o último lançamento?\n\n${ultimo.tipo} — ${ultimo.atleta} (${ultimo.equipe})`)) return;
+
+      const btn = document.getElementById("btnDesfazer");
+      btn.disabled = true;
+      btn.textContent = "Desfazendo...";
+
+      eventosJogo.shift();
+      if (ultimo.tipo === "GOL") {
+        if (ultimo.lado === "A" && golsA > 0) golsA--;
+        if (ultimo.lado === "B" && golsB > 0) golsB--;
+        document.getElementById("placarA").textContent = golsA;
+        document.getElementById("placarB").textContent = golsB;
+      }
+      renderizarEventos();
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            acao: "DESFAZER_ULTIMO_EVENTO",
+            linhaJogo: jogoAtual.linha,
+            categoria: jogoAtual.categoria,
+            equipeA: jogoAtual.equipeA,
+            equipeB: jogoAtual.equipeB,
+            golsA: golsA,
+            golsB: golsB
+          })
+        });
+      } catch (e) {
+        alert("Aviso: Removido da tela, mas houve falha ao sincronizar exclusão na planilha.");
+      }
+
+      btn.textContent = "↩️ Desfazer Último Lançamento";
+      btn.disabled = eventosJogo.length === 0;
+    }
+
+    function renderizarEventos() {
+      const box = document.getElementById("listaEventos");
+      const btnDesfazer = document.getElementById("btnDesfazer");
+      btnDesfazer.disabled = eventosJogo.length === 0;
+
+      if (eventosJogo.length === 0) {
+        box.innerHTML = '<p style="font-size:13px; color:#9ca3af; margin-top:8px;">Nenhum gol ou cartão registrado até o momento.</p>';
+        return;
+      }
+
+      box.innerHTML = eventosJogo.map(ev => {
+        const cls = ev.tipo === "GOL" ? "ev-gol" : (ev.tipo === "AMARELO" ? "ev-ama" : "ev-ver");
+        return `
+          <div class="event-item">
+            <div>
+              <span class="ev-badge ${cls}">${ev.tipo}</span>
+              <strong>${ev.atleta}</strong> <span style="color:#9ca3af;">(${ev.equipe})</span>
+            </div>
+            <span style="font-weight:800; color:#d1d5db;">⏱️ ${ev.tempo}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function gerarPDFSumula() {
+      if (!jogoAtual) return;
+      const agora = new Date().toLocaleString("pt-BR");
+      const mesario = document.getElementById("nomeMesario").value.trim() || "Mesa Oficial Liga Rubro-Negra";
+
+      document.getElementById("pdfDataHoraEmissao").textContent = `Emitido em: ${agora}`;
+      document.getElementById("pdfMetaJogo").textContent = `${jogoAtual.rodada} • ${jogoAtual.categoria} • Data: ${jogoAtual.data} (${jogoAtual.hora}) • Local: ${jogoAtual.arena}`;
+      document.getElementById("pdfEquipeA").textContent = jogoAtual.equipeA;
+      document.getElementById("pdfEquipeB").textContent = jogoAtual.equipeB;
+      document.getElementById("pdfPlacarFinal").textContent = `${golsA} × ${golsB}`;
+      document.getElementById("pdfStatusFinal").textContent = jogoEncerrado ? "✅ FINALIZADO" : "● AO VIVO";
+      document.getElementById("pdfNomeMesario").textContent = mesario;
+      document.getElementById("pdfSigEquipeA").textContent = `Representante / Professor — ${jogoAtual.equipeA}`;
+      document.getElementById("pdfSigEquipeB").textContent = `Representante / Professor — ${jogoAtual.equipeB}`;
+
+      const tbody = document.getElementById("pdfTabelaEventos");
+      if (eventosJogo.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#6b7280;">Partida sem registros de gols ou cartões.</td></tr>';
+      } else {
+        const cronologico = [...eventosJogo].reverse();
+        tbody.innerHTML = cronologico.map(ev => `
+          <tr>
+            <td><strong>${ev.tempo}</strong></td>
+            <td>${ev.tipo}</td>
+            <td>${ev.equipe}</td>
+            <td>${ev.atleta}</td>
+          </tr>
+        `).join("");
+      }
+
+      window.print();
+    }
+
+    async function encerrarPartida() {
+      if (!confirm(`Confirmar encerramento da partida?\n\n${jogoAtual.equipeA} ${golsA} × ${golsB} ${jogoAtual.equipeB}\n\nIsso atualizará o status para Finalizado na classificação oficial.`)) return;
+
+      const resumo = [...eventosJogo].reverse().map(e => `${e.tipo}: ${e.atleta} (${e.tempo})`).join(" | ");
+      const mesario = document.getElementById("nomeMesario").value.trim() || "Mesa Oficial";
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            acao: "FINALIZAR_SUMULA",
+            idJogo: jogoAtual.idJogo || "",
+            linhaJogo: jogoAtual.linha,
+            rodada: jogoAtual.rodada,
+            categoria: jogoAtual.categoria,
+            arena: jogoAtual.arena,
+            equipeA: jogoAtual.equipeA,
+            equipeB: jogoAtual.equipeB,
+            golsA: golsA,
+            golsB: golsB,
+            mesario: mesario,
+            resumoEventos: resumo
+          })
+        });
+
+        jogoEncerrado = true;
+        document.getElementById("badgeStatusJogo").textContent = "✅ FINALIZADO";
+        exibirTelaResultadoFinal();
+        carregarDadosPlanilha();
+      } catch (e) {
+        alert("Erro ao finalizar súmula na planilha. Verifique sua conexão.");
+      }
+    }
+
+    function exibirTelaResultadoFinal() {
+      document.getElementById("resMetaPartida").textContent = document.getElementById("metaPartida").textContent;
+      document.getElementById("resEquipeA").textContent = jogoAtual.equipeA;
+      document.getElementById("resEquipeB").textContent = jogoAtual.equipeB;
+      document.getElementById("resPlacarA").textContent = golsA;
+      document.getElementById("resPlacarB").textContent = golsB;
+
+      const boxRes = document.getElementById("resListaEventos");
+      if (eventosJogo.length === 0) {
+        boxRes.innerHTML = '<p style="font-size:13px; color:#9ca3af;">Nenhum gol ou cartão registrado nesta partida.</p>';
+      } else {
+        const cronologico = [...eventosJogo].reverse();
+        boxRes.innerHTML = cronologico.map(ev => {
+          const cls = ev.tipo === "GOL" ? "ev-gol" : (ev.tipo === "AMARELO" ? "ev-ama" : "ev-ver");
+          return `
+            <div class="event-item">
+              <div>
+                <span class="ev-badge ${cls}">${ev.tipo}</span>
+                <strong>${ev.atleta}</strong> <span style="color:#9ca3af;">(${ev.equipe})</span>
+              </div>
+              <span style="font-weight:800; color:#d1d5db;">⏱️ ${ev.tempo}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("areaJogoAtivo").style.display = "none";
+      document.getElementById("areaResultadoFinal").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function voltarParaCorrecao() {
+      jogoEncerrado = true;
+      document.getElementById("badgeStatusJogo").textContent = "✅ FINALIZADO (MODO CORREÇÃO)";
+      document.getElementById("areaResultadoFinal").style.display = "none";
+      document.getElementById("areaJogoAtivo").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function novaPartida() {
+      jogoEncerrado = false;
+      document.getElementById("areaResultadoFinal").style.display = "none";
+      document.getElementById("areaJogoAtivo").style.display = "none";
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
