@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabela de Jogos — Liga Rubro-Negra 2027</title>
+  <style>
+    :root { --bg-page:#0d0f14; --bg-card:#161a23; --bg-sub:#1e2330; --border:#2a3040; --rubro:#c8102e; --text:#f3f4f6; --muted:#9ca3af; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-page); color: var(--text); padding: 14px; line-height: 1.45; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .aviso-temp {
+      background: rgba(245, 158, 11, 0.14); border: 1px solid #f59e0b; border-left: 4px solid #f59e0b;
+      color: #fde68a; padding: 11px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 14px;
+    }
+    .header { background: linear-gradient(125deg, #161a23 0%, #2a0a12 60%, #7f091d 100%); border: 1px solid #4b1822; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+    .header h1 { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 3px; }
+    .header p { font-size: 12.5px; color: #e5e7eb; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .f-btn { background: var(--bg-sub); color: var(--muted); border: 1px solid var(--border); padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .f-btn.active { background: var(--rubro); color: #fff; border-color: var(--rubro); }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 680px; }
+    th { text-align: left; padding: 11px 12px; background: var(--bg-sub); color: var(--muted); font-size: 11px; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+    td { padding: 11px 12px; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .b-cat { background: rgba(200,16,46,0.2); color: #fca5a5; border: 1px solid rgba(200,16,46,0.4); }
+    .b-fin { background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+    .b-age { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+    .placar { font-weight: 800; color: #fff; background: var(--bg-sub); padding: 3px 9px; border-radius: 6px; border: 1px solid var(--border); display: inline-block; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="aviso-temp">
+    ⚠️ Os resultados e nomes são apenas ilustrativos até que as equipes estejam formadas. Aguarde por mais atualizações em breve!
+  </div>
+
+  <div class="header">
+    <h1>📅 TABELA DE JOGOS &amp; RESULTADOS</h1>
+    <p>Liga Rubro-Negra 2027 • Abertura: 13/02/2027 • Grande Final: 29/05/2027</p>
+  </div>
+
+  <div class="filters" id="filtros">
+    <button class="f-btn active" onclick="filtrar('Todas', this)">Todas</button>
+    <button class="f-btn" onclick="filtrar('Sub-07', this)">Sub-07</button>
+    <button class="f-btn" onclick="filtrar('Sub-09', this)">Sub-09</button>
+    <button class="f-btn" onclick="filtrar('Sub-11', this)">Sub-11</button>
+    <button class="f-btn" onclick="filtrar('Sub-13', this)">Sub-13</button>
+    <button class="f-btn" onclick="filtrar('Sub-15/17', this)">Sub-15/17</button>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Rodada</th>
+          <th>Data / Horário</th>
+          <th>Arena</th>
+          <th>Cat.</th>
+          <th>Confronto (Exemplo)</th>
+          <th>Placar</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-jogos"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const jogosMock = [
+    { rodada: 'Rodada 1', data: '13/02 • 08:00', arena: 'Arena De Resenha', cat: 'Sub-07', eqA: 'Equipe Rubro A', eqB: 'Equipe Preto B', placar: '3 × 1', status: 'Finalizado' },
+    { rodada: 'Rodada 1', data: '13/02 • 08:40', arena: 'Arena De Resenha', cat: 'Sub-09', eqA: 'Equipe Ouro', eqB: 'Equipe Prata', placar: '2 × 2', status: 'Finalizado' },
+    { rodada: 'Rodada 1', data: '13/02 • 09:20', arena: 'Arena De Resenha', cat: 'Sub-11', eqA: 'Equipe Norte', eqB: 'Equipe Sul', placar: '1 × 0', status: 'Finalizado' },
+    { rodada: 'Rodada 1', data: '13/02 • 10:00', arena: 'Oasis Arena', cat: 'Sub-13', eqA: 'Equipe Leste', eqB: 'Equipe Oeste', placar: '4 × 2', status: 'Finalizado' },
+    { rodada: 'Rodada 2', data: '20/02 • 16:30', arena: 'CT IDB', cat: 'Sub-07', eqA: 'Equipe Verde', eqB: 'Equipe Rubro A', placar: 'vs', status: 'Agendado' },
+    { rodada: 'Rodada 2', data: '20/02 • 17:10', arena: 'CT IDB', cat: 'Sub-09', eqA: 'Equipe Azul', eqB: 'Equipe Ouro', placar: 'vs', status: 'Agendado' },
+    { rodada: 'Rodada 2', data: '20/02 • 17:50', arena: 'Arena Azambuja', cat: 'Sub-11', eqA: 'Equipe Sul', eqB: 'Equipe Branco', placar: 'vs', status: 'Agendado' },
+    { rodada: 'Rodada 2', data: '20/02 • 18:30', arena: 'Arena Azambuja', cat: 'Sub-15/17', eqA: 'Equipe Mista A', eqB: 'Equipe Mista B', placar: 'vs', status: 'Agendado' }
+  ];
+
+  function render(cat) {
+    const lista = cat === 'Todas' ? jogosMock : jogosMock.filter(j => j.cat === cat);
+    document.getElementById('tbody-jogos').innerHTML = lista.map(j => `
+      <tr>
+        <td><strong>${j.rodada}</strong></td>
+        <td>${j.data}</td>
+        <td>${j.arena}</td>
+        <td><span class="badge b-cat">${j.cat}</span></td>
+        <td><strong>${j.eqA}</strong> <span style="color:#9ca3af;">vs</span> <strong>${j.eqB}</strong></td>
+        <td><span class="placar">${j.placar}</span></td>
+        <td><span class="badge ${j.status === 'Finalizado' ? 'b-fin' : 'b-age'}">${j.status}</span></td>
+      </tr>
+    `).join('');
+  }
+
+  function filtrar(cat, btn) {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render(cat);
+  }
+  render('Todas');
+</script>
+</body>
+</html>

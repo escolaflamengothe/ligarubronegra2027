@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classificação — Liga Rubro-Negra 2027</title>
+  <style>
+    :root { --bg-page:#0d0f14; --bg-card:#161a23; --bg-sub:#1e2330; --border:#2a3040; --rubro:#c8102e; --text:#f3f4f6; --muted:#9ca3af; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-page); color: var(--text); padding: 14px; line-height: 1.45; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .aviso-temp {
+      background: rgba(245, 158, 11, 0.14); border: 1px solid #f59e0b; border-left: 4px solid #f59e0b;
+      color: #fde68a; padding: 11px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 14px;
+    }
+    .header { background: linear-gradient(125deg, #161a23 0%, #2a0a12 60%, #7f091d 100%); border: 1px solid #4b1822; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+    .header h1 { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 3px; }
+    .header p { font-size: 12.5px; color: #e5e7eb; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .f-btn { background: var(--bg-sub); color: var(--muted); border: 1px solid var(--border); padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .f-btn.active { background: var(--rubro); color: #fff; border-color: var(--rubro); }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 580px; }
+    th { text-align: center; padding: 11px 10px; background: var(--bg-sub); color: var(--muted); font-size: 11px; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+    th.left, td.left { text-align: left; }
+    td { text-align: center; padding: 11px 10px; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    .pos-ouro { color: #fbbf24; font-weight: 800; }
+    .pos-prata { color: #cbd5e1; font-weight: 800; }
+    .legenda { margin-top: 10px; font-size: 11.5px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="aviso-temp">
+    ⚠️ Os resultados e nomes são apenas ilustrativos até que as equipes estejam formadas. Aguarde por mais atualizações em breve!
+  </div>
+
+  <div class="header">
+    <h1>📊 CLASSIFICAÇÃO (OURO &amp; PRATA)</h1>
+    <p>Pontuação, vitórias, saldo de gols e zona de classificação — Temporada 2027</p>
+  </div>
+
+  <div class="filters">
+    <button class="f-btn active" onclick="renderCat('Sub-07', this)">Sub-07</button>
+    <button class="f-btn" onclick="renderCat('Sub-09', this)">Sub-09</button>
+    <button class="f-btn" onclick="renderCat('Sub-11', this)">Sub-11</button>
+    <button class="f-btn" onclick="renderCat('Sub-13', this)">Sub-13</button>
+    <button class="f-btn" onclick="renderCat('Sub-15/17', this)">Sub-15/17</button>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:46px;">Pos</th>
+          <th class="left">Equipe (Ilustrativa)</th>
+          <th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-class"></tbody>
+    </table>
+  </div>
+
+  <div class="legenda">
+    <span>🟡 Zona Série Ouro</span>
+    <span>⚪ Zona Série Prata</span>
+  </div>
+</div>
+
+<script>
+  const tabelaMock = {
+    'Sub-07': [
+      { pos:1, eq:'Equipe Rubro A', p:6, j:2, v:2, e:0, d:0, gp:7, gc:2, sg:'+5' },
+      { pos:2, eq:'Equipe Ouro', p:4, j:2, v:1, e:1, d:0, gp:4, gc:2, sg:'+2' },
+      { pos:3, eq:'Equipe Preto B', p:3, j:2, v:1, e:0, d:1, gp:3, gc:4, sg:'-1' },
+      { pos:4, eq:'Equipe Verde', p:1, j:2, v:0, e:1, d:1, gp:2, gc:4, sg:'-2' },
+      { pos:5, eq:'Equipe Azul', p:0, j:2, v:0, e:0, d:2, gp:1, gc:5, sg:'-4' }
+    ],
+    'Sub-09': [
+      { pos:1, eq:'Equipe Norte', p:6, j:2, v:2, e:0, d:0, gp:6, gc:1, sg:'+5' },
+      { pos:2, eq:'Equipe Sul', p:4, j:2, v:1, e:1, d:0, gp:4, gc:3, sg:'+1' },
+      { pos:3, eq:'Equipe Leste', p:3, j:2, v:1, e:0, d:1, gp:3, gc:3, sg:'0' },
+      { pos:4, eq:'Equipe Oeste', p:0, j:2, v:0, e:0, d:2, gp:2, gc:8, sg:'-6' }
+    ],
+    'Sub-11': [
+      { pos:1, eq:'Equipe Branco', p:6, j:2, v:2, e:0, d:0, gp:5, gc:0, sg:'+5' },
+      { pos:2, eq:'Equipe Rubro B', p:3, j:2, v:1, e:0, d:1, gp:3, gc:3, sg:'0' },
+      { pos:3, eq:'Equipe Mista', p:3, j:2, v:1, e:0, d:1, gp:2, gc:3, sg:'-1' },
+      { pos:4, eq:'Equipe Prata', p:0, j:2, v:0, e:0, d:2, gp:1, gc:5, sg:'-4' }
+    ],
+    'Sub-13': [
+      { pos:1, eq:'Equipe Rubro', p:6, j:2, v:2, e:0, d:0, gp:8, gc:3, sg:'+5' },
+      { pos:2, eq:'Equipe Azul', p:3, j:2, v:1, e:0, d:1, gp:4, gc:4, sg:'0' },
+      { pos:3, eq:'Equipe Verde', p:0, j:2, v:0, e:0, d:2, gp:1, gc:6, sg:'-5' }
+    ],
+    'Sub-15/17': [
+      { pos:1, eq:'Equipe Mista A', p:4, j:2, v:1, e:1, d:0, gp:4, gc:2, sg:'+2' },
+      { pos:2, eq:'Equipe Mista B', p:4, j:2, v:1, e:1, d:0, gp:3, gc:2, sg:'+1' },
+      { pos:3, eq:'Equipe Mista C', p:1, j:2, v:0, e:1, d:1, gp:2, gc:3, sg:'-1' },
+      { pos:4, eq:'Equipe Mista D', p:1, j:2, v:0, e:1, d:1, gp:1, gc:3, sg:'-2' }
+    ]
+  };
+
+  function renderCat(cat, btn) {
+    if (btn) {
+      document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    document.getElementById('tbody-class').innerHTML = tabelaMock[cat].map(r => `
+      <tr>
+        <td class="${r.pos <= 2 ? 'pos-ouro' : 'pos-prata'}">${r.pos}º</td>
+        <td class="left"><strong>${r.eq}</strong></td>
+        <td><strong>${r.p}</strong></td><td>${r.j}</td><td>${r.v}</td><td>${r.e}</td><td>${r.d}</td><td>${r.gp}</td><td>${r.gc}</td><td>${r.sg}</td>
+      </tr>
+    `).join('');
+  }
+  renderCat('Sub-07');
+</script>
+</body>
+</html>
