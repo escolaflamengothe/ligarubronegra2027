@@ -345,6 +345,43 @@
         <div class="scoreboard-card">
           <div class="match-meta" id="metaPartida">RODADA 1 • ARENA DE RESENHA • SUB-11</div>
 
+          <!-- TELA DE RESULTADO FINAL (PÓS-ENCERRAMENTO) -->
+      <div id="areaResultadoFinal" style="display:none;">
+        <div class="scoreboard-card" style="border-top-color:#10b981;">
+          <div style="text-align:center; margin-bottom:14px;">
+            <span style="background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(16,185,129,0.35); padding:4px 12px; border-radius:999px; font-size:11px; font-weight:800; text-transform:uppercase;">
+              ✅ Partida Encerrada • Súmula Consolidada
+            </span>
+          </div>
+
+          <div class="match-meta" id="resMetaPartida"></div>
+
+          <div class="score-grid" style="margin-bottom:20px;">
+            <div class="team-box">
+              <h2 id="resEquipeA">Equipe A</h2>
+            </div>
+            <div>
+              <div class="score-number"><span id="resPlacarA">0</span> × <span id="resPlacarB">0</span></div>
+              <div style="font-size:11px; color:#9ca3af; margin-top:6px;">PLACAR FINAL OFICIAL</div>
+            </div>
+            <div class="team-box">
+              <h2 id="resEquipeB">Equipe B</h2>
+            </div>
+          </div>
+
+          <div style="background:#16181d; border:1px solid #2b2f38; border-radius:10px; padding:14px; margin-bottom:16px;">
+            <strong style="font-size:13px; color:#fff; display:block; margin-bottom:8px;">📋 Resumo dos Eventos da Partida</strong>
+            <div id="resListaEventos"></div>
+          </div>
+
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-blue" onclick="gerarPDFSumula()">📄 Gerar / Baixar PDF da Súmula</button>
+            <button class="btn btn-yellow" onclick="voltarParaCorrecao()">✏️ Corrigir Algum Detalhe (manter Encerrado)</button>
+            <button class="btn btn-dark" onclick="novaPartida()">🔄 Selecionar Outra Partida</button>
+          </div>
+        </div>
+      </div>
+
           <div class="score-grid">
             <!-- Equipe A -->
             <div class="team-box">
