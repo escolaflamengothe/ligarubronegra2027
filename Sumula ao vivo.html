@@ -524,14 +524,27 @@
       }
     }
 
+   function normalizarCategoria(texto) {
+      return String(texto || "")
+        .toLowerCase()
+        .replace(/[\s\-\/]/g, "") // remove espaços, hífens e barras
+        .trim();
+    }
+
     function filtrarPartidas() {
       const cat = document.getElementById("filtroCat").value;
       const sel = document.getElementById("selectJogo");
       sel.innerHTML = "";
 
-      const filtrados = baseJogos.filter(j => cat === "TODAS" || j.categoria.toLowerCase() === cat.toLowerCase());
+      const catNorm = normalizarCategoria(cat);
+      const filtrados = baseJogos.filter(j => {
+        if (cat === "TODAS") return true;
+        const jCatNorm = normalizarCategoria(j.categoria);
+        return jCatNorm === catNorm || jCatNorm.includes(catNorm) || catNorm.includes(jCatNorm);
+      });
+
       if (filtrados.length === 0) {
-        sel.innerHTML = "<option value=''>Nenhuma partida encontrada</option>";
+        sel.innerHTML = `<option value=''>Nenhuma partida encontrada para ${cat}</option>`;
         return;
       }
 
