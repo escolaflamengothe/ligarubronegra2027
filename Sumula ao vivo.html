@@ -495,14 +495,32 @@
 
       try {
         const res = await fetch(APPS_SCRIPT_URL);
-        const data = await res.json();
-        if (data.ok) {
-          baseJogos = data.jogos;
-          baseAtletas = data.atletas;
-          filtrarPartidas();
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          sel.innerHTML = "<option>Erro: o Apps Script retornou HTML/login (verifique 'Qualquer pessoa')</option>";
+          console.error("Resposta bruta do Apps Script:", text);
+          return;
         }
+
+        if (!data.ok) {
+          sel.innerHTML = `<option>Erro da API: ${data.erro || "desconhecido"}</option>`;
+          return;
+        }
+
+        baseJogos = Array.isArray(data.jogos) ? data.jogos : [];
+        baseAtletas = Array.isArray(data.atletas) ? data.atletas : [];
+
+        if (baseJogos.length === 0) {
+          sel.innerHTML = "<option>API conectou, mas retornou 0 jogos da aba Sumulas_Jogos</option>";
+          return;
+        }
+
+        filtrarPartidas();
       } catch (e) {
-        sel.innerHTML = "<option>Erro ao conectar (verifique a URL do Apps Script)</option>";
+        sel.innerHTML = `<option>Erro de rede/CORS: ${e.message}</option>`;
       }
     }
 
