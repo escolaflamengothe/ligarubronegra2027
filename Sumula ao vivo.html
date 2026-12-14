@@ -64,7 +64,24 @@
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     label.field-label { font-size: 11px; font-weight: 700; color: #9ca3af; text-transform: uppercase; display: block; margin-bottom: 4px; }
 
-    .match-meta { text-align: center; font-size: 12px; color: #9ca3af; margin-bottom: 14px; font-weight: 700; }
+    .match-meta { text-align: center; font-size: 12px; color: #9ca3af; margin-bottom: 12px; font-weight: 700; }
+
+    .clock-bar {
+      display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;
+      background: #14161a; border: 1px solid #2b2f38; border-radius: 10px;
+      padding: 8px 14px; margin-bottom: 14px; font-size: 13px; font-weight: 800;
+    }
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px; color: #10b981; letter-spacing: 1px;
+    }
+    .timer-display.paused { color: #fbbf24; }
+    .correcao-banner {
+      background: rgba(245, 158, 11, 0.14); border: 1px solid #f59e0b; color: #fbbf24;
+      border-radius: 8px; padding: 8px 12px; font-size: 12.5px; font-weight: 700;
+      margin-bottom: 12px; text-align: center;
+    }
+
     .score-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; text-align: center; }
     .team-box h2 { font-size: 18px; font-weight: 900; color: #fff; margin-bottom: 10px; }
     .score-number {
@@ -85,9 +102,9 @@
     .athlete-check input { width: 16px; height: 16px; accent-color: #10b981; cursor: pointer; }
 
     .event-item {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: #16181d; border: 1px solid #2b2f38; border-radius: 8px;
-      padding: 10px 14px; margin-top: 8px; font-size: 13px;
+      padding: 10px 14px; margin-top: 8px; font-size: 13px; flex-wrap: wrap;
     }
     .ev-badge { font-weight: 800; padding: 3px 8px; border-radius: 6px; font-size: 11px; margin-right: 8px; }
     .ev-gol { background: rgba(16,185,129,0.2); color: #34d399; }
@@ -118,22 +135,6 @@
       .score-grid, .two-col { grid-template-columns: 1fr; }
       .score-number { font-size: 36px; margin: 6px auto; }
     }
-    .clock-bar {
-      display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;
-      background: #14161a; border: 1px solid #2b2f38; border-radius: 10px;
-      padding: 8px 14px; margin-bottom: 14px; font-size: 13px; font-weight: 800;
-    }
-    .timer-display {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 20px; color: #10b981; letter-spacing: 1px;
-    }
-    .timer-display.paused { color: #fbbf24; }
-    .correcao-banner {
-      background: rgba(245, 158, 11, 0.14); border: 1px solid #f59e0b; color: #fbbf24;
-      border-radius: 8px; padding: 8px 12px; font-size: 12.5px; font-weight: 700;
-      margin-bottom: 12px; text-align: center;
-    }
-    
   </style>
 </head>
 <body>
@@ -200,12 +201,13 @@
         <button class="btn btn-red" style="width:100%; margin-top:4px;" onclick="iniciarSumula()">⚽ Carregar Súmula da Partida</button>
       </div>
 
-      <!-- 2. ÁREA DO JOGO ATIVO (Agendado / Em Andamento / Intervalo) -->
+      <!-- 2. ÁREA DO JOGO ATIVO (Agendado / Em Andamento / Intervalo / Correção) -->
       <div id="areaJogoAtivo" style="display:none;">
 
-        <!-- Placar e Controles de Tempo -->
+        <!-- Placar, Relógio, Cronômetro e Controles de Tempo -->
         <div class="card scoreboard-card">
           <div class="match-meta" id="metaPartida"></div>
+
           <div id="bannerCorrecao" class="correcao-banner" style="display:none;">
             ⚠️ MODO DE CORREÇÃO AUTORIZADO — Ao encerrar, será gerado um novo PDF marcado como [CORRIGIDA]
           </div>
@@ -330,7 +332,7 @@
         </div>
       </div>
 
-      <!-- 3. TELA DE RESULTADO FINAL (BLOQUEADA PARA EDIÇÃO + LINK DO PDF NO DRIVE) -->
+      <!-- 3. TELA DE RESULTADO FINAL (BLOQUEADA PARA EDIÇÃO + LINK DO PDF + EDITAR COM SENHA) -->
       <div id="areaResultadoFinal" style="display:none;">
         <div class="card" style="border-top:4px solid #3b82f6;">
           <div style="text-align:center; margin-bottom:12px;">
@@ -353,7 +355,8 @@
           </div>
 
           <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px;">
-            <a id="linkPdfOficial" href="#" target="_blank" class="btn btn-blue" style="display:none;">📄 Abrir / Baixar PDF Oficial no Drive</a> <button class="btn btn-yellow" onclick="solicitarEdicaoFinal()">✏️ Editar Súmula Final</button>
+            <a id="linkPdfOficial" href="#" target="_blank" class="btn btn-blue" style="display:none;">📄 Abrir / Baixar PDF Oficial no Drive</a>
+            <button class="btn btn-yellow" onclick="solicitarEdicaoFinal()">✏️ Editar Súmula Final</button>
             <button class="btn btn-dark" onclick="voltarParaSelecao()">🔄 Selecionar Outra Partida</button>
           </div>
         </div>
@@ -369,20 +372,22 @@
       <div style="font-size:12.5px; color:#9ca3af; margin-bottom:14px;" id="modalSubtitulo"></div>
       <label class="field-label">Atleta da Equipe</label>
       <select id="modalSelectAtleta" class="input-std"></select>
+
       <label class="athlete-check" style="margin-bottom:8px; font-size:12.5px;">
         <input type="checkbox" id="usarTempoCronometro" checked onchange="toggleTempoManual()" />
-        Usar tempo do cronômetro (<strong id="previewTempoCrono">00'00"</strong>)
+        Usar tempo do cronômetro (<strong id="previewTempoCrono">00'00" 1ºT</strong>)
       </label>
       <div id="boxTempoManual" style="display:none;">
-        <label class="field-label">Tempo Manual (Ex: 15'55")</label>
+        <label class="field-label">Tempo Manual (digite apenas números, ex: 1555 → 15'55")</label>
         <div style="display:flex; gap:8px;">
-          <input type="text" id="modalTempoManual" class="input-std" placeholder="15'55&quot;" />
+          <input type="text" id="modalTempoManual" class="input-std" placeholder="15'55&quot;" oninput="mascaraTempo(this)" maxlength="6" />
           <select id="modalPeriodoManual" class="input-std" style="max-width:110px;">
             <option value="1ºT">1ºT</option>
             <option value="2ºT">2ºT</option>
           </select>
         </div>
       </div>
+
       <div class="modal-footer">
         <button class="btn btn-dark" onclick="fecharModal()">Cancelar</button>
         <button class="btn btn-green" id="btnConfirmarEvento" onclick="confirmarEvento()">Confirmar</button>
@@ -393,6 +398,7 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzJ5znHhIR9FqqnNdhbXGKdvDX7K354I5Gjh5odsws3i-PHamdEyWBH0Led7Hf5hoaceA/exec";
     const SENHA_OPERACIONAL = "2027";
+    const SENHA_CORRECAO_SUMULA = "LDPMCPS0823";
 
     let baseJogos = [];
     let baseAtletas = [];
@@ -404,10 +410,13 @@
     let elencoA = [];
     let elencoB = [];
     let contextoModal = null;
+
+    // Estado de correção, pausas e cronômetro
     let modoCorrecao = false;
     let senhaCorrecaoUsada = "";
     let motivoCorrecaoTexto = "";
     let pausasCronometro = [];
+
     let usarCronometro = true;
     let cronometroAtivo = false;
     let cronometroPausado = false;
@@ -415,11 +424,22 @@
     let periodoAtual = "1ºT";
     let intervaloCrono = null;
 
-    // Relógio em tempo real (atualiza a cada segundo)
+    // Relógio em tempo real
     setInterval(() => {
       const el = document.getElementById("relogioAtual");
       if (el) el.textContent = new Date().toLocaleTimeString("pt-BR");
     }, 1000);
+
+    function norm(txt) {
+      return String(txt || "").toLowerCase().replace(/[\s\-\/]/g, "").trim();
+    }
+
+    function getTempoOficialSegundos(categoria) {
+      const c = norm(categoria);
+      // Sub-07 e Sub-09: 12 minutos por tempo; demais: 15 minutos por tempo
+      if (c.includes("sub07") || c.includes("sub09")) return 12 * 60;
+      return 15 * 60;
+    }
 
     function formatarCrono(seg) {
       const m = String(Math.floor(seg / 60)).padStart(2, "0");
@@ -431,6 +451,17 @@
       const m = String(Math.floor(seg / 60)).padStart(2, "0");
       const s = String(seg % 60).padStart(2, "0");
       return `${m}'${s}" ${periodoAtual}`;
+    }
+
+    function mascaraTempo(input) {
+      const d = input.value.replace(/\D/g, "").slice(0, 4);
+      if (d.length <= 2) {
+        input.value = d;
+      } else {
+        const min = d.slice(0, d.length - 2);
+        const seg = d.slice(-2);
+        input.value = `${min}'${seg}"`;
+      }
     }
 
     function iniciarCronometroTimer() {
@@ -474,26 +505,6 @@
     function toggleTempoManual() {
       const usar = document.getElementById("usarTempoCronometro").checked;
       document.getElementById("boxTempoManual").style.display = usar ? "none" : "block";
-    }
-
-    function solicitarEdicaoFinal() {
-      const senha = prompt("Digite a senha administrativa para editar a Súmula Final:");
-      if (!senha) return;
-      if (senha !== "LDPMCPS0823") {
-        alert("Senha incorreta. Apenas a coordenação autorizada pode editar súmulas encerradas.");
-        return;
-      }
-      modoCorrecao = true;
-      senhaCorrecaoUsada = senha;
-      document.getElementById("bannerCorrecao").style.display = "block";
-      document.getElementById("areaResultadoFinal").style.display = "none";
-      document.getElementById("areaJogoAtivo").style.display = "block";
-      statusAtualJogo = "Em Andamento";
-      atualizarInterfaceStatus();
-    }
-
-    function norm(txt) {
-      return String(txt || "").toLowerCase().replace(/[\s\-\/]/g, "").trim();
     }
 
     function desbloquear() {
@@ -557,24 +568,7 @@
       });
     }
 
-    function iniciarSumula() {
-      const linhaSel = Number(document.getElementById("selectJogo").value);
-      jogoAtual = baseJogos.find(j => j.linha === linhaSel);
-      if (!jogoAtual) return alert("Selecione uma partida válida.");
-
-      const partes = String(jogoAtual.placar || "").split(/x|×/i);
-      golsA = parseInt(partes[0]) || 0;
-      golsB = parseInt(partes[1]) || 0;
-      eventosJogo = [];
-      statusAtualJogo = jogoAtual.status || "Agendado";
-
-      const stNorm = norm(statusAtualJogo);
-      if (stNorm.includes("finalizado") || stNorm.includes("encerrado")) {
-        exibirTelaResultadoFinal(jogoAtual.pdfUrl || "");
-        return;
-      }
-
-      // Carrega elencos e professores da aba Equipes_Categorias
+    function carregarElencosNaTela() {
       elencoA = baseAtletas
         .filter(a => norm(a.categoria) === norm(jogoAtual.categoria) && norm(a.equipe).includes(norm(jogoAtual.equipeA)))
         .map(a => ({ ...a, presente: true }));
@@ -588,6 +582,38 @@
       document.getElementById("profPresenteB").checked = true;
       document.getElementById("boxProfSubA").style.display = "none";
       document.getElementById("boxProfSubB").style.display = "none";
+      renderizarElencos();
+    }
+
+    function iniciarSumula() {
+      const linhaSel = Number(document.getElementById("selectJogo").value);
+      jogoAtual = baseJogos.find(j => j.linha === linhaSel);
+      if (!jogoAtual) return alert("Selecione uma partida válida.");
+
+      modoCorrecao = false;
+      senhaCorrecaoUsada = "";
+      motivoCorrecaoTexto = "";
+      pausasCronometro = [];
+      pararCronometroTimer();
+      segundosDecorridos = 0;
+      periodoAtual = "1ºT";
+      document.getElementById("displayCronometro").textContent = "00:00";
+      document.getElementById("labelPeriodo").textContent = "(1ºT)";
+      document.getElementById("bannerCorrecao").style.display = "none";
+
+      const partes = String(jogoAtual.placar || "").split(/x|×/i);
+      golsA = parseInt(partes[0]) || 0;
+      golsB = parseInt(partes[1]) || 0;
+      eventosJogo = [];
+      statusAtualJogo = jogoAtual.status || "Agendado";
+
+      carregarElencosNaTela();
+
+      const stNorm = norm(statusAtualJogo);
+      if (stNorm.includes("finalizado") || stNorm.includes("encerrado")) {
+        exibirTelaResultadoFinal(jogoAtual.pdfUrl || "");
+        return;
+      }
 
       document.getElementById("metaPartida").textContent = `${jogoAtual.rodada} • ${jogoAtual.data} (${jogoAtual.hora}) • ${jogoAtual.arena} • ${jogoAtual.categoria}`;
       document.getElementById("nomeEquipeA").textContent = jogoAtual.equipeA;
@@ -598,11 +624,35 @@
       document.getElementById("placarB").textContent = golsB;
 
       atualizarInterfaceStatus();
-      renderizarElencos();
       renderizarEventos();
 
       document.getElementById("areaResultadoFinal").style.display = "none";
       document.getElementById("areaJogoAtivo").style.display = "block";
+    }
+
+    function solicitarEdicaoFinal() {
+      const senha = prompt("Digite a senha administrativa para editar a Súmula Final:");
+      if (!senha) return;
+      if (senha !== SENHA_CORRECAO_SUMULA) {
+        alert("Senha incorreta. Apenas a coordenação autorizada pode editar súmulas encerradas.");
+        return;
+      }
+      modoCorrecao = true;
+      senhaCorrecaoUsada = senha;
+      document.getElementById("bannerCorrecao").style.display = "block";
+      document.getElementById("metaPartida").textContent = `${jogoAtual.rodada} • ${jogoAtual.data} (${jogoAtual.hora}) • ${jogoAtual.arena} • ${jogoAtual.categoria}`;
+      document.getElementById("nomeEquipeA").textContent = jogoAtual.equipeA;
+      document.getElementById("nomeEquipeB").textContent = jogoAtual.equipeB;
+      document.getElementById("tituloRosterA").textContent = `Mandante: ${jogoAtual.equipeA}`;
+      document.getElementById("tituloRosterB").textContent = `Visitante: ${jogoAtual.equipeB}`;
+      document.getElementById("placarA").textContent = golsA;
+      document.getElementById("placarB").textContent = golsB;
+
+      document.getElementById("areaResultadoFinal").style.display = "none";
+      document.getElementById("areaJogoAtivo").style.display = "block";
+      statusAtualJogo = "Em Andamento";
+      atualizarInterfaceStatus();
+      renderizarEventos();
     }
 
     function atualizarInterfaceStatus() {
@@ -618,9 +668,9 @@
 
       if (st.includes("andamento") || st.includes("vivo")) {
         badge.classList.add("st-live");
-        badge.textContent = "● AO VIVO";
+        badge.textContent = modoCorrecao ? "✏️ EM EDIÇÃO" : "● AO VIVO";
         btnIni.style.display = "none";
-        btnInt.style.display = "inline-flex";
+        btnInt.style.display = modoCorrecao ? "none" : "inline-flex";
         btnRet.style.display = "none";
         btnEnc.style.display = "inline-flex";
         btnsEvento.forEach(b => b.disabled = false);
@@ -641,10 +691,24 @@
         btnEnc.style.display = "none";
         btnsEvento.forEach(b => b.disabled = true);
       }
+
+      btnEnc.textContent = modoCorrecao
+        ? "💾 Encerrar Edição e Gerar PDF Corrigido"
+        : "🏁 Encerrar Partida e Gerar PDF Oficial";
     }
 
     async function mudarStatus(novoStatus) {
-      if (novoStatus === "Em Andamento" && statusAtualJogo === "Agendado") {
+      if (novoStatus === "Intervalo" && usarCronometro && cronometroAtivo) {
+        const limite = getTempoOficialSegundos(jogoAtual.categoria);
+        if (segundosDecorridos < limite) {
+          const minOficial = limite / 60;
+          if (!confirm(`O tempo oficial desta categoria (${minOficial} min) ainda não terminou.\n\nTem certeza que deseja ir para o intervalo agora?`)) {
+            return;
+          }
+        }
+      }
+
+      if (novoStatus === "Em Andamento" && norm(statusAtualJogo).includes("agend")) {
         usarCronometro = confirm("Deseja ativar o cronômetro da partida?\n\nOK = Sim (recomendado)\nCancelar = Não (preencher tempos manualmente)");
         periodoAtual = "1ºT";
         segundosDecorridos = 0;
@@ -652,7 +716,7 @@
         if (usarCronometro) iniciarCronometroTimer();
       } else if (novoStatus === "Intervalo") {
         pararCronometroTimer();
-      } else if (novoStatus === "Em Andamento" && statusAtualJogo === "Intervalo") {
+      } else if (novoStatus === "Em Andamento" && norm(statusAtualJogo).includes("intervalo")) {
         periodoAtual = "2ºT";
         segundosDecorridos = 0;
         document.getElementById("labelPeriodo").textContent = "(2ºT)";
@@ -752,6 +816,7 @@
       const tempo = usarAuto
         ? formatarCronoEvento(segundosDecorridos)
         : `${document.getElementById("modalTempoManual").value.trim() || "-"} ${document.getElementById("modalPeriodoManual").value}`;
+
       const btn = document.getElementById("btnConfirmarEvento");
       btn.disabled = true; btn.textContent = "Salvando...";
 
@@ -777,7 +842,9 @@
             rodada: jogoAtual.rodada, categoria: jogoAtual.categoria,
             equipeEvento: contextoModal.nomeEquipe, atleta,
             tipo: contextoModal.tipo, tempo,
-            golsA, golsB, statusJogo: statusAtualJogo
+            golsA, golsB, statusJogo: statusAtualJogo,
+            modoCorrecao,
+            senhaCorrecao: senhaCorrecaoUsada
           })
         });
       } catch (e) {
@@ -808,7 +875,9 @@
           body: JSON.stringify({
             acao: "DESFAZER_ULTIMO_EVENTO",
             idJogo: jogoAtual.idJogo, linhaJogo: jogoAtual.linha,
-            golsA, golsB
+            golsA, golsB,
+            modoCorrecao,
+            senhaCorrecao: senhaCorrecaoUsada
           })
         });
       } catch (e) {}
@@ -821,35 +890,63 @@
         box.innerHTML = '<p style="font-size:13px; color:#9ca3af; margin-top:6px;">Nenhum gol ou cartão registrado até o momento.</p>';
         return;
       }
-      box.innerHTML = eventosJogo.map(ev => {
+      box.innerHTML = eventosJogo.map((ev, idx) => {
         const cls = ev.tipo === "GOL" ? "ev-gol" : (ev.tipo === "AMARELO" ? "ev-ama" : "ev-ver");
+        const btnEditar = modoCorrecao
+          ? `<button class="btn btn-dark" style="padding:4px 8px; font-size:11px; margin-left:8px;" onclick="editarEventoExistente(${idx})">✏️ Editar</button>`
+          : "";
         return `
           <div class="event-item">
             <div><span class="ev-badge ${cls}">${ev.tipo}</span><strong>${ev.atleta}</strong> <span style="color:#9ca3af;">(${ev.equipe})</span></div>
-            <span style="font-weight:800; color:#d1d5db;">⏱️ ${ev.tempo}</span>
+            <div style="display:flex; align-items:center;">
+              <span style="font-weight:800; color:#d1d5db;">⏱️ ${ev.tempo}</span>
+              ${btnEditar}
+            </div>
           </div>`;
       }).join("");
     }
 
+    function editarEventoExistente(idx) {
+      const ev = eventosJogo[idx];
+      if (!ev) return;
+      const novoAtleta = prompt(`Editar atleta (${ev.tipo} - ${ev.equipe}):`, ev.atleta);
+      if (novoAtleta === null) return;
+      const novoTempo = prompt(`Editar tempo (formato x'xx" 1ºT/2ºT):`, ev.tempo);
+      if (novoTempo === null) return;
+
+      ev.atleta = novoAtleta.trim() || ev.atleta;
+      ev.tempo = novoTempo.trim() || ev.tempo;
+      renderizarEventos();
+    }
+
     async function encerrarPartida() {
-      if (!confirm(`Encerrar partida definitivamente e gerar o PDF Oficial no Drive?\n\n${jogoAtual.equipeA} ${golsA} × ${golsB} ${jogoAtual.equipeB}`)) return;
+      if (!modoCorrecao && usarCronometro && cronometroAtivo) {
+        const limite = getTempoOficialSegundos(jogoAtual.categoria);
+        if (segundosDecorridos < limite) {
+          const minOficial = limite / 60;
+          if (!confirm(`O tempo oficial desta categoria (${minOficial} min) ainda não terminou.\n\nTem certeza que deseja encerrar a partida agora?`)) {
+            return;
+          }
+        }
+      }
+
       if (modoCorrecao) {
         motivoCorrecaoTexto = prompt("Informe o motivo da correção desta súmula (obrigatório):");
         if (!motivoCorrecaoTexto || !motivoCorrecaoTexto.trim()) {
           alert("O motivo da correção é obrigatório.");
           return;
         }
+      } else {
+        if (!confirm(`Encerrar partida definitivamente e gerar o PDF Oficial no Drive?\n\n${jogoAtual.equipeA} ${golsA} × ${golsB} ${jogoAtual.equipeB}`)) return;
       }
+
       pararCronometroTimer();
-      
+
       const btn = document.getElementById("btnEncerrar");
-      btn.disabled = true; btn.textContent = "Gerando PDF e Salvando...";
+      btn.disabled = true;
+      btn.textContent = modoCorrecao ? "Gerando PDF Corrigido..." : "Gerando PDF e Salvando...";
 
       const payload = {
-        modoCorrecao: modoCorrecao,
-        senhaCorrecao: senhaCorrecaoUsada,
-        motivoCorrecao: motivoCorrecaoTexto,
-        observacoes: pausasCronometro.join("\n"),
         acao: "FINALIZAR_SUMULA",
         idJogo: jogoAtual.idJogo, linhaJogo: jogoAtual.linha,
         rodada: jogoAtual.rodada, data: jogoAtual.data, hora: jogoAtual.hora,
@@ -858,6 +955,10 @@
         golsA, golsB,
         arbitro: document.getElementById("inputArbitro").value.trim(),
         mesario: document.getElementById("inputMesario").value.trim(),
+        modoCorrecao: modoCorrecao,
+        senhaCorrecao: senhaCorrecaoUsada,
+        motivoCorrecao: motivoCorrecaoTexto,
+        observacoes: pausasCronometro.join("\n"),
         mandante: {
           professorResponsavel: document.getElementById("profRespA").value,
           professorPresente: document.getElementById("profPresenteA").checked,
@@ -879,6 +980,8 @@
         const res = await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
         const data = await res.json();
         if (data.ok) {
+          modoCorrecao = false;
+          document.getElementById("bannerCorrecao").style.display = "none";
           exibirTelaResultadoFinal(data.pdfUrl || "");
           carregarDadosPlanilha();
         } else {
@@ -888,7 +991,8 @@
         alert("Erro de rede ao encerrar partida e gerar PDF.");
       }
 
-      btn.disabled = false; btn.textContent = "🏁 Encerrar Partida e Gerar PDF Oficial";
+      btn.disabled = false;
+      atualizarInterfaceStatus();
     }
 
     function exibirTelaResultadoFinal(pdfUrl) {
@@ -926,6 +1030,8 @@
     }
 
     function voltarParaSelecao() {
+      pararCronometroTimer();
+      modoCorrecao = false;
       document.getElementById("areaResultadoFinal").style.display = "none";
       document.getElementById("areaJogoAtivo").style.display = "none";
       window.scrollTo(0, 0);
