@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central da Equipe — Liga Rubro-Negra 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; box-sizing: border-box; }
+    body {
+      background-color: #0d0f14;
+      color: #f3f4f6;
+      margin: 0;
+      padding: 0;
+    }
+    .panel-block {
+      background-color: #161a23;
+      border: 1px solid #2a3040;
+      border-radius: 16px;
+    }
+    .inner-card {
+      background-color: #1e2330;
+      border: 1px solid #2a3040;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+    .inner-card:hover {
+      border-color: #4b5563;
+      background-color: #232938;
+      transform: translateY(-2px);
+    }
+    .rubro-card {
+      background: linear-gradient(135deg, #2b0b12 0%, #1e2330 100%);
+      border: 1px solid #5c1926;
+      border-left: 4px solid #c8102e;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+    .rubro-card:hover {
+      border-color: #c8102e;
+      transform: translateY(-2px);
+    }
+    .subpage {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .subpage.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media print {
+      body { background: #ffffff !important; color: #111111 !important; padding: 0 !important; }
+      #auth-screen, #toast, #topo-central, #page-home, .subpage:not(.active), .no-print { display: none !important; }
+      #app-wrapper { display: block !important; max-width: 100% !important; }
+      #page-recibo-presencial { display: block !important; background: #ffffff !important; border: none !important; padding: 0 !important; }
+      #area-impressao-recibo { display: block !important; }
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0d0f14; }
+    ::-webkit-scrollbar-thumb { background: #2a3040; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+  </style>
+</head>
+<body class="min-h-screen p-3 sm:p-6">
+
+  <!-- ========================================================= -->
+  <!-- TELA DE CONTROLE DE ACESSO (LOGIN INTERNO DA EQUIPE)      -->
+  <!-- ========================================================= -->
+  <div id="auth-screen" class="w-full flex items-start justify-center pt-4 sm:pt-8 pb-10 px-3">
+    <div class="panel-block w-full max-w-md p-6 sm:p-7 space-y-5 shadow-2xl">
+      <div class="text-center space-y-1.5">
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#c8102e]/20 text-[#fca5a5] border border-[#c8102e]/40">
+          Acesso Restrito • Equipe Interna
+        </span>
+        <h1 class="text-2xl font-black text-white tracking-tight">CENTRAL DA EQUIPE</h1>
+        <p class="text-xs text-gray-400">Liga Rubro-Negra 2027 • Selecione seu perfil de acesso abaixo.</p>
+      </div>
+
+      <!-- Perfil 1: Secretaria / Coordenação (Acesso Completo) -->
+      <form id="form-login-equipe" class="space-y-3.5">
+        <div>
+          <label for="login-usuario" class="block text-xs font-bold text-gray-300 mb-1">Usuário (Secretaria / Coordenação)</label>
+          <input type="text" id="login-usuario" required autocomplete="off" placeholder="Digite seu nome cadastrado..." class="w-full bg-[#1e2330] border border-[#2a3040] text-white text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#c8102e]" />
+        </div>
+
+        <div>
+          <label for="login-senha" class="block text-xs font-bold text-gray-300 mb-1">Senha de Acesso Completo</label>
+          <input type="password" id="login-senha" required placeholder="Digite a senha da secretaria..." class="w-full bg-[#1e2330] border border-[#2a3040] text-white text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#c8102e]" />
+        </div>
+
+        <div id="login-erro" class="hidden text-xs font-semibold text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3.5 py-2 text-center">
+          Usuário não autorizado ou senha incorreta.
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#c8102e] hover:bg-[#a50d26] text-white text-sm font-extrabold tracking-wide transition cursor-pointer shadow-lg">
+          Entrar (Acesso Completo) →
+        </button>
+      </form>
+
+      <!-- Divisor + Perfil 2: Professores e Estagiários (Acesso Operacional / Súmulas) -->
+      <div class="pt-3 border-t border-[#2a3040] space-y-2.5">
+        <div class="text-center">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">⚽ Equipe de Campo (Professores &amp; Estagiários)</span>
+        </div>
+        <button type="button" id="btn-toggle-campo" class="w-full py-2.5 px-4 rounded-xl bg-[#1e2330] hover:bg-[#282f40] border border-[#2a3040] text-gray-200 text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2">
+          <span>📋</span> Acessar Súmulas, Jogos e Escalas (Campo)
+        </button>
+
+        <form id="form-login-campo" class="hidden space-y-2.5 pt-1">
+          <div class="flex gap-2">
+            <input type="password" id="login-senha-campo" required placeholder="Senha de campo (FLA2027)..." class="flex-1 bg-[#1e2330] border border-[#2a3040] text-white text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#c8102e]" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer">
+              Entrar
+            </button>
+          </div>
+          <div id="login-campo-erro" class="hidden text-[11px] font-semibold text-red-400 text-center">
+            Senha de campo incorreta.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE FEEDBACK -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#1e2330] border border-[#c8102e] text-white px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-[#c8102e]"></span>
+    <span id="toast-msg">Ação realizada</span>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL (LIBERADO APÓS LOGIN) -->
+  <div id="app-wrapper" class="hidden max-w-6xl mx-auto space-y-5">
+
+    <!-- CABEÇALHO PRINCIPAL -->
+    <header id="topo-central" class="panel-block p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#c8102e]/20 text-[#fca5a5] border border-[#c8102e]/40">
+            Uso Interno • Secretaria &amp; Professores
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#1e2330] text-gray-300 border border-[#2a3040]">
+            Temporada 2027
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+          CENTRAL DA EQUIPE — LIGA RUBRO-NEGRA 2027
+        </h1>
+        <p class="text-xs sm:text-sm text-gray-400 mt-1">
+          Acesso rápido às planilhas, comprovantes, divulgação, escala operacional, jogos e indicadores de metas.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span id="usuario-logado-badge" class="px-3 py-2 rounded-xl bg-[#161a23] border border-[#2a3040] text-gray-300 text-xs font-semibold">
+          👤 Equipe
+        </span>
+        <button type="button" data-nav="home" id="btn-voltar-home" class="hidden px-4 py-2.5 rounded-xl bg-[#1e2330] hover:bg-[#282f40] border border-[#2a3040] text-white text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer">
+          <span>←</span> Voltar ao Painel Principal
+        </button>
+        <button type="button" id="btn-sync-sheet" class="px-4 py-2.5 rounded-xl bg-[#1e2330] hover:bg-[#282f40] border border-[#2a3040] text-gray-200 text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="sync-label">Sincronizar Planilha</span>
+        </button>
+        <button type="button" id="btn-sair-sessao" class="px-3.5 py-2.5 rounded-xl bg-[#1e2330] hover:bg-red-950/60 border border-[#2a3040] hover:border-red-500/40 text-gray-300 hover:text-red-300 text-xs font-bold cursor-pointer">
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- PÁGINA PRINCIPAL (HOME)                                   -->
+    <!-- ========================================================= -->
+    <main id="page-home" class="subpage active space-y-5">
+
+      <!-- BLOCO 1: GESTÃO DE INSCRIÇÕES, FINANCEIRO & DOCUMENTOS -->
+      <section id="bloco-gestao-administrativa" class="panel-block p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-gray-400">
+            01 • Controle de Inscrições, Documentação &amp; Divulgação
+          </h2>
+          <span class="text-[11px] text-gray-500">Clique nos cards para abrir</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button type="button" data-nav="planilha-inscricoes" class="rubro-card p-5 text-left flex flex-col justify-between cursor-pointer restrito-secretaria">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-2xl">📊</span>
+                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-[#c8102e] text-white">Consulta Completa</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-white">Planilha de Inscrições Equipe</h3>
+              <p class="text-xs text-gray-300 mt-1.5 leading-relaxed">
+                Visualização completa de todos os inscritos, responsáveis, telefones, camisas, pagamentos, valores extras e valor total.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-[#fca5a5]">
+              <span>Abrir tabela completa de inscritos</span>
+              <span>→</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="comprovantes" class="inner-card p-5 text-left flex flex-col justify-between cursor-pointer restrito-secretaria">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-2xl">🧾</span>
+                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-[#2a3040] text-gray-300">Arquivos</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-white">Comprovantes de Pagamento</h3>
+              <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">
+                Lista direta com o nome de cada arquivo para abrir o comprovante do atleta em uma nova aba.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#2a3040] flex items-center justify-between text-xs font-bold text-gray-200">
+              <span>Ver lista de comprovantes</span>
+              <span>→</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="divulgacao" class="inner-card p-5 text-left flex flex-col justify-between cursor-pointer">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-2xl">📣</span>
+                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-[#2a3040] text-gray-300">Kit Equipe</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-white">Material de Divulgação</h3>
+              <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">
+                Artes oficiais dos lotes, textos prontos para WhatsApp, tabela de valores e paleta de uniformes.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#2a3040] flex items-center justify-between text-xs font-bold text-gray-200">
+              <span>Acessar artes e scripts</span>
+              <span>→</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <button type="button" data-nav="termos" class="inner-card px-4 py-3.5 flex items-center justify-between text-left cursor-pointer restrito-secretaria">
+            <div class="flex items-center gap-3">
+              <span class="text-lg">✍️</span>
+              <div>
+                <div class="text-sm font-bold text-white">Termos Assinados</div>
+                <div class="text-[11px] text-gray-400">PDFs gerados por atleta</div>
+              </div>
+            </div>
+            <span class="text-gray-400 font-bold text-sm">→</span>
+          </button>
+
+          <button type="button" data-nav="auditoria" class="inner-card px-4 py-3.5 flex items-center justify-between text-left cursor-pointer restrito-secretaria">
+            <div class="flex items-center gap-3">
+              <span class="text-lg">🔍</span>
+              <div>
+                <div class="text-sm font-bold text-white">Auditoria de Comprovantes</div>
+                <div class="text-[11px] text-gray-400">Validação OCR, extras e total</div>
+              </div>
+            </div>
+            <span class="text-gray-400 font-bold text-sm">→</span>
+          </button>
+
+          <button type="button" data-nav="regulamento" class="inner-card px-4 py-3.5 flex items-center justify-between text-left cursor-pointer">
+            <div class="flex items-center gap-3">
+              <span class="text-lg">📜</span>
+              <div>
+                <div class="text-sm font-bold text-white">Regulamento</div>
+                <div class="text-[11px] text-gray-400">Regras técnicas e categorias</div>
+              </div>
+            </div>
+            <span class="text-gray-400 font-bold text-sm">→</span>
+          </button>
+        </div>
+
+        <div class="pt-1 restrito-secretaria">
+          <button type="button" data-nav="recibo-presencial" class="inner-card w-full px-4 py-3.5 flex items-center justify-between text-left cursor-pointer border-emerald-500/30">
+            <div class="flex items-center gap-3">
+              <span class="text-lg">🧾</span>
+              <div>
+                <div class="text-sm font-bold text-white">Gerar Recibo Presencial (Espécie / Secretaria)</div>
+                <div class="text-[11px] text-gray-400">Preenchimento online e impressão em 2 vias (1ª Secretaria / 2ª Pagador)</div>
+              </div>
+            </div>
+            <span class="text-emerald-400 font-bold text-xs">Emitir →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- BLOCO 2: LINKS EXTERNOS & INFORMAÇÕES DA COMPETIÇÃO -->
+      <section class="panel-block p-5 sm:p-6">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-gray-400 mb-4">
+          02 • Atendimento ao Público, Competição &amp; Elencos
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+          <div class="inner-card p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xl">🔗</span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Links Rápidos</span>
+              </div>
+              <h3 class="text-base font-extrabold text-white">Links: Inscrição &amp; Central Pública</h3>
+              <p class="text-xs text-gray-400 mt-1">
+                Copie ou abra os links oficiais para enviar aos pais e responsáveis no WhatsApp.
+              </p>
+            </div>
+            <div class="mt-4 space-y-2">
+              <div class="flex gap-2">
+                <a href="https://forms.fillout.com/t/2342FLGmVAus" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-3 rounded-lg bg-[#c8102e] hover:bg-[#a50d26] text-white text-xs font-bold">
+                  Abrir Formulário Fillout
+                </a>
+                <button type="button" data-copy="fillout" data-label="Link de Inscrição" class="px-3 py-2 rounded-lg bg-[#161a23] hover:bg-[#2a3040] border border-[#2a3040] text-gray-200 text-xs font-bold cursor-pointer">
+                  Copiar
+                </button>
+              </div>
+              <div class="flex gap-2">
+                <a href="https://app.notion.com/p/LIGA-RUBRO-NEGRA-2027-Portal-Oficial-4280355c5336809e9916c1f2e27c5a5d?source=copy_link" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-3 rounded-lg bg-[#161a23] hover:bg-[#2a3040] border border-[#2a3040] text-white text-xs font-bold">
+                  Abrir Central Pública (Notion)
+                </a>
+                <button type="button" data-copy="centralPublica" data-label="Link da Central Pública" class="px-3 py-2 rounded-lg bg-[#161a23] hover:bg-[#2a3040] border border-[#2a3040] text-gray-200 text-xs font-bold cursor-pointer">
+                  Copiar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" data-nav="info-competicao" class="inner-card p-5 text-left flex flex-col justify-between cursor-pointer">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xl">ℹ️</span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#2a3040] text-gray-300">Guia Rápido</span>
+              </div>
+              <h3 class="text-base font-extrabold text-white">Informações sobre a Competição</h3>
+              <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">
+                Datas oficiais (13/02 a 29/05/2027), enquadramento etário Base 2027, lotes, valores, regras de pagamento e endereços das 5 arenas.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#2a3040] flex items-center justify-between text-xs font-bold text-gray-200">
+              <span>Consultar guia completo</span>
+              <span>→</span>
+            </div>
+          </button>
+
+          <button type="button" data-nav="equipes-atletas" class="inner-card p-5 text-left flex flex-col justify-between cursor-pointer">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xl">👕</span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#2a3040] text-gray-300">Elencos</span>
+              </div>
+              <h3 class="text-base font-extrabold text-white">Equipes e Atletas</h3>
+              <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">
+                Formação das equipes por unidade e categoria (Sub-07 a Sub-15/17), cores dos mantos e lista de atletas confirmados.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#2a3040] flex items-center justify-between text-xs font-bold text-gray-200">
+              <span>Ver equipes e elencos</span>
+              <span>→</span>
+            </div>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- BLOCO 3: OPERAÇÃO ESPORTIVA & PRÓXIMOS JOGOS -->
+      <section class="panel-block p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-gray-400">
+            03 • Operação Esportiva, Escalas, Próximos Jogos &amp; Classificação
+          </h2>
+          <span class="text-[11px] text-gray-400">Cronograma e controles de campo</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button type="button" data-nav="scroll-stats" class="inner-card p-4 text-left flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">📈</span>
+              <div>
+                <h3 class="text-sm font-extrabold text-white">Inscritos por Unidade / Professor</h3>
+                <p class="text-[11px] text-gray-400 mt-0.5">Ver ranking e metas abaixo</p>
+              </div>
+            </div>
+            <span class="text-gray-400 font-bold">↓</span>
+          </button>
+
+          <button type="button" data-nav="escalas" class="inner-card p-4 text-left flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">📋</span>
+              <div>
+                <h3 class="text-sm font-extrabold text-white">Escalas de Campo</h3>
+                <p class="text-[11px] text-gray-400 mt-0.5">Arbitragem, mesários e coordenação</p>
+              </div>
+            </div>
+            <span class="text-gray-400 font-bold">→</span>
+          </button>
+
+          <button type="button" data-nav="sumulas" class="inner-card p-4 text-left flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">⚽</span>
+              <div>
+                <h3 class="text-sm font-extrabold text-white">Súmulas</h3>
+                <p class="text-[11px] text-gray-400 mt-0.5">Súmulas PDF e placar (em dev.)</p>
+              </div>
+            </div>
+            <span class="text-gray-400 font-bold">→</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+          <div class="lg:col-span-2 inner-card p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">📅</span>
+                  <h3 class="text-sm sm:text-base font-extrabold text-white">Próximos Jogos</h3>
+                </div>
+                <span id="proxima-data-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#c8102e]/20 text-[#fca5a5] border border-[#c8102e]/40">
+                  Provisório • Abertura 2027
+                </span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-[#2a3040] text-gray-400 uppercase text-[10px]">
+                      <th class="py-2 pr-2">Hora</th>
+                      <th class="py-2 px-2">Cat.</th>
+                      <th class="py-2 px-2">Confronto</th>
+                      <th class="py-2 pl-2 text-right">Arena</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabela-proxima-data" class="divide-y divide-[#2a3040]/60 text-gray-200">
+                    <tr>
+                      <td class="py-2.5 pr-2 font-bold text-white">08:00</td>
+                      <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-[#161a23] border border-[#2a3040] text-[10px] font-bold">Sub-07</span></td>
+                      <td class="py-2.5 px-2 font-semibold">São Cristóvão A <span class="text-gray-500">×</span> Zona Sul</td>
+                      <td class="py-2.5 pl-2 text-right text-gray-400">De Resenha</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-2 font-bold text-white">08:40</td>
+                      <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-[#161a23] border border-[#2a3040] text-[10px] font-bold">Sub-09</span></td>
+                      <td class="py-2.5 px-2 font-semibold">São Cristóvão <span class="text-gray-500">×</span> Mocambinho</td>
+                      <td class="py-2.5 pl-2 text-right text-gray-400">De Resenha</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-2 font-bold text-white">09:20</td>
+                      <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-[#161a23] border border-[#2a3040] text-[10px] font-bold">Sub-11</span></td>
+                      <td class="py-2.5 px-2 font-semibold">Timon A <span class="text-gray-500">×</span> Zona Sul A</td>
+                      <td class="py-2.5 pl-2 text-right text-gray-400">De Resenha</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-2 font-bold text-white">10:00</td>
+                      <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-[#161a23] border border-[#2a3040] text-[10px] font-bold">Sub-13</span></td>
+                      <td class="py-2.5 px-2 font-semibold">Zona Sul B <span class="text-gray-500">×</span> Equipe Mista</td>
+                      <td class="py-2.5 pl-2 text-right text-gray-400">De Resenha</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-[#2a3040] flex items-center justify-between text-[11px] text-gray-400">
+              <span>Tabela provisória sujeita a ajustes</span>
+              <button type="button" data-nav="tabela-jogos-completa" class="text-[#fca5a5] hover:underline font-bold cursor-pointer">
+                Ver calendário completo →
+              </button>
+            </div>
+          </div>
+
+          <button type="button" data-nav="classificacao-completa" class="inner-card p-5 text-left flex flex-col justify-between cursor-pointer border-amber-500/30">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-2xl">🏆</span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">🚧 Em Desenvolvimento</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-white">Classificação Completa</h3>
+              <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">
+                Módulo em desenvolvimento. A tabela de classificação das Séries Ouro e Prata será liberada assim que a integração de resultados for concluída.
+              </p>
+              <div class="mt-4 grid grid-cols-3 gap-1.5 text-center opacity-60">
+                <div class="bg-[#161a23]/90 border border-[#2a3040] rounded-lg py-1.5 px-1 text-[11px] font-bold text-gray-300">Sub-07</div>
+                <div class="bg-[#161a23]/90 border border-[#2a3040] rounded-lg py-1.5 px-1 text-[11px] font-bold text-gray-300">Sub-09</div>
+                <div class="bg-[#161a23]/90 border border-[#2a3040] rounded-lg py-1.5 px-1 text-[11px] font-bold text-gray-300">Sub-11</div>
+                <div class="bg-[#161a23]/90 border border-[#2a3040] rounded-lg py-1.5 px-1 text-[11px] font-bold text-gray-300">Sub-13</div>
+                <div class="col-span-2 bg-[#161a23]/90 border border-[#2a3040] rounded-lg py-1.5 px-1 text-[11px] font-bold text-gray-300">Sub-15/17</div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-[#2a3040] flex items-center justify-between text-xs font-bold text-amber-300">
+              <span>Ver status do módulo</span>
+              <span>→</span>
+            </div>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- BLOCO 4: ESTATÍSTICAS, METAS (40%, 50%, 60%, 70%) E UNIDADE/PROFESSOR -->
+      <section id="sec-estatisticas" class="panel-block p-5 sm:p-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#2a3040] pb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+              <span>📊</span> Estatísticas Gerais &amp; Metas de Inscrição
+            </h2>
+            <p class="text-xs text-gray-400 mt-0.5">
+              Dados sincronizados automaticamente com a Planilha de Controle da Equipe.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="badge-fonte-dados" class="px-3 py-1.5 rounded-lg bg-[#1e2330] border border-[#2a3040] text-[11px] font-semibold text-gray-300">
+              Fonte: Planilha de Controle (Resumo_Dashboard)
+            </span>
+            <button type="button" id="btn-atualizar-estatisticas" class="px-3.5 py-1.5 rounded-lg bg-[#c8102e] hover:bg-[#a50d26] text-white text-xs font-bold cursor-pointer">
+              ↻ Atualizar Estatísticas
+            </button>
+          </div>
+        </div>
+
+        <div id="grid-kpis-financeiros" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="inner-card p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Inscritos Confirmados</span>
+              <span class="text-lg">👟</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span id="kpi-inscritos" class="text-3xl font-black text-white">0</span>
+              <span id="kpi-base-total" class="text-xs text-gray-400">/ 534 elegíveis</span>
+            </div>
+            <div class="mt-2 text-xs font-semibold text-emerald-400" id="kpi-percentual-atual">
+              0,0% da base elegível inscrita
+            </div>
+          </div>
+
+          <div class="inner-card p-5 restrito-secretaria">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Total Arrecadado</span>
+              <span class="text-lg">💰</span>
+            </div>
+            <div class="mt-2">
+              <span id="kpi-arrecadado" class="text-3xl font-black text-white">R$ 0,00</span>
+            </div>
+            <div class="mt-2 text-xs text-gray-400">
+              Soma dos pagamentos + valores extras
+            </div>
+          </div>
+
+          <div class="inner-card p-5 restrito-secretaria">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Ticket Médio</span>
+              <span class="text-lg">🎟️</span>
+            </div>
+            <div class="mt-2">
+              <span id="kpi-ticket-medio" class="text-3xl font-black text-white">R$ 0,00</span>
+            </div>
+            <div class="mt-2 text-xs text-gray-400">
+              Arrecadação ÷ Inscritos confirmados
+            </div>
+          </div>
+        </div>
+
+        <div class="inner-card p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-white">🎯 Termômetro de Metas (40%, 50%, 60% e 70%)</h3>
+              <p class="text-xs text-gray-400">Progresso atual e quantidade exata de alunos que faltam para cada patamar.</p>
+            </div>
+            <div class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#161a23] border border-[#2a3040] text-white">
+              Atual: <span id="meta-pct-destaque" class="text-[#fca5a5]">0,0%</span> (<span id="meta-qtd-destaque">0</span> alunos)
+            </div>
+          </div>
+
+          <div class="relative pt-2 pb-1">
+            <div class="w-full h-4 bg-[#161a23] rounded-full overflow-hidden border border-[#2a3040]">
+              <div id="barra-progresso-geral" class="h-full bg-gradient-to-r from-[#991b1b] via-[#c8102e] to-emerald-500 transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-gray-500 font-semibold mt-1.5 px-0.5">
+              <span>0%</span>
+              <span>40%</span>
+              <span>50%</span>
+              <span>60%</span>
+              <span>70%</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <div id="grid-metas" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="inner-card p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-extrabold text-white">🏟️ Inscritos por Unidade</h3>
+              <span class="text-[11px] text-gray-400">Distribuição da rede</span>
+            </div>
+            <div id="lista-unidades" class="space-y-3"></div>
+          </div>
+
+          <div class="inner-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="text-sm font-extrabold text-white">📋 Inscritos por Professor</h3>
+              <select id="filtro-unidade-prof" class="bg-[#161a23] border border-[#2a3040] text-gray-200 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#c8102e]">
+                <option value="TODAS">Todas as Unidades</option>
+                <option value="CT IDB">CT IDB</option>
+                <option value="Ininga - Campo Infantil">Ininga - Campo Infantil</option>
+                <option value="Zona Sul - De Resenha Sports Club">Zona Sul - De Resenha Sports Club</option>
+                <option value="Mocambinho - Oasis Arena">Mocambinho - Oasis Arena</option>
+                <option value="Timon - Arena Azambuja">Timon - Arena Azambuja</option>
+              </select>
+            </div>
+            <div id="lista-professores" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- SUBPÁGINAS INTERNAS                                       -->
+    <!-- ========================================================= -->
+
+    <!-- PLANILHA DE INSCRIÇÕES EQUIPE (TODAS AS 20 COLUNAS) -->
+    <section id="page-planilha-inscricoes" class="subpage panel-block p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#2a3040] pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-[#fca5a5]">Visualização Integral • Somente Leitura</span>
+          <h2 class="text-xl font-black text-white">📊 Consulta Completa de Alunos Inscritos</h2>
+          <p class="text-xs text-gray-400 mt-0.5">Todas as colunas da aba Alunos Inscritos reunidas em um só lugar, incluindo Valores Extras, Observações e Valor Total.</p>
+        </div>
+        <button type="button" id="btn-reload-inscritos" class="px-4 py-2.5 rounded-xl bg-[#1e2330] hover:bg-[#282f40] border border-[#2a3040] text-white text-xs font-bold cursor-pointer">
+          ↻ Atualizar Lista
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <input type="text" id="busca-inscritos" placeholder="🔍 Buscar por nome, responsável, código, professor, pendência ou observação..." class="sm:col-span-2 bg-[#1e2330] border border-[#2a3040] text-gray-200 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#c8102e]" />
+        <select id="filtro-unid-inscritos" class="bg-[#1e2330] border border-[#2a3040] text-gray-200 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#c8102e]">
+          <option value="TODAS">Todas as Unidades</option>
+          <option value="CT IDB">CT IDB</option>
+          <option value="Ininga - Campo Infantil">Ininga - Campo Infantil</option>
+          <option value="Zona Sul - De Resenha Sports Club">Zona Sul - De Resenha Sports Club</option>
+          <option value="Mocambinho - Oasis Arena">Mocambinho - Oasis Arena</option>
+          <option value="Timon - Arena Azambuja">Timon - Arena Azambuja</option>
+        </select>
+      </div>
+
+      <div class="inner-card overflow-hidden">
+        <div class="px-4 py-3 bg-[#161a23] border-b border-[#2a3040] flex items-center justify-between text-xs">
+          <span id="contador-inscritos-view" class="font-bold text-white">Carregando inscritos...</span>
+          <span class="text-[11px] text-gray-400">Role horizontalmente para ver todas as 20 colunas</span>
+        </div>
+        <div class="overflow-x-auto max-h-[480px] overflow-y-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="sticky top-0 bg-[#161a23] border-b border-[#2a3040] text-gray-400 uppercase text-[10px]">
+              <tr>
+                <th class="py-2.5 px-3 whitespace-nowrap">Código</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Nome do Aluno</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Nascimento</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Responsável</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Telefone</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Unidade</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Categoria</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Professor</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Camisa</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Data Inscrição</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Pagamento</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Valor Pago</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Data Pagamento</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Status</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Comprovante</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Termo Assinado</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Pendências</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Valores Extras</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Observações</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Valor Total</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-inscritos-view" class="divide-y divide-[#2a3040]/60 text-gray-200">
+              <tr><td colspan="20" class="py-6 text-center text-gray-400">Carregando dados da planilha...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPROVANTES DE PAGAMENTO (2 COLUNAS) -->
+    <section id="page-comprovantes" class="subpage panel-block p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#2a3040] pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-[#fca5a5]">Arquivo Financeiro • Acesso Direto por Arquivo</span>
+          <h2 class="text-xl font-black text-white">🧾 Comprovantes de Pagamento</h2>
+          <p class="text-xs text-gray-400 mt-0.5">Clique no nome do arquivo abaixo para abrir o comprovante diretamente em uma nova aba do navegador.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-reload-comprovantes-files" class="px-3.5 py-2 rounded-xl bg-[#1e2330] hover:bg-[#282f40] border border-[#2a3040] text-white text-xs font-bold cursor-pointer">
+            ↻ Atualizar Lista
+          </button>
+          <a href="https://drive.google.com/drive/folders/15S_kbiVjVVM91TUX8AZSGiTnG2xClr6y" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#c8102e] hover:bg-[#a50d26] text-white text-xs font-bold text-center">
+            Abrir Pasta Drive ↗
+          </a>
+        </div>
+      </div>
+
+      <input type="text" id="busca-comprovantes-files" placeholder="🔍 Filtrar comprovante por código ou nome do atleta..." class="w-full bg-[#1e2330] border border-[#2a3040] text-gray-200 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#c8102e]" />
+
+      <div id="grid-arquivos-comprovantes" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="inner-card p-4 text-xs text-gray-400 md:col-span-2 text-center">Carregando lista de comprovantes...</div>
+      </div>
+    </section>
+
+    <!-- MATERIAL DE DIVULGAÇÃO (2 COLUNAS + SCRIPTS) -->
+    <section id="page-divulgacao" class="subpage panel-block p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#2a3040] pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-[#fca5a5]">Comercial &amp; WhatsApp • Arquivos em 2 Colunas</span>
+          <h2 class="text-xl font-black text-white">📣 Material de Divulgação &amp; Abordagem</h2>
+          <p class="text-xs text-gray-400 mt-0.5">Clique no nome de qualquer arte ou material abaixo para abrir em uma nova aba.</p>
+        </div>
+        <a href="https://drive.google.com/drive/folders/1pwVpEmBGKEbNZ14Ephq6t5UqVMG5BJ3V" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#c8102e] hover:bg-[#a50d26] text-white text-xs font-bold text-center">
+          Abrir Pasta Completa no Drive ↗
+        </a>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-gray-400">📂 Arquivos e Artes Oficiais</h3>
+        <div id="grid-arquivos-divulgacao" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+        <div class="inner-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-white">📲 Mensagem Pronta para Pais (WhatsApp)</h3>
+            <button type="button" data-copy="textoWhats" data-label="Texto de divulgação" class="px-3 py-1.5 rounded-lg bg-[#c8102e] text-white text-xs font-bold cursor-pointer">
+              Copiar Texto
+            </button>
+          </div>
+          <pre id="texto-whats-template" class="whitespace-pre-wrap text-xs text-gray-300 bg-[#161a23] p-3.5 rounded-xl border border-[#2a3040] leading-relaxed">🏆 *LIGA RUBRO-NEGRA 2027 — INSCRIÇÕES ABERTAS!* 🔴⚫
+
+Garanta a vaga do seu atleta na maior competição interna da Escola Flamengo Teresina &amp; Timon!
+
+📅 *Período:* 13/02/2027 a 29/05/2027 (1 jogo por semana)
+👕 *Incluso:* Camisa Oficial exclusiva da temporada + Medalha de participação + Troféus Séries Ouro e Prata
+⚽ *Categorias:* Sub-07, Sub-09, Sub-11, Sub-13 e Sub-15/17
+
+🔗 *Faça sua inscrição agora:* https://forms.fillout.com/t/2342FLGmVAus</pre>
+        </div>
+
+        <div class="inner-card p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-white">💲 Tabela de Lotes e Condições</h3>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-lg bg-[#161a23] border border-[#2a3040] flex justify-between items-center">
+              <span class="font-bold text-white">1º Lote (Promocional)</span>
+              <span class="font-black text-emerald-400">R$ 160,00 (Pix)</span>
+            </div>
+            <div class="p-3 rounded-lg bg-[#161a23] border border-[#2a3040] flex justify-between items-center">
+              <span class="font-bold text-white">2º Lote (Regular)</span>
+              <span class="font-black text-gray-200">R$ 190,00 (Pix)</span>
+            </div>
+            <div class="p-3 rounded-lg bg-[#161a23] border border-[#2a3040] flex justify-between items-center">
+              <span class="font-bold text-white">3º Lote (Última Hora)</span>
+              <span class="font-black text-gray-200">R$ 200,00 (Pix)</span>
+            </div>
+            <p class="text-[11px] text-gray-400 pt-1">
+              * Cartão de crédito: + R$ 5,00 (1x) ou + R$ 30,00 (até 3x).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMOS ASSINADOS (2 COLUNAS) -->
+    <section id="page-termos" class="subpage panel-block p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#2a3040] pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-[#fca5a5]">Documentação Legal • Acesso Direto por Arquivo</span>
+          <h2 class="text-xl font-black text-white">✍️ Termos Assinados</h2>
+          <p class="text-xs text-gray-400 mt-0.5">Clique no nome do termo do atleta para abrir o PDF assinado em uma nova aba.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-reload-termos-files" class="px-3.5 py-2 rounded-xl bg-[#1e2330] hover:bg-[#282f40] border border-[#2a3040] text-white text-xs font-bold cursor-pointer">
+            ↻ Atualizar Lista
+          </button>
+          <a href="https://drive.google.com/drive/folders/1ZB0GdaEvkX_CSt5NxkGMVo9Cv1ygbs5p" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#c8102e] hover:bg-[#a50d26] text-white text-xs font-bold text-center">
+            Abrir Pasta Drive ↗
+          </a>
+        </div>
+      </div>
+
+      <input type="text" id="busca-termos-files" placeholder="🔍 Filtrar termo assinado por código ou nome do atleta..." class="w-full bg-[#1e2330] border border-[#2a3040] text-gray-200 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#c8102e]" />
+
+      <div id="grid-arquivos-termos" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="inner-card p-4 text-xs text-gray-400 md:col-span-2 text-center">Carregando lista de termos assinados...</div>
+      </div>
+    </section>
+
+    <!-- AUDITORIA DE COMPROVANTES (COM VALORES EXTRAS, OBSERVAÇÕES E VALOR TOTAL) -->
+    <section id="page-auditoria" class="subpage panel-block p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#2a3040] pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-[#fca5a5]">Conferência OCR &amp; Financeiro • Consulta Interna</span>
+          <h2 class="text-xl font-black text-white">🔍 Status da Auditoria de Comprovantes</h2>
+          <p class="text-xs text-gray-400 mt-0.5">Acompanhe validações, pagadores, valores extras, observações e o valor total consolidado.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="filtro-status-auditoria" class="bg-[#1e2330] border border-[#2a3040] text-gray-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-[#c8102e]">
+            <option value="TODOS">Todos os Status</option>
+            <option value="PENDÊNCIA">⚠️ Com Pendência</option>
+            <option value="INVÁLIDO">❌ Inválidos / Ilegíveis</option>
+            <option value="VÁLIDO">✅ Válidos</option>
+          </select>
+          <button type="button" id="btn-reload-auditoria" class="px-3.5 py-2 rounded-xl bg-[#1e2330] hover:bg-[#282f40] border border-[#2a3040] text-white text-xs font-bold cursor-pointer">
+            ↻ Atualizar
+          </button>
+        </div>
+      </div>
+
+      <div class="inner-card overflow-hidden">
+        <div class="px-4 py-3 bg-[#161a23] border-b border-[#2a3040] flex items-center justify-between text-xs">
+          <span id="contador-auditoria-view" class="font-bold text-white">Carregando registros de auditoria...</span>
+          <span class="text-[11px] text-gray-400">Planilha Oficial de Auditoria (inclui Extras e Valor Total)</span>
+        </div>
+        <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="sticky top-0 bg-[#161a23] border-b border-[#2a3040] text-gray-400 uppercase text-[10px]">
+              <tr>
+                <th class="py-2.5 px-3 whitespace-nowrap">Código</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Atleta</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Quem Pagou</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Valor / Forma</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Status OCR</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Motivo / Obs. OCR</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Valores Extras</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Observações</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">Valor Total</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-auditoria-view" class="divide-y divide-[#2a3040]/60 text-gray-200">
+              <tr><td colspan="9" class="py-6 text-center text-gray-400">Carregando auditoria...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGULAMENTO -->
+    <section id="page-regulamento" class="subpage panel-block p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#2a3040] pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-[#fca5a5]">Normas Oficiais</span>
+          <h2 class="text-xl font-black text-white">📜 Regulamento Oficial — Liga Rubro-Negra 2027</h2>
+        </div>
+        <a href="https://drive.google.com/file/d/1sySWEd1C-8UFozI0CEou4OI9WEAQWcug/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#c8102e] hover:bg-[#a50d26] text-white text-xs font-bold text-center">
+          Abrir Arquivo do Regulamento (PDF) ↗
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-gray-300">
+        <div class="inner-card p-4 space-y-1.5">
+          <h3 class="font-bold text-white text-sm">Principais Pontos Técnicos</h3>
+          <ul class="list-disc pl-4 space-y-1 text-gray-400">
+            <li>Jogos realizados apenas 1 vez por semana (sextas à noite ou sábados).</li>
+            <li>Chegada com 30 min de antecedência; tolerância máxima de 10 min (W.O. 3×0).</li>
+            <li>Substituições volantes e ilimitadas com autorização da arbitragem.</li>
+            <li>Caráter pedagógico: sem suspensão automática por acúmulo de cartões amarelos.</li>
+          </ul>
+        </div>
+        <div class="inner-card p-4 space-y-1.5">
+          <h3 class="font-bold text-white text-sm">Formato de Disputa</h3>
+          <ul class="list-disc pl-4 space-y-1 text-gray-400">
+            <li>Fase Classificatória seguida de Mata-Mata nas Séries <strong class="text-amber-300">Ouro</strong> e <strong class="text-gray-200">Prata</strong>.</li>
+            <li>Critérios de desempate: 1º Vitórias; 2º Saldo de gols; 3º Gols pró; 4º Confronto direto.</li>
+            <li>Premiação com medalhas para todos os atletas inscritos e troféus para Campeão e Vice.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFORMAÇÕES SOBRE A COMPETIÇÃO -->
+    <section id="page-info-competicao" class="subpage panel-block p-6 space-y-5">
+      <div class="border-b border-[#2a3040] pb-4">
+        <span class="text-[11px] font-bold uppercase text-[#fca5a5]">Guia de Atendimento</span>
+        <h2 class="text-xl font-black text-white">ℹ️ Informações Gerais sobre a Competição</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="inner-card p-4 space-y-2">
+          <h3 class="font-extrabold text-white text-sm">🎂 Enquadramento Etário (Ano-Base 2027)</h3>
+          <ul class="space-y-1.5 text-gray-300">
+            <li><strong class="text-[#fca5a5]">Sub-07:</strong> Nascidos em 2020 e 2021</li>
+            <li><strong class="text-[#fca5a5]">Sub-09:</strong> Nascidos em 2018 e 2019</li>
+            <li><strong class="text-[#fca5a5]">Sub-11:</strong> Nascidos em 2016 e 2017</li>
+            <li><strong class="text-[#fca5a5]">Sub-13:</strong> Nascidos em 2014 e 2015</li>
+            <li><strong class="text-[#fca5a5]">Sub-15/17:</strong> Nascidos em 2010, 2011, 2012 e 2013</li>
+          </ul>
+        </div>
+        <div class="inner-card p-4 space-y-2">
+          <h3 class="font-extrabold text-white text-sm">📍 Praças Esportivas Oficiais</h3>
+          <ul class="space-y-1.5 text-gray-300">
+            <li><strong>Zona Sul:</strong> Arena De Resenha (Tabuleta)</li>
+            <li><strong>Mocambinho:</strong> Oasis Arena (Aroeiras)</li>
+            <li><strong>São Cristóvão:</strong> CT IDB (Av. Vilmary) &amp; Campo Infantil Ininga</li>
+            <li><strong>Timon:</strong> Arena Azambuja (Centro - Timon/MA)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPES E ATLETAS -->
+    <section id="page-equipes-atletas" class="subpage panel-block p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#2a3040] pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-[#fca5a5]">Composição &amp; Mantos • Consulta Interna</span>
+          <h2 class="text-xl font-black text-white">👕 Equipes, Cores Oficiais e Elencos Confirmados</h2>
+        </div>
+        <select id="filtro-cat-elencos" class="bg-[#1e2330] border border-[#2a3040] text-gray-200 text-xs rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#c8102e]">
+          <option value="TODAS">Todas as Categorias</option>
+          <option value="Sub 07">Sub-07</option>
+          <option value="Sub 09">Sub-09</option>
+          <option value="Sub 11">Sub-11</option>
+          <option value="Sub 13">Sub-13</option>
+          <option value="Sub 15/17">Sub-15/17</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <div class="inner-card p-4 border-l-4 border-l-[#c8102e]">
+          <div class="font-extrabold text-white text-sm">São Cristóvão</div>
+          <div class="text-gray-400 mt-1">Camisa: <strong class="text-red-400">Vermelho Rubro</strong> / Laterais Pretas</div>
+        </div>
+        <div class="inner-card p-4 border-l-4 border-l-gray-500">
+          <div class="font-extrabold text-white text-sm">Zona Sul</div>
+          <div class="text-gray-400 mt-1">Camisa: <strong class="text-white">Preta</strong> / Laterais Brancas</div>
+        </div>
+        <div class="inner-card p-4 border-l-4 border-l-gray-100">
+          <div class="font-extrabold text-white text-sm">Mocambinho</div>
+          <div class="text-gray-400 mt-1">Camisa: <strong class="text-white">Branca</strong> / Detalhes Rubro-Negros</div>
+        </div>
+        <div class="inner-card p-4 border-l-4 border-l-emerald-500">
+          <div class="font-extrabold text-white text-sm">Uruguai</div>
+          <div class="text-gray-400 mt-1">Camisa: <strong class="text-emerald-400">Verde</strong> / Mangas Pretas</div>
+        </div>
+        <div class="inner-card p-4 border-l-4 border-l-blue-500">
+          <div class="font-extrabold text-white text-sm">Timon</div>
+          <div class="text-gray-400 mt-1">Camisa: <strong class="text-blue-400">Azul Marinho</strong> / Laterais Brancas</div>
+        </div>
+        <div class="inner-card p-4 border-l-4 border-l-amber-400">
+          <div class="font-extrabold text-white text-sm">Equipe Mista</div>
+          <div class="text-gray-400 mt-1">Camisa: <strong class="text-amber-300">Dourada</strong> / Laterais Pretas</div>
+        </div>
+      </div>
+
+      <div class="inner-card overflow-hidden">
+        <div class="px-4 py-3 bg-[#161a23] border-b border-[#2a3040] flex items-center justify-between text-xs">
+          <span id="contador-elencos-view" class="font-bold text-white">Atletas por Equipe e Categoria</span>
+          <span class="text-[11px] text-amber-300">Nota: As equipes definitivas serão formadas após o encerramento das inscrições</span>
+        </div>
+        <div class="overflow-x-auto max-h-[380px] overflow-y-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="sticky top-0 bg-[#161a23] border-b border-[#2a3040] text-gray-400 uppercase text-[10px]">
+              <tr>
+                <th class="py-2.5 px-3">Código de Inscrição</th>
+                <th class="py-2.5 px-3">Nome do Atleta</th>
+                <th class="py-2.5 px-3">Categoria</th>
+                <th class="py-2.5 px-3">Nascimento</th>
+                <th class="py-2.5 px-3">Unidade</th>
+                <th class="py-2.5 px-3">Equipe</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-elencos-view" class="divide-y divide-[#2a3040]/60 text-gray-200">
+              <tr><td colspan="6" class="py-6 text-center text-gray-400">Carregando lista de atletas...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCALAS DE CAMPO -->
+    <section id="page-escalas" class="subpage panel-block p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#2a3040] pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-[#fca5a5]">Operação de Rodada</span>
+          <h2 class="text-xl font-black text-white">📋 Escalas de Campo, Arbitragem &amp; Staff</h2>
+        </div>
+      </div>
+      <div class="inner-card p-5 text-xs text-gray-300 space-y-2">
+        <p><strong class="text-white">Checklist Padrão por Praça Esportiva:</strong></p>
+        <ul class="list-disc pl-4 space-y-1 text-gray-400">
+          <li>Chegada da equipe de apoio com 45 minutos de antecedência para montagem de gols, cones e mesa.</li>
+          <li>Conferência de súmulas impressas/digitais, cronômetro, apitos, coletes reserva e bolas oficiais.</li>
+          <li>Registro de presença de professores e estagiários escalados na rodada.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SÚMULAS -->
+    <section id="page-sumulas" class="subpage panel-block p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#2a3040] pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-[#fca5a5]">Controle de Partidas</span>
+          <h2 class="text-xl font-black text-white">⚽ Súmulas &amp; Resultados</h2>
+        </div>
+        <span class="px-3.5 py-2 rounded-xl bg-[#1e2330] border border-amber-500/40 text-amber-300 text-xs font-bold">
+          🚧 Súmula ao Vivo em desenvolvimento
+        </span>
+      </div>
+      <div class="inner-card p-5 text-xs text-gray-300 space-y-2">
+        <p class="font-bold text-white">Fluxo de Registro de Partidas:</p>
+        <p class="text-gray-400">
+          Os dados oficiais de partidas são consolidados na planilha esportiva para atualização automática de placares, artilharia e cartões. O módulo de súmula ao vivo está em fase final de preparação para a abertura da temporada 2027.
+        </p>
+      </div>
+    </section>
+
+    <!-- TABELA COMPLETA DE JOGOS -->
+    <section id="page-tabela-jogos-completa" class="subpage panel-block p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#2a3040] pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-[#fca5a5]">Calendário Geral • Somente Leitura</span>
+          <h2 class="text-xl font-black text-white">📅 Calendário Completo de Jogos &amp; Resultados</h2>
+          <p class="text-xs text-gray-400 mt-0.5">Consulte todas as rodadas, horários, arenas e confrontos diretamente por aqui.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <select id="filtro-cat-jogos" class="bg-[#1e2330] border border-[#2a3040] text-gray-200 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#c8102e]">
+          <option value="TODAS">Todas as Categorias</option>
+          <option value="Sub 07">Sub-07</option>
+          <option value="Sub 09">Sub-09</option>
+          <option value="Sub 11">Sub-11</option>
+          <option value="Sub 13">Sub-13</option>
+          <option value="Sub 15/17">Sub-15/17</option>
+        </select>
+        <select id="filtro-rodada-jogos" class="bg-[#1e2330] border border-[#2a3040] text-gray-200 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#c8102e]">
+          <option value="TODAS">Todas as Datas</option>
+        </select>
+      </div>
+
+      <div class="inner-card overflow-hidden">
+        <div class="px-4 py-3 bg-[#161a23] border-b border-[#2a3040] flex items-center justify-between text-xs">
+          <span id="contador-jogos-view" class="font-bold text-white">Carregando tabela de jogos...</span>
+          <span class="text-[11px] text-gray-400">Fonte: Tabela_Geral_Jogos</span>
+        </div>
+        <div class="overflow-x-auto max-h-[450px] overflow-y-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="sticky top-0 bg-[#161a23] border-b border-[#2a3040] text-gray-400 uppercase text-[10px]">
+              <tr>
+                <th class="py-2.5 px-3">Data</th>
+                <th class="py-2.5 px-3">Turno / Hora</th>
+                <th class="py-2.5 px-3">Cat.</th>
+                <th class="py-2.5 px-3 text-right">Mandante</th>
+                <th class="py-2.5 px-3 text-center">Confronto</th>
+                <th class="py-2.5 px-3">Visitante</th>
+                <th class="py-2.5 px-3">Arena</th>
+                <th class="py-2.5 px-3 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-jogos-view" class="divide-y divide-[#2a3040]/60 text-gray-200">
+              <tr><td colspan="8" class="py-6 text-center text-gray-400">Carregando partidas...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLASSIFICAÇÃO COMPLETA (EM DESENVOLVIMENTO) -->
+    <section id="page-classificacao-completa" class="subpage panel-block p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#2a3040] pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-amber-300">Módulo em Desenvolvimento</span>
+          <h2 class="text-xl font-black text-white">🏆 Classificação Completa (Séries Ouro &amp; Prata)</h2>
+          <p class="text-xs text-gray-400 mt-0.5">Vitória = 3 pts • Empate = 1 pt • Desempate: 1º Vitórias, 2º Saldo de Gols, 3º Gols Pró.</p>
+        </div>
+        <span class="px-3.5 py-2 rounded-xl bg-[#1e2330] border border-amber-500/40 text-amber-300 text-xs font-bold">
+          🚧 Classificação em desenvolvimento
+        </span>
+      </div>
+
+      <div class="inner-card p-6 space-y-3 text-center">
+        <div class="text-3xl">🚧</div>
+        <h3 class="text-base font-extrabold text-white">Tabela de Classificação em Desenvolvimento</h3>
+        <p class="text-xs text-gray-400 max-w-xl mx-auto leading-relaxed">
+          Esta área será ativada automaticamente assim que a tabela geral de resultados e súmulas ao vivo estiverem 100% operacionais para o início dos jogos em 2027.
+        </p>
+      </div>
+    </section>
+
+    <!-- RECIBO PRESENCIAL MANUAL (PREENCHIMENTO E IMPRESSÃO 2 VIAS) -->
+    <section id="page-recibo-presencial" class="subpage panel-block p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#2a3040] pb-4 no-print">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-emerald-400">Atendimento Presencial • Espécie / Secretaria</span>
+          <h2 class="text-xl font-black text-white">🧾 Emissão de Recibo Oficial de Pagamento</h2>
+          <p class="text-xs text-gray-400 mt-0.5">Favorecido: META CONSULTORIA LTDA • CNPJ: 10.667.938/0001-13</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-imprimir-recibo" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer">
+            🖨️ Imprimir / Salvar PDF (2 Vias)
+          </button>
+          <a href="https://drive.google.com/drive/folders/1zXktJwuorDy0AflL8YHAWhWdWcfca3UR" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#1e2330] hover:bg-[#282f40] border border-[#2a3040] text-white text-xs font-bold text-center">
+            📁 Abrir Pasta de Recibos no Drive ↗
+          </a>
+        </div>
+      </div>
+
+      <form id="form-recibo-presencial" class="inner-card p-5 space-y-4 no-print">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="rec-numero" class="block text-[11px] font-bold text-gray-300 mb-1">Nº do Recibo</label>
+            <input type="text" id="rec-numero" placeholder="Ex.: 001 / 2027" class="w-full bg-[#161a23] border border-[#2a3040] text-white text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-[#c8102e]" />
+          </div>
+          <div>
+            <label for="rec-valor" class="block text-[11px] font-bold text-gray-300 mb-1">Valor Pago (R$) *</label>
+            <input type="text" id="rec-valor" required inputmode="numeric" placeholder="R$ 00,00" value="R$ 00,00" class="w-full bg-[#161a23] border border-[#2a3040] text-white text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-[#c8102e]" />
+          </div>
+          <div>
+            <label for="rec-data" class="block text-[11px] font-bold text-gray-300 mb-1">Data do Pagamento *</label>
+            <input type="text" id="rec-data" required placeholder="DD/MM/AAAA" class="w-full bg-[#161a23] border border-[#2a3040] text-white text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-[#c8102e]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="rec-forma" class="block text-[11px] font-bold text-gray-300 mb-1">Forma de Pagamento</label>
+            <input type="text" id="rec-forma" value="Espécie (Dinheiro)" class="w-full bg-[#161a23] border border-[#2a3040] text-white text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-[#c8102e]" />
+          </div>
+          <div>
+            <label for="rec-pagador" class="block text-[11px] font-bold text-gray-300 mb-1">Pagador (Responsável) *</label>
+            <input type="text" id="rec-pagador" required placeholder="Nome completo de quem pagou" class="w-full bg-[#161a23] border border-[#2a3040] text-white text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-[#c8102e]" />
+          </div>
+          <div>
+            <label for="rec-cpf" class="block text-[11px] font-bold text-gray-300 mb-1">CPF do Pagador</label>
+            <input type="text" id="rec-cpf" placeholder="000.000.000-00" class="w-full bg-[#161a23] border border-[#2a3040] text-white text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-[#c8102e]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div>
+            <label for="rec-atleta" class="block text-[11px] font-bold text-gray-300 mb-1">Atleta / Aluno(a)</label>
+            <input type="text" id="rec-atleta" placeholder="Nome do aluno" class="w-full bg-[#161a23] border border-[#2a3040] text-white text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-[#c8102e]" />
+          </div>
+          <div>
+            <label for="rec-categoria" class="block text-[11px] font-bold text-gray-300 mb-1">Categoria</label>
+            <input type="text" id="rec-categoria" placeholder="Ex.: Sub-11" class="w-full bg-[#161a23] border border-[#2a3040] text-white text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-[#c8102e]" />
+          </div>
+          <div>
+            <label for="rec-unidade" class="block text-[11px] font-bold text-gray-300 mb-1">Unidade</label>
+            <input type="text" id="rec-unidade" placeholder="Ex.: Zona Sul / CT IDB" class="w-full bg-[#161a23] border border-[#2a3040] text-white text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-[#c8102e]" />
+          </div>
+          <div>
+            <label for="rec-referente" class="block text-[11px] font-bold text-gray-300 mb-1">Referente a</label>
+            <input type="text" id="rec-referente" value="Inscrição Liga Rubro-Negra 2027" class="w-full bg-[#161a23] border border-[#2a3040] text-white text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-[#c8102e]" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+          <button type="button" id="btn-limpar-recibo" class="px-4 py-2.5 rounded-xl bg-[#161a23] hover:bg-[#2a3040] border border-[#2a3040] text-gray-300 text-xs font-bold cursor-pointer">
+            Limpar Campos
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#c8102e] hover:bg-[#a50d26] text-white text-xs font-extrabold cursor-pointer">
+            Atualizar Pré-Visualização do Recibo
+          </button>
+        </div>
+      </form>
+
+      <div id="area-impressao-recibo" class="bg-white text-gray-900 rounded-xl p-4 sm:p-6 space-y-4 border-2 border-gray-300">
+        <div id="via-1-recibo" class="border-2 border-gray-900 rounded-lg p-3.5 space-y-2.5 text-[11px]"></div>
+        <div class="text-center text-[10px] font-bold tracking-wider text-gray-500 py-1 border-y border-dashed border-gray-400">
+          ✂ ------------------------------------------------- RECORTE AQUI ------------------------------------------------- ✂
+        </div>
+        <div id="via-2-recibo" class="border-2 border-gray-900 rounded-lg p-3.5 space-y-2.5 text-[11px]"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function() {
+      // =====================================================================
+      // 0. CONTROLE DE ACESSO INTERNO (SECRETARIA vs. CAMPO/PROFESSORES)
+      // =====================================================================
+      const AUTH_CONFIG = {
+        senhaPadrao: "B3T&is!8",
+        senhaCampo: "FLA2027",
+        storageKey: "liga2027_equipe_usuario",
+        roleKey: "liga2027_equipe_perfil",
+        usuarios: [
+          { nome: "Yuri Mascarenhas", ativo: true },
+          { nome: "Ricardo Alberto", ativo: true },
+          { nome: "Yanca Calebe", ativo: true },
+          { nome: "Keilany", ativo: true },
+          { nome: "Weslane", ativo: true },
+          { nome: "Bruna", ativo: true },
+          { nome: "", ativo: false },
+          { nome: "", ativo: false },
+          { nome: "", ativo: false },
+          { nome: "", ativo: false }
+        ]
+      };
+
+      function normalizarTextoAuth(str) {
+        return String(str || "")
+          .trim()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function aplicarPermissoesPerfil(perfil) {
+        const isCampo = perfil === "campo";
+        document.querySelectorAll(".restrito-secretaria").forEach(el => {
+          if (isCampo) {
+            el.classList.add("hidden");
+          } else {
+            el.classList.remove("hidden");
+          }
+        });
+        const gridKpis = document.getElementById("grid-kpis-financeiros");
+        if (gridKpis) {
+          gridKpis.className = isCampo ? "grid grid-cols-1 gap-4" : "grid grid-cols-1 sm:grid-cols-3 gap-4";
+        }
+      }
+
+      function iniciarAutenticacao() {
+        const authScreen = document.getElementById("auth-screen");
+        const appWrapper = document.getElementById("app-wrapper");
+        const inputUsuario = document.getElementById("login-usuario");
+        const inputSenha = document.getElementById("login-senha");
+        const formLogin = document.getElementById("form-login-equipe");
+        const erroLogin = document.getElementById("login-erro");
+        const badgeUser = document.getElementById("usuario-logado-badge");
+        const btnSair = document.getElementById("btn-sair-sessao");
+
+        const btnToggleCampo = document.getElementById("btn-toggle-campo");
+        const formCampo = document.getElementById("form-login-campo");
+        const inputSenhaCampo = document.getElementById("login-senha-campo");
+        const erroCampo = document.getElementById("login-campo-erro");
+
+        const usuariosAtivos = AUTH_CONFIG.usuarios.filter(u => u.ativo && u.nome.trim() !== "");
+
+        function liberarPainel(nomeUsuario, perfil) {
+          aplicarPermissoesPerfil(perfil);
+          if (authScreen) authScreen.classList.add("hidden");
+          if (appWrapper) appWrapper.classList.remove("hidden");
+          if (badgeUser) badgeUser.textContent = (perfil === "campo" ? "⚽ " : "👤 ") + nomeUsuario;
+          forcarTopoPagina();
+        }
+
+        function bloquearPainel() {
+          sessionStorage.removeItem(AUTH_CONFIG.storageKey);
+          sessionStorage.removeItem(AUTH_CONFIG.roleKey);
+          if (appWrapper) appWrapper.classList.add("hidden");
+          if (authScreen) authScreen.classList.remove("hidden");
+          if (inputSenha) inputSenha.value = "";
+          if (inputSenhaCampo) inputSenhaCampo.value = "";
+          if (inputUsuario) {
+            inputUsuario.value = "";
+            inputUsuario.focus();
+          }
+          forcarTopoPagina();
+        }
+
+        const perfilSalvo = sessionStorage.getItem(AUTH_CONFIG.roleKey);
+        const usuarioSalvo = sessionStorage.getItem(AUTH_CONFIG.storageKey);
+        if (perfilSalvo === "campo") {
+          liberarPainel("Equipe de Campo (Prof./Estag.)", "campo");
+        } else if (usuarioSalvo) {
+          const matchSalvo = usuariosAtivos.find(u => normalizarTextoAuth(u.nome) === normalizarTextoAuth(usuarioSalvo));
+          if (matchSalvo) {
+            liberarPainel(matchSalvo.nome, "admin");
+          }
+        }
+
+        if (formLogin) {
+          formLogin.addEventListener("submit", function(e) {
+            e.preventDefault();
+            const digitadoNorm = normalizarTextoAuth(inputUsuario.value);
+            const senha = inputSenha.value;
+            const usuarioEncontrado = usuariosAtivos.find(u => normalizarTextoAuth(u.nome) === digitadoNorm);
+
+            if (usuarioEncontrado && senha === AUTH_CONFIG.senhaPadrao) {
+              erroLogin.classList.add("hidden");
+              sessionStorage.setItem(AUTH_CONFIG.storageKey, usuarioEncontrado.nome);
+              sessionStorage.setItem(AUTH_CONFIG.roleKey, "admin");
+              liberarPainel(usuarioEncontrado.nome, "admin");
+              showToast("Bem-vindo(a), " + usuarioEncontrado.nome + "!");
+            } else {
+              erroLogin.classList.remove("hidden");
+              inputSenha.value = "";
+              inputSenha.focus();
+            }
+          });
+        }
+
+        if (btnToggleCampo && formCampo) {
+          btnToggleCampo.addEventListener("click", function() {
+            formCampo.classList.toggle("hidden");
+            if (!formCampo.classList.contains("hidden") && inputSenhaCampo) {
+              inputSenhaCampo.focus();
+            }
+          });
+        }
+
+        if (formCampo) {
+          formCampo.addEventListener("submit", function(e) {
+            e.preventDefault();
+            if (inputSenhaCampo.value === AUTH_CONFIG.senhaCampo) {
+              erroCampo.classList.add("hidden");
+              sessionStorage.setItem(AUTH_CONFIG.storageKey, "Equipe de Campo");
+              sessionStorage.setItem(AUTH_CONFIG.roleKey, "campo");
+              liberarPainel("Equipe de Campo (Prof./Estag.)", "campo");
+              showToast("Acesso de Campo liberado!");
+            } else {
+              erroCampo.classList.remove("hidden");
+              inputSenhaCampo.value = "";
+              inputSenhaCampo.focus();
+            }
+          });
+        }
+
+        if (btnSair) {
+          btnSair.addEventListener("click", function() {
+            bloquearPainel();
+            showToast("Sessão encerrada.");
+          });
+        }
+      }
+
+      // =====================================================================
+      // 1. CONFIGURAÇÕES E LINKS OFICIAIS
+      // =====================================================================
+      const SHEET_ID_CONTROLE = "1EBHjoYDT9bYryctzgo7c0kkgWB8LoeEDozM2jpKa0P0";
+      const ABA_ESTATISTICAS = "Resumo_Dashboard";
+      const ABAS_INSCRITOS_CANDIDATAS = ["Alunos Inscritos", "Alunos_Inscritos", "Página1"];
+
+      const SHEET_ID_AUDITORIA = "1usk__yOQMFOi7fhAyBX1vByI9sQlO8r3Har8tjZFjNE";
+      const ABA_AUDITORIA = "Auditoria Comprovantes";
+
+      const SHEET_ID_JOGOS = "1hthDhcwd-70CAMsSJS3TuWW00ebAEOGUmivPms-LKkg";
+      const ABA_JOGOS_GERAL = "Tabela_Geral_Jogos";
+
+      const OFFICIAL_LINKS = {
+        fillout: "https://forms.fillout.com/t/2342FLGmVAus",
+        centralPublica: "https://app.notion.com/p/LIGA-RUBRO-NEGRA-2027-Portal-Oficial-4280355c5336809e9916c1f2e27c5a5d?source=copy_link"
+      };
+
+      const ARQUIVOS_DIVULGACAO = [
+        { nome: "Pasta Oficial — Material de Divulgação (Todos os Arquivos)", tipo: "Pasta Drive", url: "https://drive.google.com/drive/folders/1pwVpEmBGKEbNZ14Ephq6t5UqVMG5BJ3V" },
+        { nome: "Regulamento Técnico Oficial — Liga Rubro-Negra 2027.pdf", tipo: "PDF Oficial", url: "https://drive.google.com/file/d/1sySWEd1C-8UFozI0CEou4OI9WEAQWcug/view?usp=drive_link" },
+        { nome: "Link Direto — Formulário Oficial de Inscrição (Fillout)", tipo: "Link Público", url: "https://forms.fillout.com/t/2342FLGmVAus" },
+        { nome: "Portal Oficial dos Pais — Central Pública (Notion)", tipo: "Link Público", url: "https://app.notion.com/p/LIGA-RUBRO-NEGRA-2027-Portal-Oficial-4280355c5336809e9916c1f2e27c5a5d?source=copy_link" }
+      ];
+
+      let cacheInscritos = [];
+      let cacheAuditoria = [];
+      let cacheJogos = [];
+
+      let statsState = {
+        baseElegivel: 534,
+        totalInscritos: 1,
+        totalArrecadado: 160.00,
+        unidades: [
+          { nome: "CT IDB", inscritos: 0 },
+          { nome: "Ininga - Campo Infantil", inscritos: 0 },
+          { nome: "Zona Sul - De Resenha Sports Club", inscritos: 1 },
+          { nome: "Mocambinho - Oasis Arena", inscritos: 0 },
+          { nome: "Timon - Arena Azambuja", inscritos: 0 }
+        ],
+        professores: [
+          { nome: "Leonardo", unidade: "CT IDB", inscritos: 0 },
+          { nome: "Lucas Lima", unidade: "CT IDB", inscritos: 0 },
+          { nome: "Alberto", unidade: "CT IDB", inscritos: 0 },
+          { nome: "Joelmir", unidade: "Zona Sul - De Resenha Sports Club", inscritos: 1 },
+          { nome: "Guilherme", unidade: "Zona Sul - De Resenha Sports Club", inscritos: 0 },
+          { nome: "Ailton", unidade: "Mocambinho - Oasis Arena", inscritos: 0 },
+          { nome: "Neto", unidade: "Timon - Arena Azambuja", inscritos: 0 },
+          { nome: "Rodrigo", unidade: "Timon - Arena Azambuja", inscritos: 0 }
+        ]
+      };
+
+      function extrairSheetId(urlOrId) {
+        const match = String(urlOrId || "").match(/[-\w]{25,}/);
+        return match ? match[0] : "";
+      }
+
+      function forcarTopoPagina() {
+        try {
+          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+          const topo = document.getElementById("topo-central");
+          if (topo && typeof topo.scrollIntoView === "function") {
+            topo.scrollIntoView({ behavior: "instant", block: "start" });
+          }
+        } catch (e) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        const toastMsg = document.getElementById("toast-msg");
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.classList.remove("hidden");
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => {
+          toast.classList.add("hidden");
+        }, 3200);
+      }
+
+      // =====================================================================
+      // 2. NAVEGAÇÃO ENTRE PÁGINAS INTERNAS
+      // =====================================================================
+      function navigateTo(pageId) {
+        document.querySelectorAll(".subpage").forEach(el => el.classList.remove("active"));
+        const target = document.getElementById("page-" + pageId) || document.getElementById("page-home");
+        if (target) target.classList.add("active");
+
+        const btnVoltar = document.getElementById("btn-voltar-home");
+        if (btnVoltar) {
+          if (pageId === "home") {
+            btnVoltar.classList.add("hidden");
+          } else {
+            btnVoltar.classList.remove("hidden");
+          }
+        }
+
+        if (pageId === "planilha-inscricoes" || pageId === "equipes-atletas" || pageId === "comprovantes" || pageId === "termos") {
+          carregarListaInscritos(false);
+        } else if (pageId === "divulgacao") {
+          renderArquivosDivulgacao();
+        } else if (pageId === "auditoria") {
+          carregarListaAuditoria(false);
+        } else if (pageId === "tabela-jogos-completa") {
+          carregarJogosCompletos();
+        } else if (pageId === "recibo-presencial") {
+          prepararReciboInicial();
+          renderizarDuasViasRecibo();
+        }
+
+        forcarTopoPagina();
+        setTimeout(forcarTopoPagina, 40);
+      }
+
+      function scrollToStats() {
+        navigateTo("home");
+        setTimeout(() => {
+          const sec = document.getElementById("sec-estatisticas");
+          if (sec) sec.scrollIntoView({ behavior: "smooth" });
+        }, 80);
+      }
+
+      // =====================================================================
+      // 3. COPIAR LINKS E TEXTOS
+      // =====================================================================
+      function copySavedLink(key, label) {
+        let textToCopy = "";
+        if (key === "textoWhats") {
+          const el = document.getElementById("texto-whats-template");
+          textToCopy = el ? el.textContent : "";
+        } else {
+          textToCopy = OFFICIAL_LINKS[key] || "";
+        }
+
+        if (!textToCopy) return;
+
+        const temp = document.createElement("textarea");
+        temp.value = textToCopy;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast(label + " copiado para a área de transferência!");
+        } catch (err) {
+          showToast("Não foi possível copiar automaticamente.");
+        }
+        document.body.removeChild(temp);
+      }
+
+      // =====================================================================
+      // 4. RENDERIZAÇÃO DE ESTATÍSTICAS E METAS (40%, 50%, 60%, 70%)
+      // =====================================================================
+      function formatBRL(val) {
+        return Number(val || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      }
+
+      function formatarMoedaFlexivel(valorBruto, fallbackVazio = "—") {
+        const str = String(valorBruto ?? "").trim();
+        if (!str || str === "—") return fallbackVazio;
+        const num = parseNumeroBr(str);
+        if (num === 0 && !/0/.test(str)) return str;
+        return formatBRL(num);
+      }
+
+      function calcularValorTotalLinha(valorPrincipal, valorExtra, valorTotalPlanilha) {
+        const totalPlanStr = String(valorTotalPlanilha ?? "").trim();
+        if (totalPlanStr && totalPlanStr !== "—") {
+          return formatarMoedaFlexivel(totalPlanStr, "R$ 0,00");
+        }
+        const v1 = parseNumeroBr(valorPrincipal);
+        const v2 = parseNumeroBr(valorExtra);
+        if (v1 === 0 && v2 === 0 && !String(valorPrincipal || "").trim() && !String(valorExtra || "").trim()) {
+          return "—";
+        }
+        return formatBRL(v1 + v2);
+      }
+
+      function renderStats() {
+        const base = Math.max(1, Number(statsState.baseElegivel) || 534);
+        const inscritos = Math.max(0, Number(statsState.totalInscritos) || 0);
+        const arrecadado = Math.max(0, Number(statsState.totalArrecadado) || 0);
+        const ticketMedio = inscritos > 0 ? arrecadado / inscritos : 0;
+        const pctAtual = (inscritos / base) * 100;
+
+        document.getElementById("kpi-inscritos").textContent = inscritos;
+        document.getElementById("kpi-base-total").textContent = `/ ${base} elegíveis`;
+        document.getElementById("kpi-percentual-atual").textContent = `${pctAtual.toFixed(1).replace(".", ",")}% da base elegível inscrita`;
+        document.getElementById("kpi-arrecadado").textContent = formatBRL(arrecadado);
+        document.getElementById("kpi-ticket-medio").textContent = formatBRL(ticketMedio);
+
+        document.getElementById("meta-pct-destaque").textContent = `${pctAtual.toFixed(1).replace(".", ",")}%`;
+        document.getElementById("meta-qtd-destaque").textContent = inscritos;
+        document.getElementById("barra-progresso-geral").style.width = `${Math.min(100, pctAtual)}%`;
+
+        const metas = [40, 50, 60, 70];
+        const gridMetas = document.getElementById("grid-metas");
+        gridMetas.innerHTML = metas.map(pct => {
+          const alvoAlunos = Math.ceil((pct / 100) * base);
+          const faltam = Math.max(0, alvoAlunos - inscritos);
+          const atingida = inscritos >= alvoAlunos;
+          const progressoRelativo = Math.min(100, (inscritos / Math.max(1, alvoAlunos)) * 100);
+
+          return `
+            <div class="bg-[#161a23] border ${atingida ? "border-emerald-500/50" : "border-[#2a3040]"} rounded-xl p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-sm font-black text-white">Meta ${pct}%</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded ${atingida ? "bg-emerald-500/20 text-emerald-300" : "bg-[#1e2330] text-gray-300"}">
+                    ${atingida ? "ATINGIDA ✓" : `Alvo: ${alvoAlunos}`}
+                  </span>
+                </div>
+                <div class="text-xs text-gray-400 mt-1">
+                  ${atingida
+                    ? `<span class="text-emerald-400 font-semibold">Superada em ${inscritos - alvoAlunos} aluno(s)!</span>`
+                    : `Faltam <strong class="text-[#fca5a5]">${faltam}</strong> aluno(s)`}
+                </div>
+              </div>
+              <div class="mt-3">
+                <div class="w-full h-1.5 bg-[#1e2330] rounded-full overflow-hidden">
+                  <div class="h-full ${atingida ? "bg-emerald-400" : "bg-[#c8102e]"}" style="width: ${progressoRelativo}%;"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        renderUnitAndProfStats();
+      }
+
+      function renderUnitAndProfStats() {
+        const total = Math.max(1, statsState.totalInscritos);
+        const listaUnidades = document.getElementById("lista-unidades");
+
+        const unidadesOrdenadas = [...statsState.unidades].sort((a, b) => b.inscritos - a.inscritos);
+        listaUnidades.innerHTML = unidadesOrdenadas.map(u => {
+          const pct = Math.min(100, (u.inscritos / total) * 100);
+          return `
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-bold text-gray-200">${u.nome}</span>
+                <span class="font-extrabold text-white">${u.inscritos} <span class="text-gray-500 font-normal">(${pct.toFixed(0)}%)</span></span>
+              </div>
+              <div class="w-full h-2 bg-[#161a23] rounded-full overflow-hidden border border-[#2a3040]">
+                <div class="h-full bg-[#c8102e]" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const filtro = document.getElementById("filtro-unidade-prof").value;
+        const profsFiltrados = statsState.professores
+          .filter(p => filtro === "TODAS" || p.unidade === filtro)
+          .sort((a, b) => b.inscritos - a.inscritos);
+
+        const listaProfs = document.getElementById("lista-professores");
+        if (profsFiltrados.length === 0) {
+          listaProfs.innerHTML = `<div class="text-xs text-gray-500 py-4 text-center">Nenhum professor encontrado para o filtro selecionado.</div>`;
+          return;
+        }
+
+        listaProfs.innerHTML = profsFiltrados.map(p => `
+          <div class="flex items-center justify-between bg-[#161a23] border border-[#2a3040] rounded-lg px-3.5 py-2.5">
+            <div>
+              <div class="text-xs font-extrabold text-white">${p.nome}</div>
+              <div class="text-[11px] text-gray-400">${p.unidade}</div>
+            </div>
+            <div class="px-2.5 py-1 rounded-md bg-[#1e2330] border border-[#2a3040] text-xs font-black text-white">
+              ${p.inscritos} <span class="text-[10px] font-normal text-gray-400">insc.</span>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // =====================================================================
+      // 5. LEITOR GENÉRICO JSONP DO GOOGLE SHEETS (GVIZ + CACHE-BUSTING)
+      // =====================================================================
+      function fetchSheetJsonp(sheetIdRaw, sheetName, callbackName, onSuccess, onError) {
+        const sheetId = extrairSheetId(sheetIdRaw);
+        if (!sheetId) {
+          if (onError) onError();
+          return;
+        }
+
+        const oldScript = document.getElementById("script_" + callbackName);
+        if (oldScript) oldScript.remove();
+
+        let respondeu = false;
+        const timer = setTimeout(() => {
+          if (!respondeu && onError) onError();
+        }, 7000);
+
+        window[callbackName] = function(response) {
+          respondeu = true;
+          clearTimeout(timer);
+          try {
+            if (!response || !response.table || !response.table.rows) {
+              if (onError) onError();
+              return;
+            }
+            const cols = (response.table.cols || []).map(c => String(c.label || "").trim().toLowerCase());
+            const rows = response.table.rows.map(r => (r.c || []).map(cell => {
+              if (!cell) return "";
+              return cell.f !== undefined && cell.f !== null ? String(cell.f) : (cell.v !== undefined && cell.v !== null ? String(cell.v) : "");
+            }));
+            onSuccess(rows, cols);
+          } catch (e) {
+            if (onError) onError();
+          }
+        };
+
+        const script = document.createElement("script");
+        script.id = "script_" + callbackName;
+        script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?sheet=${encodeURIComponent(sheetName)}&tqx=responseHandler:${callbackName}&_=${Date.now()}`;
+        script.onerror = function() {
+          respondeu = true;
+          clearTimeout(timer);
+          if (onError) onError();
+        };
+        document.body.appendChild(script);
+      }
+
+      function parseNumeroBr(val) {
+        if (typeof val === "number") return val;
+        if (!val) return 0;
+        const str = String(val).trim();
+        // Suporta tanto formato brasileiro (1.234,56 ou 150,00) quanto decimal simples (150.00)
+        if (str.includes(",")) {
+          const clean = str.replace(/[R$\s.]/g, "").replace(",", ".");
+          return parseFloat(clean) || 0;
+        }
+        const cleanDot = str.replace(/[R$\s]/g, "");
+        return parseFloat(cleanDot) || 0;
+      }
+
+      function sincronizarPlanilhaControle(silencioso = false) {
+        const syncLabel = document.getElementById("sync-label");
+        const syncDot = document.getElementById("sync-dot");
+
+        if (syncLabel) syncLabel.textContent = "Sincronizando...";
+        if (syncDot) syncDot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+
+        fetchSheetJsonp(
+          SHEET_ID_CONTROLE,
+          ABA_ESTATISTICAS,
+          "_cbResumoDashboard",
+          function(rows) {
+            const unidadesLidas = [];
+            const profsLidos = [];
+            const mapaProfUnidade = {
+              "Leonardo": "CT IDB",
+              "Lucas Lima": "CT IDB",
+              "Alberto": "CT IDB",
+              "Joelmir": "Zona Sul - De Resenha Sports Club",
+              "Guilherme": "Zona Sul - De Resenha Sports Club",
+              "Ailton": "Mocambinho - Oasis Arena",
+              "Neto": "Timon - Arena Azambuja",
+              "Rodrigo": "Timon - Arena Azambuja"
+            };
+
+            rows.forEach(r => {
+              const ind = (r[0] || "").trim().toLowerCase();
+              const valInd = r[1];
+              if (ind.includes("base eleg")) statsState.baseElegivel = parseNumeroBr(valInd) || 534;
+              if (ind.includes("total de inscritos") || ind === "total inscritos") statsState.totalInscritos = parseNumeroBr(valInd);
+              if (ind.includes("total arrecadado")) statsState.totalArrecadado = parseNumeroBr(valInd);
+
+              const unidNome = (r[3] || "").trim();
+              if (unidNome && unidNome.toLowerCase() !== "unidade") {
+                unidadesLidas.push({ nome: unidNome, inscritos: parseNumeroBr(r[4]) });
+              }
+
+              const profNome = (r[5] || "").trim();
+              if (profNome && profNome.toLowerCase() !== "professor") {
+                profsLidos.push({
+                  nome: profNome,
+                  unidade: mapaProfUnidade[profNome] || "Geral",
+                  inscritos: parseNumeroBr(r[6])
+                });
+              }
+            });
+
+            if (unidadesLidas.length > 0) statsState.unidades = unidadesLidas;
+            if (profsLidos.length > 0) statsState.professores = profsLidos;
+
+            renderStats();
+            if (syncLabel) syncLabel.textContent = "Sincronizado ✓";
+            if (syncDot) syncDot.className = "w-2 h-2 rounded-full bg-emerald-400";
+            if (!silencioso) showToast("Dados atualizados direto da aba Resumo_Dashboard!");
+          },
+          function() {
+            if (syncLabel) syncLabel.textContent = "Sincronizar Planilha";
+            if (syncDot) syncDot.className = "w-2 h-2 rounded-full bg-amber-400";
+            if (!silencioso) showToast("Ative o compartilhamento 'Qualquer pessoa com o link (Leitor)' na planilha para sincronizar.");
+          }
+        );
+
+        if (cacheInscritos.length > 0) carregarListaInscritos(true);
+      }
+
+      // =====================================================================
+      // 6. CARREGADORES DAS SUBPÁGINAS DE CONSULTA
+      // =====================================================================
+      function resolverIndiceColuna(cols, termos, fallback) {
+        for (let i = 0; i < cols.length; i++) {
+          if (termos.some(t => cols[i].includes(t))) return i;
+        }
+        return fallback;
+      }
+
+      function tentarCarregarAbaInscritos(idxAba, onDone, onFail) {
+        if (idxAba >= ABAS_INSCRITOS_CANDIDATAS.length) {
+          if (onFail) onFail();
+          return;
+        }
+        const abaAtual = ABAS_INSCRITOS_CANDIDATAS[idxAba];
+        fetchSheetJsonp(
+          SHEET_ID_CONTROLE,
+          abaAtual,
+          "_cbAlunosInscritos_" + idxAba,
+          function(rows, cols) {
+            const idxResp = resolverIndiceColuna(cols, ["respons"], 0);
+            const idxTel = resolverIndiceColuna(cols, ["telefon", "celular", "whats"], 1);
+            const idxCod = resolverIndiceColuna(cols, ["código", "codigo", "inscri"], 2);
+            const idxNome = resolverIndiceColuna(cols, ["nome do aluno", "aluno", "atleta", "nome"], 3);
+            const idxNasc = resolverIndiceColuna(cols, ["nasc"], 4);
+            const idxUnid = resolverIndiceColuna(cols, ["unidad"], 5);
+            const idxCat = resolverIndiceColuna(cols, ["categor"], 6);
+            const idxProf = resolverIndiceColuna(cols, ["professor"], 7);
+            const idxCamisa = resolverIndiceColuna(cols, ["camisa", "tamanho"], 8);
+            const idxDtInsc = resolverIndiceColuna(cols, ["data inscrição", "data inscricao", "data da inscrição"], 9);
+            const idxPag = resolverIndiceColuna(cols, ["pagamento", "forma"], 10);
+            const idxValor = resolverIndiceColuna(cols, ["valor pago"], 11);
+            const idxDtPag = resolverIndiceColuna(cols, ["data do pagamento", "data pagamento"], 12);
+            const idxStatus = resolverIndiceColuna(cols, ["status"], 13);
+            const idxComp = resolverIndiceColuna(cols, ["comprov"], 14);
+            const idxTermo = resolverIndiceColuna(cols, ["termo"], 15);
+            const idxPend = resolverIndiceColuna(cols, ["pend"], 16);
+            const idxExtras = resolverIndiceColuna(cols, ["valores extras", "valor extra", "extras"], 17);
+            const idxObs = resolverIndiceColuna(cols, ["observa"], 18);
+            const idxTotal = resolverIndiceColuna(cols, ["valor total", "total"], 19);
+
+            const lista = [];
+            rows.forEach(r => {
+              const cod = (r[idxCod] || "").trim();
+              const nome = (r[idxNome] || "").trim();
+              if (!nome || nome.toLowerCase().includes("nome do aluno") || cod.toLowerCase().includes("código") || cod.toLowerCase() === "codigo") return;
+              const pendRaw = (r[idxPend] || "").trim();
+              const valorPagoRaw = (r[idxValor] || "").trim();
+              const valorExtraRaw = (r[idxExtras] || "").trim();
+              const obsRaw = (r[idxObs] || "").trim();
+              const valorTotalRaw = (r[idxTotal] || "").trim();
+
+              lista.push({
+                responsavel: (r[idxResp] || "—").trim(),
+                telefone: (r[idxTel] || "—").trim(),
+                codigo: cod || "—",
+                nome: nome,
+                nascimento: (r[idxNasc] || "—").trim(),
+                unidade: (r[idxUnid] || "—").trim(),
+                categoria: (r[idxCat] || "—").trim(),
+                professor: (r[idxProf] || "—").trim(),
+                camisa: (r[idxCamisa] || "—").trim(),
+                dataInscricao: (r[idxDtInsc] || "—").trim(),
+                pagamento: (r[idxPag] || "—").trim(),
+                valorPago: formatarMoedaFlexivel(valorPagoRaw, "—"),
+                dataPagamento: (r[idxDtPag] || "—").trim(),
+                status: (r[idxStatus] || "CONFIRMADA").trim(),
+                linkComprovante: (r[idxComp] || "").trim(),
+                linkTermo: (r[idxTermo] || "").trim(),
+                pendencias: pendRaw ? pendRaw : "Nenhuma",
+                valoresExtras: formatarMoedaFlexivel(valorExtraRaw, "R$ 0,00"),
+                temValorExtra: parseNumeroBr(valorExtraRaw) > 0,
+                observacoes: obsRaw || "—",
+                valorTotal: calcularValorTotalLinha(valorPagoRaw, valorExtraRaw, valorTotalRaw)
+              });
+            });
+
+            if (lista.length === 0 && idxAba + 1 < ABAS_INSCRITOS_CANDIDATAS.length) {
+              tentarCarregarAbaInscritos(idxAba + 1, onDone, onFail);
+              return;
+            }
+            onDone(lista);
+          },
+          function() {
+            tentarCarregarAbaInscritos(idxAba + 1, onDone, onFail);
+          }
+        );
+      }
+
+      function carregarListaInscritos(forcar) {
+        if (cacheInscritos.length > 0 && !forcar) {
+          renderTabelaInscritos();
+          renderTabelaElencos();
+          renderArquivosComprovantes();
+          renderArquivosTermos();
+          return;
+        }
+        if (forcar) {
+          const tbInsc = document.getElementById("tbody-inscritos-view");
+          if (tbInsc) tbInsc.innerHTML = `<tr><td colspan="20" class="py-6 text-center text-gray-400">Atualizando dados da planilha...</td></tr>`;
+        }
+
+        tentarCarregarAbaInscritos(
+          0,
+          function(lista) {
+            cacheInscritos = lista;
+            renderTabelaInscritos();
+            renderTabelaElencos();
+            renderArquivosComprovantes();
+            renderArquivosTermos();
+            if (forcar) showToast("Lista atualizada com sucesso!");
+          },
+          function() {
+            const tbInsc = document.getElementById("tbody-inscritos-view");
+            if (tbInsc) tbInsc.innerHTML = `<tr><td colspan="20" class="py-6 text-center text-amber-300">Verifique se a planilha de controle está com leitura pública ativada.</td></tr>`;
+            const tbElencos = document.getElementById("tbody-elencos-view");
+            if (tbElencos) tbElencos.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-amber-300">Não foi possível carregar os elencos no momento.</td></tr>`;
+            const gComp = document.getElementById("grid-arquivos-comprovantes");
+            if (gComp) gComp.innerHTML = `<div class="inner-card p-4 text-xs text-amber-300 md:col-span-2 text-center">Não foi possível carregar os comprovantes no momento.</div>`;
+            const gTerm = document.getElementById("grid-arquivos-termos");
+            if (gTerm) gTerm.innerHTML = `<div class="inner-card p-4 text-xs text-amber-300 md:col-span-2 text-center">Não foi possível carregar os termos assinados no momento.</div>`;
+          }
+        );
+      }
+
+      function renderTabelaInscritos() {
+        const tbody = document.getElementById("tbody-inscritos-view");
+        const contador = document.getElementById("contador-inscritos-view");
+        if (!tbody) return;
+
+        const termo = (document.getElementById("busca-inscritos")?.value || "").trim().toLowerCase();
+        const unid = document.getElementById("filtro-unid-inscritos")?.value || "TODAS";
+
+        const filtrados = cacheInscritos.filter(a => {
+          const okUnid = unid === "TODAS" || a.unidade.toLowerCase().includes(unid.toLowerCase());
+          const okBusca = !termo ||
+            a.nome.toLowerCase().includes(termo) ||
+            a.responsavel.toLowerCase().includes(termo) ||
+            a.codigo.toLowerCase().includes(termo) ||
+            a.professor.toLowerCase().includes(termo) ||
+            a.categoria.toLowerCase().includes(termo) ||
+            a.status.toLowerCase().includes(termo) ||
+            a.pendencias.toLowerCase().includes(termo) ||
+            a.observacoes.toLowerCase().includes(termo);
+          return okUnid && okBusca;
+        });
+
+        contador.textContent = `Exibindo ${filtrados.length} de ${cacheInscritos.length} atleta(s) inscrito(s)`;
+        if (filtrados.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="20" class="py-6 text-center text-gray-400">Nenhum atleta encontrado para os filtros informados.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtrados.map(a => {
+          const temPendencia = a.pendencias.toLowerCase() !== "nenhuma";
+          const stUpper = a.status.toUpperCase();
+          const badgeStatus = stUpper.includes("CONFIRMADA")
+            ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+            : "bg-amber-500/15 text-amber-300 border-amber-500/30";
+
+          const cellComp = a.linkComprovante.startsWith("http")
+            ? `<a href="${a.linkComprovante}" target="_blank" rel="noopener noreferrer" class="text-[#fca5a5] hover:underline font-bold">Abrir ↗</a>`
+            : `<span class="text-gray-500">—</span>`;
+
+          const cellTermo = a.linkTermo.startsWith("http")
+            ? `<a href="${a.linkTermo}" target="_blank" rel="noopener noreferrer" class="text-[#fca5a5] hover:underline font-bold">Abrir ↗</a>`
+            : `<span class="text-gray-500">—</span>`;
+
+          return `
+            <tr class="hover:bg-[#232938]">
+              <td class="py-2.5 px-3 font-extrabold text-[#fca5a5] whitespace-nowrap">${a.codigo}</td>
+              <td class="py-2.5 px-3 font-bold text-white whitespace-nowrap">${a.nome}</td>
+              <td class="py-2.5 px-3 text-gray-300 whitespace-nowrap">${a.nascimento}</td>
+              <td class="py-2.5 px-3 text-gray-300 whitespace-nowrap">${a.responsavel}</td>
+              <td class="py-2.5 px-3 text-gray-300 whitespace-nowrap">${a.telefone}</td>
+              <td class="py-2.5 px-3 text-gray-300 whitespace-nowrap">${a.unidade}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap">${a.categoria}</td>
+              <td class="py-2.5 px-3 text-gray-300 whitespace-nowrap">${a.professor}</td>
+              <td class="py-2.5 px-3 font-bold whitespace-nowrap">${a.camisa}</td>
+              <td class="py-2.5 px-3 text-gray-400 whitespace-nowrap">${a.dataInscricao}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap">${a.pagamento}</td>
+              <td class="py-2.5 px-3 font-semibold text-gray-200 whitespace-nowrap">${a.valorPago}</td>
+              <td class="py-2.5 px-3 text-gray-400 whitespace-nowrap">${a.dataPagamento}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${badgeStatus}">${a.status}</span></td>
+              <td class="py-2.5 px-3 whitespace-nowrap">${cellComp}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap">${cellTermo}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap ${temPendencia ? "text-amber-300 font-semibold" : "text-gray-400"}">${a.pendencias}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap ${a.temValorExtra ? "text-amber-300 font-bold" : "text-gray-400"}">${a.valoresExtras}</td>
+              <td class="py-2.5 px-3 text-gray-300 max-w-xs truncate" title="${a.observacoes}">${a.observacoes}</td>
+              <td class="py-2.5 px-3 font-extrabold text-emerald-300 whitespace-nowrap">${a.valorTotal}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderTabelaElencos() {
+        const tbody = document.getElementById("tbody-elencos-view");
+        const contador = document.getElementById("contador-elencos-view");
+        if (!tbody) return;
+
+        const cat = document.getElementById("filtro-cat-elencos")?.value || "TODAS";
+        const normalizarCat = s => s.toLowerCase().replace("-", " ").trim();
+        const filtrados = cacheInscritos.filter(a => cat === "TODAS" || normalizarCat(a.categoria) === normalizarCat(cat));
+
+        contador.textContent = `${filtrados.length} atleta(s) listado(s)`;
+        if (filtrados.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-gray-400">Nenhum atleta encontrado nesta categoria.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtrados.map(a => `
+          <tr class="hover:bg-[#232938]">
+            <td class="py-2.5 px-3 font-extrabold text-[#fca5a5] whitespace-nowrap">${a.codigo}</td>
+            <td class="py-2.5 px-3 font-bold text-white">${a.nome}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${a.categoria}</td>
+            <td class="py-2.5 px-3 text-gray-300 whitespace-nowrap">${a.nascimento}</td>
+            <td class="py-2.5 px-3 text-gray-300">${a.unidade}</td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-[#161a23] border border-[#2a3040] text-amber-300 text-[11px] font-semibold">A definir (provisório)</span></td>
+          </tr>
+        `).join("");
+      }
+
+      function renderArquivosComprovantes() {
+        const grid = document.getElementById("grid-arquivos-comprovantes");
+        if (!grid) return;
+        const termo = (document.getElementById("busca-comprovantes-files")?.value || "").trim().toLowerCase();
+
+        const comLinks = cacheInscritos.filter(a => a.linkComprovante.startsWith("http") && (
+          !termo || a.nome.toLowerCase().includes(termo) || a.codigo.toLowerCase().includes(termo)
+        ));
+
+        if (comLinks.length === 0) {
+          grid.innerHTML = `<div class="inner-card p-4 text-xs text-gray-400 md:col-span-2 text-center">Nenhum comprovante encontrado para o filtro informado.</div>`;
+          return;
+        }
+
+        grid.innerHTML = comLinks.map(a => `
+          <a href="${a.linkComprovante}" target="_blank" rel="noopener noreferrer" class="inner-card p-3.5 flex items-center justify-between gap-3 group">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-lg shrink-0">🧾</span>
+              <div class="truncate">
+                <div class="text-xs font-extrabold text-white group-hover:text-[#fca5a5] truncate">${a.codigo} — ${a.nome}</div>
+                <div class="text-[11px] text-gray-400 truncate">${a.unidade} • ${a.categoria}</div>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-[#fca5a5] shrink-0">Abrir ↗</span>
+          </a>
+        `).join("");
+      }
+
+      function renderArquivosTermos() {
+        const grid = document.getElementById("grid-arquivos-termos");
+        if (!grid) return;
+        const termo = (document.getElementById("busca-termos-files")?.value || "").trim().toLowerCase();
+
+        const comLinks = cacheInscritos.filter(a => a.linkTermo.startsWith("http") && (
+          !termo || a.nome.toLowerCase().includes(termo) || a.codigo.toLowerCase().includes(termo)
+        ));
+
+        if (comLinks.length === 0) {
+          grid.innerHTML = `<div class="inner-card p-4 text-xs text-gray-400 md:col-span-2 text-center">Nenhum termo assinado encontrado para o filtro informado.</div>`;
+          return;
+        }
+
+        grid.innerHTML = comLinks.map(a => `
+          <a href="${a.linkTermo}" target="_blank" rel="noopener noreferrer" class="inner-card p-3.5 flex items-center justify-between gap-3 group">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-lg shrink-0">✍️</span>
+              <div class="truncate">
+                <div class="text-xs font-extrabold text-white group-hover:text-[#fca5a5] truncate">${a.codigo} — ${a.nome} (Termo Assinado.pdf)</div>
+                <div class="text-[11px] text-gray-400 truncate">${a.unidade} • ${a.categoria}</div>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-[#fca5a5] shrink-0">Abrir ↗</span>
+          </a>
+        `).join("");
+      }
+
+      function renderArquivosDivulgacao() {
+        const grid = document.getElementById("grid-arquivos-divulgacao");
+        if (!grid) return;
+        grid.innerHTML = ARQUIVOS_DIVULGACAO.map(arq => `
+          <a href="${arq.url}" target="_blank" rel="noopener noreferrer" class="inner-card p-3.5 flex items-center justify-between gap-3 group">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-lg shrink-0">📄</span>
+              <div class="truncate">
+                <div class="text-xs font-extrabold text-white group-hover:text-[#fca5a5] truncate">${arq.nome}</div>
+                <div class="text-[11px] text-gray-400">${arq.tipo}</div>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-[#fca5a5] shrink-0">Abrir ↗</span>
+          </a>
+        `).join("");
+      }
+
+      function carregarListaAuditoria(forcar) {
+        if (cacheAuditoria.length > 0 && !forcar) {
+          renderTabelaAuditoria();
+          return;
+        }
+        fetchSheetJsonp(
+          SHEET_ID_AUDITORIA,
+          ABA_AUDITORIA,
+          "_cbAuditoria",
+          function(rows, cols) {
+            const idxCod = resolverIndiceColuna(cols, ["código", "codigo", "inscri"], 1);
+            const idxAluno = resolverIndiceColuna(cols, ["aluno", "atleta"], 2);
+            const idxStatus = resolverIndiceColuna(cols, ["status"], 3);
+            const idxPagador = resolverIndiceColuna(cols, ["quem pagou", "pagador"], 6);
+            const idxValor = resolverIndiceColuna(cols, ["valor pago"], 8);
+            const idxForma = resolverIndiceColuna(cols, ["forma"], 10);
+            const idxMotivo = resolverIndiceColuna(cols, ["motivo"], 12);
+            const idxExtras = resolverIndiceColuna(cols, ["valores extras", "valor extra", "extras"], 13);
+            const idxObsEsp = resolverIndiceColuna(cols, ["observa"], 14);
+            const idxTotal = resolverIndiceColuna(cols, ["valor total", "total"], 15);
+
+            const lista = [];
+            rows.forEach(r => {
+              const cod = (r[idxCod] || "").trim();
+              const aluno = (r[idxAluno] || "").trim();
+              const status = (r[idxStatus] || "").trim();
+              if (!cod && !aluno) return;
+              if (cod.toLowerCase().includes("código") || aluno.toLowerCase() === "aluno") return;
+
+              const valorPrincipalRaw = (r[idxValor] || "").trim();
+              const valorExtraRaw = (r[idxExtras] || "").trim();
+              const obsEspRaw = (r[idxObsEsp] || "").trim();
+              const valorTotalRaw = (r[idxTotal] || "").trim();
+
+              lista.push({
+                ref: cod || "—",
+                atleta: aluno || "—",
+                quemPagou: (r[idxPagador] || "—").trim(),
+                valorForma: [formatarMoedaFlexivel(valorPrincipalRaw, ""), r[idxForma]].filter(Boolean).join(" • ") || "—",
+                status: status || "Verificado",
+                obs: (r[idxMotivo] || "Sem observações").trim(),
+                valoresExtras: formatarMoedaFlexivel(valorExtraRaw, "R$ 0,00"),
+                temValorExtra: parseNumeroBr(valorExtraRaw) > 0,
+                observacoes: obsEspRaw || "—",
+                valorTotal: calcularValorTotalLinha(valorPrincipalRaw, valorExtraRaw, valorTotalRaw)
+              });
+            });
+            cacheAuditoria = lista;
+            renderTabelaAuditoria();
+            if (forcar) showToast("Auditoria atualizada!");
+          },
+          function() {
+            const tb = document.getElementById("tbody-auditoria-view");
+            if (tb) tb.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-amber-300">Verifique se a planilha de Auditoria está compartilhada como "Qualquer pessoa com o link (Leitor)".</td></tr>`;
+          }
+        );
+      }
+
+      function renderTabelaAuditoria() {
+        const tbody = document.getElementById("tbody-auditoria-view");
+        const contador = document.getElementById("contador-auditoria-view");
+        if (!tbody) return;
+
+        const filtro = document.getElementById("filtro-status-auditoria")?.value || "TODOS";
+        const filtrados = cacheAuditoria.filter(item => {
+          if (filtro === "TODOS") return true;
+          return item.status.toUpperCase().includes(filtro);
+        });
+
+        contador.textContent = `${filtrados.length} registro(s) de auditoria`;
+        if (filtrados.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-gray-400">Nenhum registro encontrado para este status.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtrados.map(item => `
+          <tr class="hover:bg-[#232938]">
+            <td class="py-2.5 px-3 font-bold text-[#fca5a5] whitespace-nowrap">${item.ref}</td>
+            <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">${item.atleta}</td>
+            <td class="py-2.5 px-3 text-gray-300 whitespace-nowrap">${item.quemPagou}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${item.valorForma}</td>
+            <td class="py-2.5 px-3 font-bold whitespace-nowrap">${item.status}</td>
+            <td class="py-2.5 px-3 text-gray-400 whitespace-nowrap">${item.obs}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap ${item.temValorExtra ? "text-amber-300 font-bold" : "text-gray-400"}">${item.valoresExtras}</td>
+            <td class="py-2.5 px-3 text-gray-300 max-w-xs truncate" title="${item.observacoes}">${item.observacoes}</td>
+            <td class="py-2.5 px-3 font-extrabold text-emerald-300 whitespace-nowrap">${item.valorTotal}</td>
+          </tr>
+        `).join("");
+      }
+
+      function carregarJogosCompletos() {
+        if (cacheJogos.length > 0) {
+          renderTabelaJogosCompletos();
+          return;
+        }
+        fetchSheetJsonp(
+          SHEET_ID_JOGOS,
+          ABA_JOGOS_GERAL,
+          "_cbJogosCompletos",
+          function(rows) {
+            const lista = [];
+            rows.forEach(r => {
+              const c0 = (r[0] || "").trim();
+              const c1 = (r[1] || "").trim();
+              const c2 = (r[2] || "").trim();
+              const temIdNaColunaA = /^J\d+/i.test(c0) || /^\d+$/.test(c0);
+              const data = temIdNaColunaA ? c1 : c0;
+              const turnoHora = temIdNaColunaA ? [r[2], r[3]].filter(Boolean).join(" • ") : [c1, c2].filter(Boolean).join(" • ");
+              const arena = temIdNaColunaA ? [r[4], r[5]].filter(Boolean).join(" - ") : [r[3], r[4]].filter(Boolean).join(" - ");
+              const cat = temIdNaColunaA ? (r[6] || "").trim() : (r[5] || "").trim();
+              const mandante = temIdNaColunaA ? (r[8] || r[7] || "").trim() : (r[7] || r[6] || "").trim();
+              const visitante = temIdNaColunaA ? (r[10] || r[9] || "").trim() : (r[9] || r[8] || "").trim();
+              const status = temIdNaColunaA ? (r[11] || r[10] || "Agendado").trim() : (r[10] || r[9] || "Agendado").trim();
+
+              if (!data || data.toLowerCase().includes("data") || !mandante || mandante.toLowerCase().includes("mandante") || mandante.toLowerCase().includes("equipe")) return;
+
+              lista.push({
+                data: data,
+                turnoHora: turnoHora || "—",
+                arena: arena || "—",
+                cat: cat || "—",
+                mandante: mandante,
+                visitante: visitante || "—",
+                status: status || "Agendado"
+              });
+            });
+            cacheJogos = lista;
+            const selRodada = document.getElementById("filtro-rodada-jogos");
+            if (selRodada) {
+              const datasUnicas = [...new Set(lista.map(j => j.data))];
+              selRodada.innerHTML = `<option value="TODAS">Todas as Datas (${datasUnicas.length})</option>` +
+                datasUnicas.map(dt => `<option value="${dt}">${dt}</option>`).join("");
+            }
+            renderTabelaJogosCompletos();
+          },
+          function() {
+            const tb = document.getElementById("tbody-jogos-view");
+            if (tb) tb.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-amber-300">Verifique se a planilha Tabela_Geral_Jogos está com leitura pública ativada.</td></tr>`;
+          }
+        );
+      }
+
+      function renderTabelaJogosCompletos() {
+        const tbody = document.getElementById("tbody-jogos-view");
+        const contador = document.getElementById("contador-jogos-view");
+        if (!tbody) return;
+
+        const cat = document.getElementById("filtro-cat-jogos")?.value || "TODAS";
+        const dataFiltro = document.getElementById("filtro-rodada-jogos")?.value || "TODAS";
+
+        const filtrados = cacheJogos.filter(j => {
+          const okCat = cat === "TODAS" || j.cat.toLowerCase().replace("-", " ") === cat.toLowerCase().replace("-", " ");
+          const okData = dataFiltro === "TODAS" || j.data === dataFiltro;
+          return okCat && okData;
+        });
+
+        contador.textContent = `Exibindo ${filtrados.length} partida(s)`;
+        if (filtrados.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-gray-400">Nenhuma partida encontrada para este filtro.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtrados.map(j => {
+          const done = j.status.toLowerCase().includes("finalizado") || j.status.toLowerCase().includes("realizado");
+          return `
+            <tr class="hover:bg-[#232938]">
+              <td class="py-2.5 px-3 font-bold text-gray-300 whitespace-nowrap">${j.data}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap">${j.turnoHora}</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-[#161a23] border border-[#2a3040] text-[10px] font-bold">${j.cat}</span></td>
+              <td class="py-2.5 px-3 text-right font-bold text-white">${j.mandante}</td>
+              <td class="py-2.5 px-3 text-center"><span class="px-2.5 py-1 rounded bg-[#161a23] border border-[#2a3040] font-black text-gray-400">×</span></td>
+              <td class="py-2.5 px-3 font-bold text-white">${j.visitante}</td>
+              <td class="py-2.5 px-3 text-gray-400">${j.arena}</td>
+              <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${done ? "bg-emerald-500/15 text-emerald-300" : "bg-amber-500/15 text-amber-300"}">${j.status}</span></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // =====================================================================
+      // 7. EVENTOS DE CLIQUE E INICIALIZAÇÃO
+      // =====================================================================
+      document.addEventListener("click", function(e) {
+        const navTarget = e.target.closest("[data-nav]");
+        if (navTarget) {
+          e.preventDefault();
+          const rota = navTarget.getAttribute("data-nav");
+          if (rota === "scroll-stats") {
+            scrollToStats();
+          } else {
+            navigateTo(rota);
+          }
+          return;
+        }
+
+        const copyTarget = e.target.closest("[data-copy]");
+        if (copyTarget) {
+          e.preventDefault();
+          const key = copyTarget.getAttribute("data-copy");
+          const label = copyTarget.getAttribute("data-label") || "Link";
+          copySavedLink(key, label);
+          return;
+        }
+      });
+
+      const btnSync = document.getElementById("btn-sync-sheet");
+      if (btnSync) {
+        btnSync.addEventListener("click", () => sincronizarPlanilhaControle(false));
+      }
+
+      const btnAtualizarStats = document.getElementById("btn-atualizar-estatisticas");
+      if (btnAtualizarStats) {
+        btnAtualizarStats.addEventListener("click", () => sincronizarPlanilhaControle(false));
+      }
+
+      const filtroProf = document.getElementById("filtro-unidade-prof");
+      if (filtroProf) {
+        filtroProf.addEventListener("change", renderUnitAndProfStats);
+      }
+
+      document.getElementById("busca-inscritos")?.addEventListener("input", renderTabelaInscritos);
+      document.getElementById("filtro-unid-inscritos")?.addEventListener("change", renderTabelaInscritos);
+      document.getElementById("btn-reload-inscritos")?.addEventListener("click", () => carregarListaInscritos(true));
+
+      document.getElementById("busca-comprovantes-files")?.addEventListener("input", renderArquivosComprovantes);
+      document.getElementById("btn-reload-comprovantes-files")?.addEventListener("click", () => carregarListaInscritos(true));
+
+      document.getElementById("busca-termos-files")?.addEventListener("input", renderArquivosTermos);
+      document.getElementById("btn-reload-termos-files")?.addEventListener("click", () => carregarListaInscritos(true));
+
+      document.getElementById("filtro-status-auditoria")?.addEventListener("change", renderTabelaAuditoria);
+      document.getElementById("btn-reload-auditoria")?.addEventListener("click", () => carregarListaAuditoria(true));
+
+      document.getElementById("filtro-cat-elencos")?.addEventListener("change", renderTabelaElencos);
+      document.getElementById("filtro-cat-jogos")?.addEventListener("change", renderTabelaJogosCompletos);
+      document.getElementById("filtro-rodada-jogos")?.addEventListener("change", renderTabelaJogosCompletos);
+
+      // =====================================================================
+      // 8. RECIBO PRESENCIAL (PREENCHIMENTO + 2 VIAS + IMPRESSÃO)
+      // =====================================================================
+      function prepararReciboInicial() {
+        const inpData = document.getElementById("rec-data");
+        if (inpData && !inpData.value.trim()) {
+          const hoje = new Date();
+          const dd = String(hoje.getDate()).padStart(2, "0");
+          const mm = String(hoje.getMonth() + 1).padStart(2, "0");
+          const yyyy = hoje.getFullYear();
+          inpData.value = `${dd}/${mm}/${yyyy}`;
+        }
+        const inpValor = document.getElementById("rec-valor");
+        if (inpValor && !inpValor.value.trim()) {
+          inpValor.value = "R$ 00,00";
+        }
+      }
+
+      function formatarValorPadrao00(valorBruto) {
+        const digitos = String(valorBruto || "").replace(/\D/g, "");
+        if (!digitos) {
+          return "R$ 00,00";
+        }
+        const centavosStr = digitos.padStart(4, "0");
+        const parteInteira = centavosStr.slice(0, -2).replace(/^0+(?=\d)/, "");
+        const parteDecimal = centavosStr.slice(-2);
+        return `R$ ${parteInteira || "00"},${parteDecimal}`;
+      }
+
+      function montarHtmlViaRecibo(viaTitulo, d) {
+        const valorFormatado = formatarValorPadrao00(d.valor);
+        const numFormatado = d.numero || "________ / 2027";
+        const dataFormatada = d.data || "____ / ____ / 202__";
+        const formaFormatada = d.forma || "Espécie (Dinheiro)";
+        const pagadorFormatado = d.pagador || "__________________________________________________";
+        const cpfFormatado = d.cpf || "___________________________";
+        const atletaFormatado = d.atleta || "___________________________________________";
+        const categoriaFormatada = d.categoria || "____________________";
+        const unidadeFormatada = d.unidade || "___________________________";
+        const referenteFormatado = d.referente || "________________________________________";
+
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-gray-900 text-white px-3 py-2 rounded">
+            <div>
+              <div class="font-black text-xs uppercase tracking-wide">ESCOLA DE FUTEBOL FLAMENGO • TERESINA &amp; TIMON</div>
+              <div class="text-[10px] text-amber-300 font-bold">FAVORECIDO: META CONSULTORIA LTDA | CNPJ: 10.667.938/0001-13</div>
+            </div>
+            <div class="text-right">
+              <div class="font-black text-xs text-rose-300">RECIBO Nº ${numFormatado}</div>
+              <div class="text-[10px] font-extrabold uppercase">${viaTitulo}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 border border-gray-300 rounded p-2 bg-gray-50">
+            <div><span class="text-[9px] font-bold text-gray-500 block">VALOR PAGO (R$)</span><strong class="text-xs text-gray-900">${valorFormatado}</strong></div>
+            <div><span class="text-[9px] font-bold text-gray-500 block">DATA DO PAGAMENTO</span><strong class="text-xs text-gray-900">${dataFormatada}</strong></div>
+            <div><span class="text-[9px] font-bold text-gray-500 block">FORMA DE PAGAMENTO</span><strong class="text-xs text-gray-900">${formaFormatada}</strong></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 border border-gray-300 rounded p-2">
+            <div><span class="text-[9px] font-bold text-gray-500">PAGADOR: </span><span class="font-bold text-gray-900">${pagadorFormatado}</span></div>
+            <div><span class="text-[9px] font-bold text-gray-500">CPF: </span><span class="font-semibold text-gray-900">${cpfFormatado}</span></div>
+            <div><span class="text-[9px] font-bold text-gray-500">ATLETA / ALUNO(A): </span><span class="font-bold text-gray-900">${atletaFormatado}</span></div>
+            <div><span class="text-[9px] font-bold text-gray-500">CATEGORIA: </span><span class="font-semibold text-gray-900">${categoriaFormatada}</span></div>
+            <div><span class="text-[9px] font-bold text-gray-500">UNIDADE: </span><span class="font-semibold text-gray-900">${unidadeFormatada}</span></div>
+            <div><span class="text-[9px] font-bold text-gray-500">REFERENTE A: </span><span class="font-semibold text-gray-900">${referenteFormatado}</span></div>
+          </div>
+
+          <div class="text-[10px] text-gray-700 leading-snug">
+            <strong>FAVORECIDO: META CONSULTORIA LTDA (CNPJ 10.667.938/0001-13)</strong> — Declaramos o recebimento do valor acima e plena quitação.
+          </div>
+
+          <div class="grid grid-cols-2 gap-6 pt-3 text-center text-[10px] text-gray-700">
+            <div>
+              <div class="border-t border-gray-700 pt-1 font-bold">Assinatura e Carimbo da Secretaria</div>
+            </div>
+            <div>
+              <div class="border-t border-gray-700 pt-1 font-bold">Assinatura do Pagador</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderizarDuasViasRecibo() {
+        const inpValor = document.getElementById("rec-valor");
+        const valorPadronizado = inpValor ? formatarValorPadrao00(inpValor.value) : "R$ 00,00";
+        if (inpValor && inpValor.value !== valorPadronizado) {
+          inpValor.value = valorPadronizado;
+        }
+        const dados = {
+          numero: document.getElementById("rec-numero")?.value.trim() || "",
+          valor: valorPadronizado,
+          data: document.getElementById("rec-data")?.value.trim() || "",
+          forma: document.getElementById("rec-forma")?.value.trim() || "",
+          pagador: document.getElementById("rec-pagador")?.value.trim() || "",
+          cpf: document.getElementById("rec-cpf")?.value.trim() || "",
+          atleta: document.getElementById("rec-atleta")?.value.trim() || "",
+          categoria: document.getElementById("rec-categoria")?.value.trim() || "",
+          unidade: document.getElementById("rec-unidade")?.value.trim() || "",
+          referente: document.getElementById("rec-referente")?.value.trim() || ""
+        };
+        const v1 = document.getElementById("via-1-recibo");
+        const v2 = document.getElementById("via-2-recibo");
+        if (v1) v1.innerHTML = montarHtmlViaRecibo("1ª VIA — SECRETARIA", dados);
+        if (v2) v2.innerHTML = montarHtmlViaRecibo("2ª VIA — PAGADOR", dados);
+      }
+
+      document.getElementById("form-recibo-presencial")?.addEventListener("submit", function(e) {
+        e.preventDefault();
+        renderizarDuasViasRecibo();
+        showToast("Recibo atualizado nas 2 vias!");
+      });
+
+      document.querySelectorAll("#form-recibo-presencial input").forEach(inp => {
+        if (inp.id === "rec-valor") {
+          inp.addEventListener("input", function() {
+            this.value = formatarValorPadrao00(this.value);
+            renderizarDuasViasRecibo();
+          });
+        } else {
+          inp.addEventListener("input", renderizarDuasViasRecibo);
+        }
+      });
+
+      document.getElementById("btn-limpar-recibo")?.addEventListener("click", function() {
+        document.getElementById("form-recibo-presencial")?.reset();
+        prepararReciboInicial();
+        renderizarDuasViasRecibo();
+        showToast("Campos do recibo limpos.");
+      });
+
+      document.getElementById("btn-imprimir-recibo")?.addEventListener("click", function() {
+        renderizarDuasViasRecibo();
+        const areaRecibo = document.getElementById("area-impressao-recibo");
+        if (!areaRecibo) return;
+
+        try {
+          window.focus();
+          window.print();
+        } catch (err) {
+          // Fallback caso o ambiente bloqueie window.print() diretamente
+        }
+
+        const winPrint = window.open("", "_blank", "width=820,height=900");
+        if (winPrint) {
+          winPrint.document.open();
+          winPrint.document.write(`
+            <!DOCTYPE html>
+            <html lang="pt-BR">
+            <head>
+              <meta charset="UTF-8" />
+              <title>Recibo Oficial de Pagamento — Liga Rubro-Negra 2027</title>
+              <style>
+                body { font-family: Arial, sans-serif; margin: 16px; color: #111827; background: #ffffff; }
+                .via { border: 2px solid #111827; border-radius: 8px; padding: 12px; margin-bottom: 10px; font-size: 11px; }
+                .hdr { display: flex; justify-content: space-between; align-items: center; background: #111827; color: #fff; padding: 8px 12px; border-radius: 6px; margin-bottom: 8px; }
+                .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border: 1px solid #d1d5db; padding: 8px; border-radius: 6px; background: #f9fafb; margin-bottom: 8px; }
+                .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; border: 1px solid #d1d5db; padding: 8px; border-radius: 6px; margin-bottom: 8px; }
+                .corte { text-align: center; font-size: 10px; color: #6b7280; border-top: 1px dashed #6b7280; border-bottom: 1px dashed #6b7280; padding: 4px 0; margin: 10px 0; }
+                .assinaturas { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; text-align: center; margin-top: 18px; font-size: 10px; }
+                .assinaturas div div { border-top: 1px solid #374151; padding-top: 4px; font-weight: bold; }
+                .acoes-topo { text-align: right; margin-bottom: 12px; }
+                .btn-p { background: #059669; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+                @media print { .acoes-topo { display: none; } body { margin: 0; } }
+              </style>
+            </head>
+            <body>
+              <div class="acoes-topo">
+                <button class="btn-p" onclick="window.print()">🖨️ Imprimir / Salvar como PDF</button>
+              </div>
+              ${areaRecibo.innerHTML
+                .replace(/border-2 border-gray-900 rounded-lg p-3\.5 space-y-2\.5 text-\[11px\]/g, "via")
+                .replace(/flex flex-wrap items-center justify-between gap-2 bg-gray-900 text-white px-3 py-2 rounded/g, "hdr")
+                .replace(/grid grid-cols-1 sm:grid-cols-3 gap-2 border border-gray-300 rounded p-2 bg-gray-50/g, "grid3")
+                .replace(/grid grid-cols-1 sm:grid-cols-2 gap-2 border border-gray-300 rounded p-2/g, "grid2")
+                .replace(/text-center text-\[10px\] font-bold tracking-wider text-gray-500 py-1 border-y border-dashed border-gray-400/g, "corte")
+                .replace(/grid grid-cols-2 gap-6 pt-3 text-center text-\[10px\] text-gray-700/g, "assinaturas")
+              }
+            </body>
+            </html>
+          `);
+          winPrint.document.close();
+          winPrint.focus();
+          setTimeout(() => {
+            try { winPrint.print(); } catch (e) {}
+          }, 250);
+        } else {
+          showToast("Permita pop-ups ou use Ctrl+P para salvar em PDF e enviar à pasta no Drive.");
+        }
+      });
+
+      prepararReciboInicial();
+      renderizarDuasViasRecibo();
+
+      iniciarAutenticacao();
+      renderStats();
+      sincronizarPlanilhaControle(true);
+    })();
+  </script>
+</body>
+</html>
